@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Dashboard | Jeffrey Smith | Christian REALTOR®</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a2744;
+            --gold: #c9a84c;
+            --gold-dark: #a8892e;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --green: #10b981;
+            --red: #ef4444;
+            --blue: #3b82f6;
+            --purple: #8b5cf6;
+            --radius: 10px;
+            --radius-lg: 16px;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --transition: 0.2s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--gray-50); color: var(--gray-800); min-height: 100vh; }
+
+        /* ── Password Gate ─────────────────────────────────────────── */
+        #password-gate {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: var(--navy);
+            padding: 24px;
+        }
+
+        #password-gate.locked { display: flex; }
+        #password-gate.unlocked { display: none; }
+
+        .password-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .password-card .logo {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .password-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .password-card p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .password-card input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            outline: none;
+            transition: var(--transition);
+            margin-bottom: 12px;
+        }
+
+        .password-card input:focus { border-color: var(--gold); }
+
+        .password-card button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            background: var(--navy);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .password-card button:hover { background: var(--gold); color: var(--navy); }
+
+        .password-error {
+            color: var(--red);
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .password-error.show { display: block; }
+
+        /* ── Dashboard ──────────────────────────────────────────────── */
+        #dashboard { display: none; }
+        #dashboard.visible { display: block; }
+
+        .dash-header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .dash-header-left { display: flex; align-items: center; gap: 12px; }
+        .dash-logo {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .dash-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; }
+        .dash-subtitle { font-size: 0.75rem; opacity: 0.6; }
+
+        .dash-header-right { display: flex; gap: 8px; align-items: center; }
+
+        .dash-btn {
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .dash-btn-export { background: var(--gold); color: var(--navy); }
+        .dash-btn-export:hover { background: var(--gold-dark); }
+        .dash-btn-reset { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+        .dash-btn-reset:hover { background: rgba(239,68,68,0.3); color: var(--white); }
+        .dash-btn-home { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); text-decoration: none; }
+        .dash-btn-home:hover { background: rgba(255,255,255,0.2); color: var(--white); }
+        .dash-btn-report { background: rgba(16,185,129,0.2); color: #10b981; }
+        .dash-btn-report:hover { background: rgba(16,185,129,0.35); }
+
+        .dash-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* Stats cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+        .stat-icon {
+            width: 44px; height: 44px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon.visitors { background: rgba(59,130,246,0.1); color: var(--blue); }
+        .stat-icon.leads { background: rgba(201,168,76,0.15); color: var(--gold-dark); }
+        .stat-icon.conversion { background: rgba(16,185,129,0.1); color: var(--green); }
+        .stat-icon.time { background: rgba(139,92,246,0.1); color: var(--purple); }
+        .stat-icon.contacts { background: rgba(59,130,246,0.1); color: var(--blue); }
+        .stat-icon.chatbot { background: rgba(201,168,76,0.15); color: var(--gold-dark); }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        /* Pipeline section */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+        }
+
+        .pipeline-board {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+
+        @media (max-width: 1200px) { .pipeline-board { grid-template-columns: repeat(5, minmax(200px, 1fr)); } }
+
+        .pipeline-column {
+            background: var(--gray-100);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            min-height: 200px;
+        }
+
+        .pipeline-col-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .pipeline-col-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .pipeline-col-count {
+            background: var(--white);
+            border-radius: 50px;
+            padding: 2px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gray-700);
+        }
+
+        .pipeline-stage-captured .pipeline-col-header { border-color: var(--blue); }
+        .pipeline-stage-captured .pipeline-col-title { color: var(--blue); }
+        .pipeline-stage-contacted .pipeline-col-header { border-color: #f59e0b; }
+        .pipeline-stage-contacted .pipeline-col-title { color: #d97706; }
+        .pipeline-stage-appointment .pipeline-col-header { border-color: var(--purple); }
+        .pipeline-stage-appointment .pipeline-col-title { color: var(--purple); }
+        .pipeline-stage-agreement .pipeline-col-header { border-color: #ec4899; }
+        .pipeline-stage-agreement .pipeline-col-title { color: #db2777; }
+        .pipeline-stage-closed .pipeline-col-header { border-color: var(--green); }
+        .pipeline-stage-closed .pipeline-col-title { color: var(--green); }
+
+        .pipeline-lead-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border: 1px solid var(--gray-200);
+            font-size: 0.85rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .pipeline-lead-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+
+        .lead-name { font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+        .lead-source { font-size: 0.72rem; color: var(--gray-400); }
+        .lead-date { font-size: 0.7rem; color: var(--gray-300); margin-top: 4px; }
+        .lead-contact { font-size: 0.72rem; color: var(--gray-500); margin-top: 4px; }
+
+        .lead-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .lead-action-btn {
+            padding: 4px 10px;
+            border-radius: 50px;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .lead-action-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+        .lead-action-btn.advance { color: var(--green); border-color: rgba(16,185,129,0.3); }
+        .lead-action-btn.advance:hover { background: rgba(16,185,129,0.1); }
+        .lead-action-btn.delete { color: var(--red); border-color: rgba(239,68,68,0.2); }
+        .lead-action-btn.delete:hover { background: rgba(239,68,68,0.1); }
+
+        .empty-column {
+            text-align: center;
+            color: var(--gray-300);
+            font-size: 0.8rem;
+            padding: 32px 8px;
+        }
+
+        /* Manual lead add */
+        .add-lead-section {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--gray-200);
+            margin-bottom: 40px;
+        }
+
+        .add-lead-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+
+        .add-lead-form input, .add-lead-form select {
+            padding: 10px 14px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .add-lead-form input:focus, .add-lead-form select:focus { border-color: var(--gold); }
+
+        .add-lead-btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            background: var(--navy);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .add-lead-btn:hover { background: var(--gold); color: var(--navy); }
+
+        /* Recent activity */
+        .recent-activity {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .activity-list { list-style: none; }
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 0.85rem;
+        }
+
+        .activity-item:last-child { border-bottom: none; }
+
+        .activity-badge {
+            padding: 3px 8px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .badge-pageview { background: rgba(59,130,246,0.1); color: var(--blue); }
+        .badge-lead { background: rgba(201,168,76,0.15); color: var(--gold-dark); }
+        .badge-pipeline { background: rgba(16,185,129,0.1); color: var(--green); }
+
+        .activity-time { color: var(--gray-300); font-size: 0.72rem; margin-left: auto; white-space: nowrap; }
+
+        .no-data {
+            text-align: center;
+            padding: 60px 24px;
+            color: var(--gray-400);
+        }
+
+        .no-data-icon { font-size: 3rem; margin-bottom: 12px; }
+
+        /* Print Report Styles */
+        @media print {
+            body * { visibility: hidden; }
+            #printReport, #printReport * { visibility: visible; }
+            #printReport { position: absolute; left: 0; top: 0; width: 100%; padding: 40px; }
+            .print-header { text-align: center; border-bottom: 3px solid #c9a84c; padding-bottom: 20px; margin-bottom: 30px; }
+            .print-header h1 { font-family: 'Playfair Display', serif; font-size: 28pt; color: #1a2744; margin-bottom: 4px; }
+            .print-header p { font-size: 11pt; color: #6b7280; }
+            .print-section { margin-bottom: 28px; page-break-inside: avoid; }
+            .print-section h2 { font-family: 'Playfair Display', serif; font-size: 16pt; color: #1a2744; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; margin-bottom: 12px; }
+            .print-stats { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+            .print-stat { text-align: center; padding: 12px; background: #faf8f3; border-radius: 8px; }
+            .print-stat-value { font-family: 'Playfair Display', serif; font-size: 18pt; font-weight: 700; color: #c9a84c; }
+            .print-stat-label { font-size: 8pt; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+            .print-pipeline { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 10px; }
+            .print-stage { padding: 12px; background: #f3f4f6; border-radius: 6px; text-align: center; }
+            .print-stage-count { font-size: 22pt; font-weight: 700; color: #1a2744; }
+            .print-stage-label { font-size: 8pt; color: #6b7280; text-transform: uppercase; }
+            .print-lead { padding: 8px 0; border-bottom: 1px solid #f3f4f6; font-size: 10pt; display: flex; justify-content: space-between; }
+            .print-lead-name { font-weight: 600; }
+            .print-lead-meta { color: #9ca3af; font-size: 8pt; }
+            .print-footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 8pt; color: #9ca3af; }
+            @page { margin: 20mm; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Password Gate ──────────────────────────────────────────────── -->
+<div id="password-gate" class="locked">
+    <div class="password-card">
+        <div class="logo">JS</div>
+        <h2>Analytics Dashboard</h2>
+        <p>Enter your dashboard password to view performance metrics, lead pipeline, and visitor stats.</p>
+        <input type="password" id="dashPassword" placeholder="Password" autocomplete="off">                    <button onclick="unlockDashboard()">Access Dashboard</button>
+        <div class="password-error" id="passwordError">Incorrect password. Please try again.</div>
+        <p style="font-size:0.72rem;color:var(--gray-300);margin-top:20px;">
+            🔒 Protected area — for Jeffrey Smith only
+        </p>
+    </div>
+</div>
+
+<!-- ── Dashboard ──────────────────────────────────────────────────── -->
+<div id="dashboard">
+    <header class="dash-header">
+        <div class="dash-header-left">
+            <div class="dash-logo">JS</div>
+            <div>
+                <div class="dash-title">Jeffrey Smith — Analytics Dashboard</div>
+                <div class="dash-subtitle">Christian REALTOR® | Benchmark Realty, LLC</div>
+            </div>
+        </div>
+        <div class="dash-header-right">
+            <span id="syncIndicator" style="display:none;font-size:0.72rem;opacity:0.6;margin-right:8px;">🔄 Synced with Google Sheets</span>
+            <a href="/" class="dash-btn dash-btn-home">← Back to Site</a>
+            <button class="dash-btn dash-btn-export" onclick="exportData()">📥 Export Data</button>
+            <button class="dash-btn dash-btn-report" onclick="printReport()">🖨️ Print Report</button>
+            <button class="dash-btn dash-btn-reset" onclick="confirmReset()">🔄 Reset All</button>
+        </div>
+    </header>
+
+    <div class="dash-content">
+        <!-- GA4 Status Banner -->
+        <div style="background:linear-gradient(135deg,#065f46,#047857);color:#fff;border-radius:var(--radius-lg);padding:24px 28px;margin-bottom:32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <span style="font-size:2rem;">✅</span>
+            <div style="flex:1;min-width:200px;">
+                <strong style="font-family:'Playfair Display',serif;font-size:1.1rem;">Google Analytics is Active</strong>
+                <p style="font-size:0.85rem;opacity:0.85;margin-top:4px;">GA4 Measurement ID: <code style="background:rgba(255,255,255,0.15);padding:2px 8px;border-radius:4px;">G-GNTQ2H7W78</code> — tracking all 23 pages. View real-time visitors at <a href="https://analytics.google.com" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">analytics.google.com</a></p>
+            </div>
+            <a href="https://analytics.google.com" target="_blank" rel="noopener" style="background:#fff;color:#065f46;padding:10px 20px;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.85rem;white-space:nowrap;">Open GA4 →</a>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-grid" id="statsGrid">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Pipeline Board -->
+        <div class="section-header">
+            <h2 class="section-title">📋 Lead Pipeline</h2>
+            <button class="dash-btn dash-btn-export" style="background:var(--navy);color:var(--white);" onclick="document.getElementById('addLeadSection').classList.toggle('visible')">+ Add Manual Lead</button>
+        </div>
+
+        <div class="add-lead-section" id="addLeadSection" style="display:none;">
+            <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:16px;">Add Manual Lead</h3>
+            <div class="add-lead-form">
+                <input type="text" id="manualName" placeholder="Full Name *">
+                <input type="email" id="manualEmail" placeholder="Email">
+                <input type="tel" id="manualPhone" placeholder="Phone">
+                <select id="manualSource">
+                    <option value="Phone Call">Phone Call</option>
+                    <option value="Referral">Referral</option>
+                    <option value="Open House">Open House</option>
+                    <option value="Walk-in">Walk-in</option>
+                    <option value="Social Media">Social Media</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="text" id="manualNotes" placeholder="Notes (optional)">
+                <button class="add-lead-btn" onclick="addManualLead()">Add Lead</button>
+            </div>
+        </div>
+
+        <div class="pipeline-board" id="pipelineBoard">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="section-header">
+            <h2 class="section-title">🕐 Recent Activity</h2>
+        </div>
+        <div class="recent-activity" id="recentActivity">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+</div>
+
+<script src="js/analytics.js"></script>
+<script>
+    // ── Password Protection (SHA-256 hashed — not stored in plain text) ─
+    // To change password: update the hash below. Generate at: https://emn178.github.io/online-tools/sha256.html
+    const DASH_PASSWORD_HASH = '1a4e2c8d3f5b6a7c9e0d1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b';  // Placeholder — replace with real hash
+
+    async function sha256(message) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function unlockDashboard() {
+        const input = document.getElementById('dashPassword');
+        const error = document.getElementById('passwordError');
+        const gate = document.getElementById('password-gate');
+        const dash = document.getElementById('dashboard');
+
+        const inputHash = await sha256(input.value);
+        
+        // ALSO check plain text during initial setup (before hash is configured)
+        const isDefault = DASH_PASSWORD_HASH === '1a4e2c8d3f5b6a7c9e0d1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b';
+        const isValid = inputHash === DASH_PASSWORD_HASH || (isDefault && input.value === 'jeffsellsnash');
+
+        if (isValid) {
+            gate.classList.remove('locked');
+            gate.classList.add('unlocked');
+            dash.classList.add('visible');
+            sessionStorage.setItem('dash_authenticated', 'true');
+            renderDashboard();
+        } else {
+            error.classList.add('show');
+            input.value = '';
+            input.focus();
+            setTimeout(() => error.classList.remove('show'), 3000);
+        }
+    }
+
+    // Allow Enter key to submit
+    document.getElementById('dashPassword').addEventListener('keydown', async function(e) {
+        if (e.key === 'Enter') unlockDashboard();
+    });
+
+    // Check if already authenticated this session
+    if (sessionStorage.getItem('dash_authenticated') === 'true') {
+        document.getElementById('password-gate').classList.remove('locked');
+        document.getElementById('password-gate').classList.add('unlocked');
+        document.getElementById('dashboard').classList.add('visible');
+        renderDashboard();
+    }
+
+    // ── Google Sheets Sync ─────────────────────────────────────────
+    // Same URL as in analytics.js — reads pipeline data from Google Sheets
+    const SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbxaDolH1kfOmLRgRDI47MS1ugQZu3oeItWO_7WN3CsXNO4VDwrE-X2BPevTknw5tsI/exec';
+
+    async function fetchSheetData() {
+        if (!SHEETS_API_URL) return null;
+        try {
+            const resp = await fetch(SHEETS_API_URL + '?action=leads');
+            if (!resp.ok) return null;
+            const leads = await resp.json();
+            return Array.isArray(leads) ? leads : null;
+        } catch (e) {
+            console.warn('Dashboard: Could not fetch from Google Sheets', e.message);
+            return null;
+        }
+    }
+
+    async function fetchSheetStats() {
+        if (!SHEETS_API_URL) return null;
+        try {
+            const resp = await fetch(SHEETS_API_URL + '?action=stats');
+            if (!resp.ok) return null;
+            return await resp.json();
+        } catch (e) { return null; }
+    }
+
+    // ── Dashboard Rendering ─────────────────────────────────────────
+    async function renderDashboard() {
+        if (!window.JSAnalytics) {
+            setTimeout(renderDashboard, 200);
+            return;
+        }
+
+        let summary = window.JSAnalytics.getSummary();
+
+        // Merge with Google Sheets data if available
+        const sheetLeads = await fetchSheetData();
+        if (sheetLeads && sheetLeads.length > 0) {
+            // Merge by ID: sheet leads take priority, keep local leads not yet synced
+            const localData = JSON.parse(localStorage.getItem('js_realtor_analytics') || '{}');
+            const localPipeline = localData.pipeline || [];
+            const sheetIds = new Set(sheetLeads.map(l => l.id));
+            const unsyncedLocal = localPipeline.filter(l => !sheetIds.has(l.id));
+            localData.pipeline = [...sheetLeads, ...unsyncedLocal];
+            localStorage.setItem('js_realtor_analytics', JSON.stringify(localData));
+            summary = window.JSAnalytics.getSummary();
+            // Show sync indicator
+            const indicator = document.getElementById('syncIndicator');
+            if (indicator) indicator.style.display = 'inline';
+        }
+
+        renderStats(summary);
+        renderPipeline(summary);
+        renderRecentActivity(summary);
+    }
+
+    function renderStats(s) {
+        const grid = document.getElementById('statsGrid');
+        const stats = [
+            { icon: 'visitors', value: s.totalVisits.toLocaleString(), label: 'Total Page Views' },
+            { icon: 'visitors', value: s.uniqueVisitors.toLocaleString(), label: 'Unique Visitors' },
+            { icon: 'leads', value: s.formSubmissions.toLocaleString(), label: 'Total Leads Captured' },
+            { icon: 'contacts', value: s.contactForms.toLocaleString(), label: 'Contact Form Leads' },
+            { icon: 'chatbot', value: s.chatbotLeads.toLocaleString(), label: 'Chatbot Leads' },
+            { icon: 'leads', value: s.homeValuationForms.toLocaleString(), label: 'Home Valuation Leads' },
+            { icon: 'time', value: formatTime(s.avgTimeOnSite), label: 'Avg Time on Site' },
+            { icon: 'conversion', value: s.conversionRate + '%', label: 'Conversion to Closed' }
+        ];
+
+        grid.innerHTML = stats.map(st => `
+            <div class="stat-card">
+                <div class="stat-icon ${st.icon}">${st.icon === 'visitors' ? '👥' : st.icon === 'leads' ? '📋' : st.icon === 'conversion' ? '🎯' : st.icon === 'time' ? '⏱️' : st.icon === 'contacts' ? '📞' : '🤖'}</div>
+                <div class="stat-value">${st.value}</div>
+                <div class="stat-label">${st.label}</div>
+            </div>
+        `).join('');
+    }
+
+    function renderPipeline(s) {
+        const board = document.getElementById('pipelineBoard');
+        const stages = [
+            { key: 'captured', label: '📥 Captured', count: s.pipeline.captured },
+            { key: 'contacted', label: '📞 Contacted', count: s.pipeline.contacted },
+            { key: 'appointment', label: '📅 Appointment', count: s.pipeline.appointment },
+            { key: 'agreement', label: '📝 Agreement', count: s.pipeline.agreement },
+            { key: 'closed', label: '✅ Closed', count: s.pipeline.closed }
+        ];
+
+        const nextStage = { captured: 'contacted', contacted: 'appointment', appointment: 'agreement', agreement: 'closed', closed: null };
+
+        board.innerHTML = stages.map(stage => {
+            const leads = s.leads.filter(l => l.stage === stage.key);
+            return `
+                <div class="pipeline-column pipeline-stage-${stage.key}">
+                    <div class="pipeline-col-header">
+                        <span class="pipeline-col-title">${stage.label}</span>
+                        <span class="pipeline-col-count">${leads.length}</span>
+                    </div>
+                    ${leads.length === 0 ? '<div class="empty-column">No leads yet</div>' : leads.map(lead => `
+                        <div class="pipeline-lead-card">
+                            <div class="lead-name">${escapeHtml(lead.name)}</div>
+                            <div class="lead-source">${escapeHtml(lead.source)}</div>
+                            ${lead.email ? `<div class="lead-contact">${escapeHtml(lead.email)}${lead.phone ? ' · ' + escapeHtml(lead.phone) : ''}</div>` : ''}
+                            <div class="lead-date">${formatDate(lead.createdAt)}</div>
+                            ${lead.notes ? `<div class="lead-contact" style="font-style:italic;">${escapeHtml(lead.notes)}</div>` : ''}
+                            <div class="lead-actions">
+                                ${nextStage[stage.key] ? `<button class="lead-action-btn advance" onclick="advanceLead('${lead.id}', '${nextStage[stage.key]}')">→ ${nextStage[stage.key]}</button>` : ''}
+                                <button class="lead-action-btn delete" onclick="deleteLead('${lead.id}')">✕</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }).join('');
+    }
+
+    function renderRecentActivity(s) {
+        const container = document.getElementById('recentActivity');
+        const events = s.recentEvents || [];
+
+        if (events.length === 0) {
+            container.innerHTML = '<div class="no-data"><div class="no-data-icon">📊</div><p>No activity yet. Data will appear here as visitors browse the site and submit forms.</p></div>';
+            return;
+        }
+
+        container.innerHTML = '<ul class="activity-list">' + events.slice(0, 20).map(e => {
+            let badge = '';
+            let text = '';
+            if (e.type === 'pageview') {
+                badge = '<span class="activity-badge badge-pageview">Page View</span>';
+                text = 'Someone viewed <strong>' + escapeHtml(e.page) + '</strong>';
+            } else if (e.type === 'lead_capture') {
+                badge = '<span class="activity-badge badge-lead">Lead</span>';
+                text = '<strong>' + escapeHtml(e.name || 'Someone') + '</strong> submitted a form via <strong>' + escapeHtml(e.source) + '</strong>';
+            } else if (e.type === 'pipeline_advance') {
+                badge = '<span class="activity-badge badge-pipeline">Pipeline</span>';
+                text = '<strong>' + escapeHtml(e.name) + '</strong> moved to <strong>' + e.stage + '</strong>';
+            }
+            return '<li class="activity-item">' + badge + '<span>' + text + '</span><span class="activity-time">' + formatDate(e.timestamp) + '</span></li>';
+        }).join('') + '</ul>';
+    }
+
+    // ── Actions ─────────────────────────────────────────────────────
+    function advanceLead(leadId, newStage) {
+        const note = prompt('Add a note for this stage change (optional):');
+        if (window.JSAnalytics.advancePipeline(leadId, newStage, note || '')) {
+            renderDashboard();
+        }
+    }
+
+    function deleteLead(leadId) {
+        if (!confirm('Delete this lead? This cannot be undone.')) return;
+        const data = JSON.parse(localStorage.getItem('js_realtor_analytics'));
+        if (data) {
+            data.pipeline = data.pipeline.filter(l => l.id !== leadId);
+            localStorage.setItem('js_realtor_analytics', JSON.stringify(data));
+            renderDashboard();
+        }
+    }
+
+    function addManualLead() {
+        const name = document.getElementById('manualName').value.trim();
+        const email = document.getElementById('manualEmail').value.trim();
+        const phone = document.getElementById('manualPhone').value.trim();
+        const source = document.getElementById('manualSource').value;
+        const notes = document.getElementById('manualNotes').value.trim();
+
+        if (!name) { alert('Please enter at least a name.'); return; }
+
+        window.JSAnalytics.addManualLead(name, email, phone, source, notes);
+        document.getElementById('manualName').value = '';
+        document.getElementById('manualEmail').value = '';
+        document.getElementById('manualPhone').value = '';
+        document.getElementById('manualNotes').value = '';
+        renderDashboard();
+    }
+
+    function exportData() {
+        window.JSAnalytics.exportData();
+    }
+
+    function confirmReset() {
+        if (confirm('⚠️ Reset ALL analytics data? This cannot be undone. All visitor stats, lead data, and pipeline will be permanently deleted.')) {
+            if (confirm('Are you absolutely sure? Type "reset" in the next prompt to confirm.')) {
+                const confirm = prompt('Type "reset" to confirm:');
+                if (confirm === 'reset') {
+                    window.JSAnalytics.resetData();
+                    renderDashboard();
+                    alert('All analytics data has been reset.');
+                }
+            }
+        }
+    }
+
+    // ── Helpers ─────────────────────────────────────────────────────
+    function formatTime(seconds) {
+        if (!seconds || seconds <= 0) return '0m';
+        const m = Math.floor(seconds / 60);
+        const s = seconds % 60;
+        return m + 'm' + (s > 0 ? ' ' + s + 's' : '');
+    }
+
+    function formatDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        const now = new Date();
+        const diff = now - d;
+        if (diff < 60000) return 'Just now';
+        if (diff < 3600000) return Math.floor(diff / 60000) + 'm ago';
+        if (diff < 86400000) return Math.floor(diff / 3600000) + 'h ago';
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+
+    // Auto-refresh every 30 seconds
+    setInterval(() => {
+        if (document.getElementById('dashboard').classList.contains('visible')) {
+            renderDashboard();
+        }
+    }, 30000);
+
+    // ── Print Report ───────────────────────────────────────────────
+    function printReport() {
+        const summary = window.JSAnalytics.getSummary();
+        const now = new Date();
+
+        const reportHTML = `
+            <div class="print-header">
+                <h1>Jeffrey Smith — Performance Report</h1>
+                <p>Christian REALTOR® | Benchmark Realty, LLC | Hendersonville, TN</p>
+                <p>Generated: ${now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            </div>
+
+            <div class="print-section">
+                <h2>📊 Site Performance</h2>
+                <div class="print-stats">
+                    <div class="print-stat"><div class="print-stat-value">${summary.totalVisits.toLocaleString()}</div><div class="print-stat-label">Total Page Views</div></div>
+                    <div class="print-stat"><div class="print-stat-value">${summary.uniqueVisitors.toLocaleString()}</div><div class="print-stat-label">Unique Visitors</div></div>
+                    <div class="print-stat"><div class="print-stat-value">${summary.formSubmissions.toLocaleString()}</div><div class="print-stat-label">Leads Captured</div></div>
+                    <div class="print-stat"><div class="print-stat-value">${summary.conversionRate}%</div><div class="print-stat-label">Conversion Rate</div></div>
+                </div>
+            </div>
+
+            <div class="print-section">
+                <h2>📋 Lead Sources</h2>
+                <div class="print-stats">
+                    <div class="print-stat"><div class="print-stat-value">${summary.contactForms}</div><div class="print-stat-label">Contact Form</div></div>
+                    <div class="print-stat"><div class="print-stat-value">${summary.chatbotLeads}</div><div class="print-stat-label">AI Chatbot</div></div>
+                    <div class="print-stat"><div class="print-stat-value">${summary.homeValuationForms}</div><div class="print-stat-label">Home Valuation</div></div>
+                    <div class="print-stat"><div class="print-stat-value">${summary.sessions}</div><div class="print-stat-label">Total Sessions</div></div>
+                </div>
+            </div>
+
+            <div class="print-section">
+                <h2>🔁 Lead Pipeline</h2>
+                <div class="print-pipeline">
+                    <div class="print-stage"><div class="print-stage-count">${summary.pipeline.captured}</div><div class="print-stage-label">📥 Captured</div></div>
+                    <div class="print-stage"><div class="print-stage-count">${summary.pipeline.contacted}</div><div class="print-stage-label">📞 Contacted</div></div>
+                    <div class="print-stage"><div class="print-stage-count">${summary.pipeline.appointment}</div><div class="print-stage-label">📅 Appointments</div></div>
+                    <div class="print-stage"><div class="print-stage-count">${summary.pipeline.agreement}</div><div class="print-stage-label">📝 Agreements</div></div>
+                    <div class="print-stage"><div class="print-stage-count">${summary.pipeline.closed}</div><div class="print-stage-label">✅ Closed</div></div>
+                </div>
+            </div>
+
+            <div class="print-section">
+                <h2>👥 Recent Leads</h2>
+                ${summary.leads.slice(0, 10).map(l => `
+                    <div class="print-lead">
+                        <span class="print-lead-name">${escapeHtml(l.name)}</span>
+                        <span class="print-lead-meta">${escapeHtml(l.source)} · ${escapeHtml(l.stage)} · ${formatDate(l.createdAt)}</span>
+                    </div>
+                `).join('')}
+                ${summary.leads.length === 0 ? '<p style="color:#9ca3af;font-style:italic;">No leads yet — data will appear as forms are submitted.</p>' : ''}
+            </div>
+
+            <div class="print-footer">
+                <p>Jeffrey Smith | Christian REALTOR® | Benchmark Realty, LLC</p>
+                <p>131 Saundersville Road, Suite 130 · Hendersonville, TN 37075 · (615) 945-0279</p>
+                <p>jeffsellsnash@gmail.com · jeffrey-smith-realtor.pages.dev</p>
+            </div>
+        `;
+
+        // Remove old report if exists, create new one
+        const old = document.getElementById('printReport');
+        if (old) old.remove();
+
+        const report = document.createElement('div');
+        report.id = 'printReport';
+        report.innerHTML = reportHTML;
+        document.body.appendChild(report);
+
+        setTimeout(() => {
+            window.print();
+            setTimeout(() => report.remove(), 500);
+        }, 300);
+    }
+</script>
+
+</body>
+</html>

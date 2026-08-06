@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get a free home valuation from {{AGENT_FULL_NAME}}, REALTOR® at {{BROKERAGE_FULL}}. Data-driven CMA for {{CITY}} {{STATE}} homeowners.">
+    <meta property="og:title" content="Free Home Valuation | {{AGENT_FULL_NAME}} | REALTOR® | {{CITY}} {{STATE}}">
+    <meta property="og:description" content="Find out what your {{CITY}} home is worth. Free, no-obligation comparative market analysis from {{AGENT_FULL_NAME}}.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>{{INITIALS}}</text></svg>">
+    <title>Free Home Valuation | {{AGENT_FULL_NAME}} | REALTOR® | {{CITY}}, {{STATE}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        .valuation-page { background: var(--bg-primary); }
+
+        .valuation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 52px;
+            align-items: start;
+        }
+
+        .valuation-form-wrap {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            position: sticky;
+            top: 100px;
+        }
+
+        .valuation-form-wrap h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .valuation-form-wrap .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .valuation-form-wrap .form-group { margin-bottom: {{YEARS_IN_AREA}}px; }
+        .valuation-form-wrap .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .valuation-form-wrap .form-group input,
+        .valuation-form-wrap .form-group textarea,
+        .valuation-form-wrap .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .valuation-form-wrap .form-group input:focus,
+        .valuation-form-wrap .form-group textarea:focus,
+        .valuation-form-wrap .form-group select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+        }
+
+        .valuation-form-wrap .form-group textarea { min-height: 100px; resize: vertical; }
+
+        .valuation-form-wrap .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .valuation-form-wrap .form-submit:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 48px 24px;
+        }
+
+        .form-success.show { display: block; }
+        .form-success-icon { font-size: 3.5rem; margin-bottom: 16px; }
+        .form-success h3 { font-family: 'Playfair Display', serif; color: var(--text-primary); margin-bottom: 10px; font-size: 1.4rem; }
+        .form-success p { color: var(--text-muted); line-height: 1.7; }
+
+        /* Info side */
+        .valuation-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .valuation-info p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .cma-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            transition: var(--transition);
+        }
+
+        .cma-card:hover {
+            border-color: var(--gold);
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cma-card-icon {
+            width: 52px; height: 52px;
+            border-radius: var(--radius);
+            background: rgba(201,168,76,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .cma-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .cma-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 32px 0;
+        }
+
+        .stat-card {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 24px 16px;
+            text-align: center;
+        }
+
+        .stat-card .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-card .lbl {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.65);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .testimonial-inline {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            border-left: 4px solid var(--gold);
+            margin-top: 32px;
+        }
+
+        .testimonial-inline blockquote {
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .testimonial-inline .attribution {
+            margin-top: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-inline .attribution span {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .faq-section { margin-top: 60px; }
+
+        .faq-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .faq-item {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover { border-color: var(--gold); }
+
+        .faq-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0;
+        }
+
+        .faq-item .faq-toggle {
+            font-size: 1.3rem;
+            color: var(--gold);
+            transition: var(--transition);
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .faq-item .faq-answer {
+            display: none;
+            margin-top: 14px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .faq-item.open .faq-answer { display: block; }
+        .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+        @media (max-width: 1024px) {
+            .valuation-grid { grid-template-columns: 1fr; }
+            .valuation-form-wrap { position: static; }
+            .stats-row { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <!-- Google Analytics (GA4) — replace G-XXXXXXXXXX with your Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-XXXXXXXXXX");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="{{AGENT_FULL_NAME}} | Christian REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{AGENT_FULL_NAME}} | Christian REALTOR | Hendersonville TN">
+    <meta name="twitter:description" content="Faith-driven real estate in Hendersonville, TN. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+<link rel="canonical" href="https://jeffrey-smith-realtor.pages.dev/home-valuation">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">{{INITIALS}}</div>
+                <span class="nav-logo-text">{{AGENT_FULL_NAME}}</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/listings">Listings</a></li>
+                <li><a href="/neighborhoods">Neighborhoods</a></li>
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-dropdown-toggle" onclick="return false">Resources ▾</a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                        <li><a href="/home-valuation">Home Valuation</a></li>
+                        <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                        <li><a href="/sellers-guide">Seller's Guide</a></li>
+                        <li><a href="/communities">Communities</a></li>
+                    </ul>
+                </li>
+                <li><a href="/favorites">❤️ Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.7rem;font-weight:700;margin-left:2px;display:none;">0</span></a></li>
+                <li><a href="/contact" class="nav-cta">Contact {{AGENT_FIRST_NAME}}</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/listings">Listings</a>
+        <a href="/neighborhoods">Neighborhoods</a>
+        <button class="mobile-dropdown-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▸')?'Resources ▾':'Resources ▸'">Resources ▸</button>
+        <div class="mobile-submenu">
+                        <a href="/blog">📝 Blog</a>
+<a href="/mortgage-calculator">📊 Mortgage Calculator</a>
+            <a href="/home-valuation">🏠 Home Valuation</a>
+            <a href="/buyers-guide">📘 Buyer's Guide</a>
+            <a href="/sellers-guide">📗 Seller's Guide</a>
+            <a href="/communities">📍 Communities</a>
+            <a href="/testimonials">⭐ Reviews</a>
+        </div>
+        <a href="/favorites">❤️ My Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.75rem;font-weight:700;display:none;">0</span></a>
+        <a href="/contact" class="mobile-cta">Contact {{AGENT_FIRST_NAME}}</a>
+    </div>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb">
+                <a href="/">Home</a> <span>›</span> Home Valuation
+            </div>
+            <h1 class="section-title">What's Your Home Worth?</h1>
+            <p class="section-subtitle">
+                Get a free, data-driven comparative market analysis from a REALTOR® who knows {{CITY}} block by block.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section valuation-page">
+        <div class="section-inner">
+            <div class="valuation-grid">
+                <!-- EDUCATION FIRST — teaches before asking -->
+                <div class="valuation-info reveal">
+                    <h2>Before You Request a Number, Understand How It Works</h2>
+                    <p>
+                        Online "instant valuation" tools (Zillow, Redfin, etc.) can be off by 10–20% or more. They don't know about your
+                        remodeled kitchen, your lake view, or that the comp down the street sold to a family member
+                        below market. Here's how a real, agent-prepared CMA actually works — and why it's worth the 48-hour wait.
+                    </p>
+
+                    <div class="stats-row reveal">
+                        <div class="stat-card">
+                            <div class="num">10–20%</div>
+                            <div class="lbl">Online Estimate Error Margin</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="num">48hrs</div>
+                            <div class="lbl">Typical CMA Turnaround</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="num">100%</div>
+                            <div class="lbl">Free, No Obligation</div>
+                        </div>
+                    </div>
+
+                    <h2 style="margin-top: 8px;">What Goes Into {{AGENT_FIRST_NAME}}'s CMA?</h2>
+
+                    <div class="cma-card reveal">
+                        <div class="cma-card-icon">📊</div>
+                        <div>
+                            <h4>Active Comparable Sales</h4>
+                            <p>Homes currently on the market similar to yours — your direct competition. {{AGENT_FIRST_NAME}} analyzes pricing, days on market, and positioning strategy.</p>
+                        </div>
+                    </div>
+
+                    <div class="cma-card reveal">
+                        <div class="cma-card-icon">✅</div>
+                        <div>
+                            <h4>Recently Sold Properties</h4>
+                            <p>Closed sales from the past 3–6 months — what buyers actually paid. Weighted by proximity, size, condition, and sale date for maximum accuracy.</p>
+                        </div>
+                    </div>
+
+                    <div class="cma-card reveal">
+                        <div class="cma-card-icon">📈</div>
+                        <div>
+                            <h4>Market Trend Analysis</h4>
+                            <p>Is your neighborhood trending up or down? {{AGENT_FIRST_NAME}} tracks price-per-square-foot trends, absorption rates, and seasonal patterns in {{CITY}}.</p>
+                        </div>
+                    </div>
+
+                    <div class="cma-card reveal">
+                        <div class="cma-card-icon">🎯</div>
+                        <div>
+                            <h4>Personalized Pricing Strategy</h4>
+                            <p>Not a single number — a strategic range with recommendations based on your timeline and goals. Want to sell fast? We'll price aggressively. Want to maximize? We'll position accordingly.</p>
+                        </div>
+                    </div>
+
+                    <div class="cma-card reveal">
+                        <div class="cma-card-icon">🔍</div>
+                        <div>
+                            <h4>Property-Specific Adjustments</h4>
+                            <p>{{AGENT_FIRST_NAME}} personally reviews your home's features — upgrades, lot premium, view, condition — and adjusts the valuation accordingly. Algorithms can't walk through your home; {{AGENT_FIRST_NAME}} can.</p>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-inline reveal">
+                        <blockquote>
+                            "{{AGENT_FIRST_NAME}}'s market analysis was spot-on. We listed at his recommended price and had three offers
+                            within the first weekend — all above asking. His knowledge of the {{CITY}} market is incredible."
+                        </blockquote>
+                        <div class="attribution">— David & Lisa M. <span>Sold in Durham Farms, 2025</span></div>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div class="faq-section reveal">
+                        <h2>Frequently Asked Questions</h2>
+
+                        <div class="faq-item" onclick="this.classList.toggle('open')">
+                            <h4>How is this different from Zillow's Zestimate? <span class="faq-toggle">+</span></h4>
+                            <div class="faq-answer">
+                                <p>Zestimates and other automated valuation models (AVMs) use public tax records and algorithms — they've never seen your home's interior, don't know about your renovations, and can't account for hyperlocal market conditions. Zillow itself reports a national median error rate of 2.4% for on-market homes and 7.9% for off-market homes. In practice, individual estimates can swing wildly. {{AGENT_FIRST_NAME}}'s CMA is based on hand-selected comps, in-person or detailed owner input, and deep local market knowledge.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="this.classList.toggle('open')">
+                            <h4>Is this really free? What's the catch? <span class="faq-toggle">+</span></h4>
+                            <div class="faq-answer">
+                                <p>Yes, 100% free with zero obligation. {{AGENT_FIRST_NAME}} offers complimentary CMAs because he's confident in the value he provides — most homeowners who receive one end up working with him when they're ready to sell. But there's no pressure, no contract, and no commitment. If you're just curious about your home's value, that's perfectly fine.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="this.classList.toggle('open')">
+                            <h4>How long does it take? <span class="faq-toggle">+</span></h4>
+                            <div class="faq-answer">
+                                <p>{{AGENT_FIRST_NAME}} typically delivers your detailed CMA within 24–48 hours. For urgent requests (e.g., you have an offer and need to decide quickly), he can often turn it around same-day — just mention it in the form or call {{PHONE_DISPLAY}}.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="this.classList.toggle('open')">
+                            <h4>Do I need to be home for the valuation? <span class="faq-toggle">+</span></h4>
+                            <div class="faq-answer">
+                                <p>Not necessarily. {{AGENT_FIRST_NAME}} can prepare an initial CMA based on the information you provide and public records. If you're serious about listing, an in-person walkthrough helps refine the valuation — but it's never required for the free initial analysis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form — appears AFTER education -->
+                <div> class="valuation-form-wrap reveal" id="formWrapper">
+                    <h3>Request Your Free Valuation</h3>
+                    <p class="subtitle">Fill out the form below and {{AGENT_FIRST_NAME}} will prepare a detailed CMA within 24–48 hours.</p>
+
+                    <form id="valuationForm" action="https://formsubmit.co/ajax/{{FORM_EMAIL}}" method="POST">
+                        <input type="hidden" name="_subject" value="Home Valuation Request — {{AGENT_FULL_NAME}} Realtor">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="text" name="_honey" style="display:none">
+
+                        <div class="form-group">
+                            <label for="address">Property Address *</label>
+                            <input type="text" id="address" name="address" required placeholder="123 Main Street, {{CITY_STATE_ZIP}}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="propType">Property Type</label>
+                            <select id="propType" name="propType">
+                                <option value="">Select type</option>
+                                <option value="Single Family">Single Family Home</option>
+                                <option value="Townhouse">Townhouse / Condo</option>
+                                <option value="Lakefront">Lakefront Property</option>
+                                <option value="Multi-Family">Multi-Family / Duplex</option>
+                                <option value="Land">Vacant Land</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="beds">Bedrooms</label>
+                            <select id="beds" name="beds">
+                                <option value="">Select</option>
+                                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                                <option value="4">4</option><option value="5">5</option><option value="6+">6+</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="baths">Bathrooms</label>
+                            <select id="baths" name="baths">
+                                <option value="">Select</option>
+                                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                                <option value="4">4</option><option value="5+">5+</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sqft">Approx. Square Footage</label>
+                            <input type="number" id="sqft" name="sqft" placeholder="e.g. 2400" min="500" max="50000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="yearBuilt">Year Built (approx.)</label>
+                            <input type="number" id="yearBuilt" name="yearBuilt" placeholder="e.g. 2005" min="{{YEARS_IN_AREA}}00" max="2026">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="upgrades">Recent Upgrades or Features</label>
+                            <textarea id="upgrades" name="upgrades" placeholder="Tell {{AGENT_FIRST_NAME}} about any renovations, upgrades, or special features (new roof, remodeled kitchen, pool, etc.)"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="timeline">When Are You Thinking of Selling?</label>
+                            <select id="timeline" name="timeline">
+                                <option value="">Select timeline</option>
+                                <option value="Immediately">Immediately — ready to list</option>
+                                <option value="1-3 Months">Within 1–3 months</option>
+                                <option value="3-6 Months">3–6 months</option>
+                                <option value="6+ Months">6+ months — just curious</option>
+                                <option value="Just Curious">Just curious — no plans to sell</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="valName">Your Name *</label>
+                            <input type="text" id="valName" name="name" required placeholder="Your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="valEmail">Email Address *</label>
+                            <input type="email" id="valEmail" name="email" required placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="valPhone">Phone Number</label>
+                            <input type="tel" id="valPhone" name="phone" placeholder="(615) 555-0123">
+                        </div>
+
+                        <button type="submit" class="form-submit">Get My Free Home Valuation →</button>
+                    </form>
+
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:14px;text-align:center;">
+                        🔒 No obligation. No spam. Your information is private and never shared.
+                    </p>
+
+                    <div class="form-success" id="formSuccess">
+                        <div class="form-success-icon">🏡</div>
+                        <h3>Valuation Request Received!</h3>
+                        <p>Thank you! {{AGENT_FIRST_NAME}} will personally prepare your detailed comparative market analysis and get back to you within 24–48 hours. In the meantime, feel free to browse <a href="/listings" style="color:var(--gold-dark);">current listings</a> to see what homes are selling for in your area.</p>
+                    </div>
+                </div>
+
+                <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="cta-banner-inner">
+            <h2>Thinking About Selling?</h2>
+            <p>Get {{AGENT_FIRST_NAME}}'s comprehensive Seller's Guide — everything you need to know about selling your home in {{CITY}}.</p>
+            <a href="/sellers-guide" class="btn btn-navy">📖 Download the Seller's Guide</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo">
+                    <div class="nav-logo-icon">{{INITIALS}}</div>
+                    <span class="nav-logo-text">{{AGENT_FULL_NAME}}</span>
+                </a>
+                <p>Licensed REALTOR® with {{BROKERAGE_FULL}}. MBA-educated with {{MARKETING_YEARS}} years of marketing expertise. Serving {{CITY}}, {{NEARBY_CITY}} & {{REGION}}.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/about">About {{AGENT_FIRST_NAME}}</a></li>
+                    <li><a href="/listings">Featured Listings</a></li>
+                    <li><a href="/neighborhoods">Neighborhoods</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                    <li><a href="/home-valuation">Home Valuation</a></li>
+                    <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                    <li><a href="/sellers-guide">Seller's Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 {{AGENT_FULL_NAME}} | REALTOR® at {{BROKERAGE_FULL}}. All rights reserved.</div>
+            <div class="footer-realtor">⚖️ Equal Housing Opportunity</div>
+        </div>
+        <div style="max-width:1280px;margin:12px auto 0;font-size:0.72rem;color:rgba(255,255,255,0.3);line-height:1.6;text-align:center;">
+            {{STATE_FULL}} Real Estate Commission Licensed Firm. Each {{BROKERAGE_SHORT}} office is independently owned and operated. All listing data is sourced from RealTracs MLS and is deemed reliable but not guaranteed. REALTOR® is a registered trademark of the National Association of REALTORS®. <a href="/privacy" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Form handling
+        const valuationForm = document.getElementById('valuationForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const submitBtn = valuationForm ? valuationForm.querySelector('button[type="submit"]') : null;
+
+        if (valuationForm) {
+            valuationForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const data = new FormData(valuationForm);
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Sending...';
+                }
+
+                try {
+                    const response = await fetch(valuationForm.action, {
+                        method: 'POST',
+                        body: data,
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    let result = null;
+                    try { result = await response.json(); } catch (e) { result = null; }
+
+                    const explicitFailure = result && (result.success === 'false' || result.success === false);
+
+                    if (response.ok && !explicitFailure) {
+                        valuationForm.style.display = 'none';
+                        formSuccess.classList.add('show');
+                        valuationForm.reset();
+                    } else {
+                        throw new Error((result && result.message) || 'Submission failed');
+                    }
+                } catch (error) {
+                    const rawMsg = (error && error.message) || '';
+                    const isNetworkError = !rawMsg || rawMsg === 'Failed to fetch' || rawMsg.includes('NetworkError');
+                    const msg = isNetworkError ? 'There was an error sending your request.' : rawMsg;
+
+                    if (msg.toLowerCase().includes('activation')) {
+                        alert("✅ Almost there! FormSubmit sent an activation link — click 'Activate Form', then resubmit.");
+                    } else {
+                        alert(msg + ' If this persists, please call {{PHONE_DISPLAY}} directly.');
+                    }
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Get My Free Home Valuation →';
+                    }
+                }
+            });
+        }
+    </script>
+    <script src="js/favorites.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

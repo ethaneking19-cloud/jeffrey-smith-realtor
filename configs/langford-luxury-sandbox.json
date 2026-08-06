@@ -1,0 +1,256 @@
+{
+  "_comment": "SANDBOX DEMO — Experiment freely here. Nothing touches Jeff or Sarah.",
+  "agent": {
+    "fullName": "Victoria Langford",
+    "firstName": "Victoria",
+    "initials": "VL",
+    "designation": "REALTOR®",
+    "email": "victoria@langfordestates.com",
+    "phone": {
+      "display": "(615) 555-8800",
+      "link": "+16155558800",
+      "international": "+1-615-555-8800"
+    },
+    "headshot": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "bio": "Victoria Langford specializes in Nashville luxury estates and high-end new construction. With 20+ years in the luxury market and a background in interior design, she brings an unmatched eye for quality and an elite network of buyers, builders, and investors. Her listings average $2M+ and she has closed over $300M in career sales across Belle Meade, Green Hills, and Brentwood. A Nashville native with deep roots in the community, Victoria is known for white-glove service, absolute discretion, and getting her clients access to off-market properties before they hit the MLS."
+  },
+  "brokerage": {
+    "fullName": "Langford Estates, LLC",
+    "shortName": "Langford Estates"
+  },
+  "location": {
+    "city": "Nashville",
+    "state": "TN",
+    "stateFull": "Tennessee",
+    "zip": "37215",
+    "county": "Davidson County",
+    "region": "Middle Tennessee",
+    "nearbyCity": "Brentwood",
+    "nearbyCity2": "Franklin",
+    "lakeName": "Percy Priest Lake",
+    "lakeAcres": "14,000-acre"
+  },
+  "office": {
+    "address": "4201 Hillsboro Pike, Suite 300",
+    "cityStateZip": "Nashville, TN 37215",
+    "googleMapsEmbed": "https://www.google.com/maps?q=4201+Hillsboro+Pike+Suite+300+Nashville+TN+37215&output=embed"
+  },
+  "forms": {
+    "submitEmail": "Ethan.e.king19@gmail.com"
+  },
+  "marketing": {
+    "yearsExperience": "20+",
+    "yearsInArea": "30",
+    "yearsMarketing": "20+",
+    "education": "Vanderbilt-educated",
+    "specialMove": "20+ years connecting luxury buyers with Nashville's finest estates"
+  },
+  "site": {
+    "projectSlug": "langford-luxury-demo",
+    "domain": "langford-luxury-demo.pages.dev",
+    "storagePrefix": "vlangford",
+    "gaId": "G-XXXXXXXXXX",
+    "fbPixelId": "YOUR_PIXEL_ID"
+  },
+  "seo": {
+    "defaultDescription": "Nashville luxury real estate specialist. $300M+ in career sales. Belle Meade, Green Hills, Brentwood estates.",
+    "defaultOgImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+    "tagline": "Nashville Luxury Real Estate — $300M+ Sold"
+  },
+  "listings": [
+    {
+      "id": 1,
+      "address": "1201 Chickering Road",
+      "city": "Nashville",
+      "state": "TN",
+      "zip": "37215",
+      "price": 4250000,
+      "beds": 6,
+      "baths": 8,
+      "sqft": 8200,
+      "acres": 2.4,
+      "type": "Single Family",
+      "status": "Active",
+      "description": "Exquisite Belle Meade estate on 2.4 manicured acres. Limestone exterior, grand foyer with dual spiral staircases, chef kitchen with marble counters, wine cellar, resort-style pool, 5-car garage.",
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "address": "4400 Warner Place",
+      "city": "Nashville",
+      "state": "TN",
+      "zip": "37205",
+      "price": 3850000,
+      "beds": 5,
+      "baths": 7,
+      "sqft": 7100,
+      "acres": 1.8,
+      "type": "Single Family",
+      "status": "Active",
+      "description": "Stunning new construction in Green Hills. Modern transitional design, floor-to-ceiling windows, rooftop terrace, smart home throughout, private courtyard.",
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+      "featured": true
+    },
+    {
+      "id": 3,
+      "address": "911 Tyne Boulevard",
+      "city": "Nashville",
+      "state": "TN",
+      "zip": "37220",
+      "price": 2950000,
+      "beds": 5,
+      "baths": 6,
+      "sqft": 6200,
+      "acres": 1.2,
+      "type": "Single Family",
+      "status": "Active",
+      "description": "Elegant Oak Hill traditional with contemporary updates. Gourmet kitchen, primary suite with spa bath, screened porch overlooking koi pond, 4-car garage.",
+      "image": "https://images.unsplash.com/photo-1600566753086-00f18f6b0050?auto=format&fit=crop&w=800&q=80",
+      "featured": false
+    },
+    {
+      "id": 4,
+      "address": "302 Deer Park Drive",
+      "city": "Brentwood",
+      "state": "TN",
+      "zip": "37027",
+      "price": 2250000,
+      "beds": 6,
+      "baths": 7,
+      "sqft": 7500,
+      "acres": 3.1,
+      "type": "Single Family",
+      "status": "Active",
+      "description": "Private Brentwood compound. Gated entry, heated pool with cabana, home theater, tennis court, full smart-home automation, 6-stall barn.",
+      "image": "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=800&q=80",
+      "featured": true
+    },
+    {
+      "id": 5,
+      "address": "2112 Ashwood Avenue",
+      "city": "Nashville",
+      "state": "TN",
+      "zip": "37212",
+      "price": 1750000,
+      "beds": 4,
+      "baths": 5,
+      "sqft": 4800,
+      "acres": 0.5,
+      "type": "Single Family",
+      "status": "Pending",
+      "description": "Charming Belmont-Hillsboro historic renovation. Original hardwood, exposed brick, chef kitchen, carriage house guest suite, walkable to 12South.",
+      "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80",
+      "featured": false
+    },
+    {
+      "id": 6,
+      "address": "6800 Charlotte Pike #400",
+      "city": "Nashville",
+      "state": "TN",
+      "zip": "37209",
+      "price": 1350000,
+      "beds": 3,
+      "baths": 4,
+      "sqft": 3200,
+      "acres": 0,
+      "type": "Condo",
+      "status": "Active",
+      "description": "Penthouse at The Grove. Panoramic downtown views, private elevator, 500-bottle wine wall, concierge, rooftop pool, 3 parking spaces.",
+      "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80",
+      "featured": false
+    }
+  ],
+  "neighborhoods": [
+    {
+      "id": "belle-meade",
+      "name": "Belle Meade",
+      "city": "Nashville",
+      "priceRange": "$2M – $12M+",
+      "description": "Nashville's most prestigious address. Gated estates, historic mansions, old-money charm. Home to CEOs, musicians, and Nashville royalty.",
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "green-hills",
+      "name": "Green Hills",
+      "city": "Nashville",
+      "priceRange": "$1.2M – $5M",
+      "description": "Upscale suburban living with Nashville's best shopping at The Mall at Green Hills. Top-rated schools, new construction, and established neighborhoods.",
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "brentwood",
+      "name": "Brentwood",
+      "city": "Brentwood",
+      "priceRange": "$900K – $4M",
+      "description": "Williamson County's crown jewel. Large lots, top schools, privacy, and proximity to Nashville. The choice for families seeking space and prestige.",
+      "image": "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "id": "twelve-south",
+      "name": "12 South / Belmont",
+      "city": "Nashville",
+      "priceRange": "$800K – $2.5M",
+      "description": "Nashville's trendiest walkable neighborhood. Historic homes, modern infill, steps from the best restaurants, coffee shops, and boutiques in town.",
+      "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=600&q=80"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Margaret & William Hayes",
+      "role": "Belle Meade Homeowners",
+      "text": "Victoria found us our dream estate — off-market, before anyone else knew it existed. Her discretion, taste, and negotiation skills are unmatched. We closed at $400K under asking because of her.",
+      "rating": 5
+    },
+    {
+      "name": "Dr. James Thornton",
+      "role": "Green Hills Seller",
+      "text": "Sold our home in 4 days at 8% over asking. Victoria staged it herself — the photography looked like Architectural Digest. She understands luxury buyers because she IS one.",
+      "rating": 5
+    },
+    {
+      "name": "The Carringtons",
+      "role": "Relocating from NYC",
+      "text": "We flew in for one weekend. Victoria had 12 properties lined up — every single one was exactly what we asked for. We bought on day two. White-glove from start to finish.",
+      "rating": 5
+    },
+    {
+      "name": "Sarah Chen",
+      "role": "First Luxury Purchase",
+      "text": "I was intimidated by the luxury market. Victoria educated me, never talked down to me, and ultimately saved me $150K on a new construction deal the builder tried to overcharge on.",
+      "rating": 5
+    }
+  ],
+  "blogPosts": [
+    {
+      "title": "What $2M Buys You in Nashville vs. Other Cities",
+      "summary": "A comparative look at luxury real estate value — Nashville punches far above its weight.",
+      "date": "2026-07-28",
+      "slug": "what-2m-buys-nashville"
+    },
+    {
+      "title": "Off-Market Listings: How Nashville's Elite Buy and Sell",
+      "summary": "The hidden market of pocket listings and how the right agent gets you access.",
+      "date": "2026-07-20",
+      "slug": "off-market-luxury-nashville"
+    },
+    {
+      "title": "Belle Meade vs. Green Hills: Choosing Your Luxury Enclave",
+      "summary": "An honest comparison of Nashville's two most desirable neighborhoods.",
+      "date": "2026-07-12",
+      "slug": "belle-meade-vs-green-hills"
+    },
+    {
+      "title": "Staging a Luxury Home: The Difference Between $1M and $3M Photography",
+      "summary": "Why professional staging and photography can add six figures to your sale price.",
+      "date": "2026-07-05",
+      "slug": "luxury-staging-photography"
+    },
+    {
+      "title": "Relocating to Nashville: What CEOs and Creatives Need to Know",
+      "summary": "From private schools to private airports — the relocation guide for high-net-worth families.",
+      "date": "2026-06-28",
+      "slug": "relocating-ceo-nashville"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+.freebuff/
+.wrangler/
+deploy-staging/
+dist/
+deploy-business/
+node_modules/
+*.db
+*.db-shm
+*.db-wal

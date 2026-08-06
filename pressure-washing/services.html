@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Pricing | Nashville ProWash</title>
+    <meta name="description" content="Professional house washing, roof cleaning, driveway cleaning, deck restoration, gutter cleaning and commercial pressure washing in Nashville, TN. Starting at $129. Free quotes.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='15' fill='%23e85d04'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='45' font-weight='900'>PW</text></svg>">
+    <style>
+        .service-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 80px; }
+        .service-detail.reverse { direction: rtl; }
+        .service-detail.reverse .service-detail-text { direction: ltr; }
+        .service-detail img { border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+        .service-detail h3 { font-size: 1.8rem; font-weight: 800; color: var(--navy); margin-bottom: 16px; }
+        .service-detail p { color: var(--gray-500); line-height: 1.7; margin-bottom: 16px; }
+        .service-bullets { list-style: none; margin-bottom: 20px; }
+        .service-bullets li { margin-bottom: 8px; color: var(--gray-700); display: flex; align-items: center; gap: 8px; }
+        .service-bullets li::before { content: '✓'; color: var(--orange); font-weight: 900; }
+        .estimate-calc { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow); }
+        .estimate-calc h4 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 20px; }
+        @media (max-width: 768px) { .service-detail { grid-template-columns: 1fr; gap: 32px; } .service-detail.reverse { direction: ltr; } }
+    </style>
+    <link rel="canonical" href="https://nashville-prowash.pages.dev/services">
+</head>
+<body>
+
+<nav class="nav scrolled" id="nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><span class="nav-logo-icon">💧</span>Nashville ProWash</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="gallery.html">Our Work</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="tel:6155550142" class="nav-phone">📞 (615) 555-0142</a>
+        <a href="index.html#quote" class="nav-cta">Free Quote</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Our Services & Pricing</h1>
+        <p>Professional exterior cleaning with transparent pricing. Every surface, done right.</p>
+    </div>
+</section>
+
+<!-- Service Detail Sections -->
+<section class="section">
+    <div class="container">
+        <!-- House Washing -->
+        <div class="service-detail reveal" id="house-washing">
+            <div>
+                <h3>🏠 House Washing (Soft Wash)</h3>
+                <p>I use <strong>low-pressure soft washing</strong> — not high-pressure blasting — to safely remove algae, mildew, dirt, and grime from your home's exterior. This gentle method protects your siding (vinyl, brick, stucco, HardiePlank, wood) while delivering a deeper, longer-lasting clean.</p>
+                <ul class="service-bullets">
+                    <li>Eliminates green & black algae at the root</li>
+                    <li>Safe for all siding types — won't void warranties</li>
+                    <li>Includes soffits, fascia, gutters (exterior), and trim</li>
+                    <li>Results last 12–18 months in TN climate</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;">Starting at <strong style="font-size:1.5rem;">$299</strong> <small>up to 2,000 sq ft</small></p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" alt="House washing">
+        </div>
+
+        <!-- Roof Cleaning -->
+        <div class="service-detail reverse reveal" id="roof-cleaning">
+            <img src="https://images.unsplash.com/photo-1625602812206-5ec545ca1231?auto=format&fit=crop&w=600&q=80" alt="Roof cleaning">
+            <div class="service-detail-text">
+                <h3>🏗️ Roof Cleaning (Soft Wash)</h3>
+                <p>Those black streaks on your roof? That's <strong>gloeocapsa magma</strong> — an algae that feeds on limestone in asphalt shingles. Our soft wash treatment kills it at the root and prevents regrowth for 2–3 years, without the damage that pressure washing causes to shingles.</p>
+                <ul class="service-bullets">
+                    <li>Extends roof life — prevents granule loss</li>
+                    <li>Won't void shingle manufacturer warranties</li>
+                    <li>Improves energy efficiency (lighter roof = less heat)</li>
+                    <li>Includes moss & lichen removal</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;">Starting at <strong style="font-size:1.5rem;">$349</strong> <small>per roof section</small></p>
+            </div>
+        </div>
+
+        <!-- Driveway -->
+        <div class="service-detail reveal" id="driveway">
+            <div>
+                <h3>🛤️ Driveway & Concrete Cleaning</h3>
+                <p>High-pressure hot water + commercial-grade surface cleaners restore your concrete to factory-fresh condition. I remove oil stains, tire marks, rust, gum, mildew, and years of embedded grime — no chemicals that harm your lawn.</p>
+                <ul class="service-bullets">
+                    <li>Hot water extraction for deep oil stain removal</li>
+                    <li>Surface cleaner for streak-free results</li>
+                    <li>Includes sidewalks, walkways & patios</li>
+                    <li>Optional sealant available for protection</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;">Starting at <strong style="font-size:1.5rem;">$149</strong> <small>standard 2-car driveway</small></p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80" alt="Driveway cleaning">
+        </div>
+
+        <!-- Deck -->
+        <div class="service-detail reverse reveal" id="deck">
+            <img src="https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=600&q=80" alt="Deck restoration">
+            <div class="service-detail-text">
+                <h3>🌳 Deck & Patio Restoration</h3>
+                <p>I bring weathered, gray decks back to life. Our process removes old stain, mildew, and surface damage, then applies a premium stain and sealant that protects against Nashville's humid summers and wet winters.</p>
+                <ul class="service-bullets">
+                    <li>Deep clean + brighten wood fibers</li>
+                    <li>Premium stain & seal (multiple color options)</li>
+                    <li>Also: composite decks, stone patios, fences</li>
+                    <li>Extends deck life by 3–5 years</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;">Starting at <strong style="font-size:1.5rem;">$199</strong> <small>standard deck</small></p>
+            </div>
+        </div>
+
+        <!-- Gutter -->
+        <div class="service-detail reveal" id="gutter">
+            <div>
+                <h3>🍃 Gutter Cleaning & Flushing</h3>
+                <p>Clogged gutters cause foundation damage, roof leaks, and pest infestations. I hand-remove all debris, flush downspouts, and ensure proper drainage — plus haul away all the gunk so you don't have to.</p>
+                <ul class="service-bullets">
+                    <li>Full hand-removal + downspout flush</li>
+                    <li>Includes debris bagging & removal</li>
+                    <li>Gutter condition inspection included</li>
+                    <li>Recommended: 2x per year in TN</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;">Starting at <strong style="font-size:1.5rem;">$129</strong> <small>single-story home</small></p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a289e?auto=format&fit=crop&w=600&q=80" alt="Gutter cleaning">
+        </div>
+    </div>
+</section>
+
+<!-- Quick Estimate Calculator -->
+<section class="section" style="background:var(--gray-50);">
+    <div class="container" style="max-width:600px;">
+        <div class="section-header reveal">
+            <span class="section-label">Estimate Tool</span>
+            <h2 class="section-title">Quick Price Estimate</h2>
+            <p class="section-subtitle">Get a ballpark range — no personal info required.</p>
+        </div>
+        <div class="estimate-calc reveal">
+            <form id="estimateForm">
+                <div class="form-group">
+                    <label for="estimateService">Service</label>
+                    <select id="estimateService">
+                        <option value="house">House Washing</option>
+                        <option value="roof">Roof Cleaning</option>
+                        <option value="driveway">Driveway Cleaning</option>
+                        <option value="deck">Deck & Patio</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sqft">Approx. Square Footage</label>
+                    <input type="number" id="sqft" value="2000" min="500" max="10000">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Calculate Estimate →</button>
+            </form>
+            <div id="estimateResult"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container" style="text-align:center;">
+        <h2 class="section-title" style="color:white;">Ready for an Exact Quote?</h2>
+        <p style="color:rgba(255,255,255,0.85); margin-bottom:24px;">The estimate tool gives you a range — but for an exact, no-obligation quote tailored to your property, let's talk.</p>
+        <a href="index.html#quote" class="btn btn-white">Get Your Free Quote →</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>💧 Nashville ProWash</h3>
+                <p>Nashville's trusted exterior cleaning company. Fully licensed and insured.</p>
+            </div>
+            <div><h4>Services</h4><ul><li><a href="#house-washing">House Washing</a></li><li><a href="#roof-cleaning">Roof Cleaning</a></li><li><a href="#driveway">Driveway</a></li><li><a href="#deck">Deck Restoration</a></li><li><a href="#gutter">Gutter Cleaning</a></li></ul></div>
+            <div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Our Work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+            <div><h4>Contact</h4><ul><li>📞 (615) 555-0142</li><li>✉️ hello@nashvilleprowash.com</li><li>📍 Nashville, TN 37203</li></ul></div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nashville ProWash. All rights reserved.</p>
+            <p>Licensed & Insured in Tennessee</p>
+        </div>
+    </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<script src="js/main.js"></script>
+</body>
+</html>

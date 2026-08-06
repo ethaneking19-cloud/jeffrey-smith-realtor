@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read client reviews and testimonials for {{AGENT_FULL_NAME}}, Christian REALTOR® at {{BROKERAGE_FULL}}. 5-star rated agent serving {{CITY}}, {{STATE}}.">
+    <meta property="og:title" content="Client Reviews | {{AGENT_FULL_NAME}} | Christian REALTOR® | {{CITY}} {{STATE}}">
+    <meta property="og:description" content="See why clients consistently rate {{AGENT_FULL_NAME}} 5 stars. Read honest reviews from home buyers and sellers in {{CITY}}, {{STATE}}.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>{{INITIALS}}</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <title>Client Reviews | {{AGENT_FULL_NAME}} | Christian REALTOR® | {{CITY}}, {{STATE}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .reviews-page { background: var(--bg-primary); }
+
+        .reviews-summary {
+            background: var(--navy);
+            border-radius: var(--radius-xl);
+            padding: 48px 40px;
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 48px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            align-items: center;
+        }
+
+        .summary-stat .big {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .summary-stat .lbl {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.55);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 6px;
+        }
+
+        .summary-stars {
+            font-size: 2.2rem;
+            color: var(--gold);
+            letter-spacing: 6px;
+            margin-bottom: 4px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .review-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 20px;
+            min-height: 80px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .review-avatar {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .review-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .review-role {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .review-platform {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: var(--gold-dark);
+            font-weight: 600;
+            background: rgba(201,168,76,0.12);
+            padding: 3px 10px;
+            border-radius: 50px;
+        }
+
+        .zillow-embed {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            text-align: center;
+            margin-top: 48px;
+            border: 1px solid var(--border-color);
+        }
+
+        .zillow-embed h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .zillow-embed p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .zillow-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1273eb;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .zillow-btn:hover {
+            background: #0d5fc7;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba({{YEARS_IN_AREA}},115,235,0.35);
+        }
+
+        .leave-review {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .leave-review h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .leave-review p {
+            color: rgba(26,39,68,0.7);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .reviews-summary {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                padding: 32px 24px;
+            }
+            .reviews-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{GA_ID}}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "{{GA_ID}}");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://{{PROJECT_SLUG}}.pages.dev/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="{{AGENT_FULL_NAME}} | Christian REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{AGENT_FULL_NAME}} | Christian REALTOR | {{CITY}} {{STATE}}">
+    <meta name="twitter:description" content="Faith-driven real estate in {{CITY}}, {{STATE}}. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://{{PROJECT_SLUG}}.pages.dev/og-image.jpg">
+<link rel="canonical" href="https://{{PROJECT_SLUG}}.pages.dev/testimonials">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">{{INITIALS}}</div>
+                <span class="nav-logo-text">{{AGENT_FULL_NAME}}</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/listings">Listings</a></li>
+                <li><a href="/neighborhoods">Neighborhoods</a></li>
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-dropdown-toggle" onclick="return false">Resources ▾</a>
+                    <ul class="nav-dropdown-menu">                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                        <li><a href="/home-valuation">Home Valuation</a></li>
+                        <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                        <li><a href="/sellers-guide">Seller's Guide</a></li>
+                        <li><a href="/communities">Communities</a></li>
+                        <li><a href="/testimonials">Reviews</a></li>
+                    </ul>
+                </li>
+                <li><a href="/favorites">❤️ Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.7rem;font-weight:700;margin-left:2px;display:none;">0</span></a></li>
+                <li><a href="/contact" class="nav-cta">Contact {{AGENT_FIRST_NAME}}</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/listings">Listings</a>
+        <a href="/neighborhoods">Neighborhoods</a>
+        <button class="mobile-dropdown-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▸')?'Resources ▾':'Resources ▸'">Resources ▸</button>
+        <div class="mobile-submenu">
+                        <a href="/blog">📝 Blog</a>
+<a href="/mortgage-calculator">📊 Mortgage Calculator</a>
+            <a href="/home-valuation">🏠 Home Valuation</a>
+            <a href="/buyers-guide">📘 Buyer's Guide</a>
+            <a href="/sellers-guide">📗 Seller's Guide</a>
+            <a href="/communities">📍 Communities</a>
+            <a href="/testimonials">⭐ Reviews</a>
+        </div>
+        <a href="/favorites">❤️ My Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.75rem;font-weight:700;display:none;">0</span></a>
+        <a href="/contact" class="mobile-cta">Contact {{AGENT_FIRST_NAME}}</a>
+    </div>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb"><a href="/">Home</a> <span>›</span> Reviews</div>
+            <h1 class="section-title">What Clients Say</h1>
+            <p class="section-subtitle">See why buyers and sellers consistently trust {{AGENT_FULL_NAME}} with their real estate journey.</p>
+        </div>
+    </section>
+
+    <section class="section reviews-page">
+        <div class="section-inner">
+            <div class="reviews-summary reveal">
+                <div class="summary-stat">
+                    <div class="big">5.0</div>
+                    <div class="lbl">Average Rating</div>
+                </div>
+                <div class="summary-stat">
+                    <div class="summary-stars">★★★★★</div>
+                    <div class="lbl">Zillow Reviews</div>
+                </div>
+                <div class="summary-stat">
+                    <div class="big">25+</div>
+                    <div class="lbl">Happy Clients</div>
+                </div>
+                <div class="summary-stat">
+                    <div class="big">100%</div>
+                    <div class="lbl">Would Recommend</div>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "{{AGENT_FIRST_NAME}}'s marketing background is a game-changer. Our home sold in just 4 days at asking price.
+                        His digital strategy made all the difference. Best realtor in {{CITY}}, hands down."
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:linear-gradient(135deg, #c9a84c, #a8892e)">M</div>
+                        <div>
+                            <div class="review-name">Michael & Teresa R.</div>
+                            <div class="review-role">Sold home in Millstone</div>
+                        </div>
+                    </div>
+                    <span class="review-platform">Zillow Review</span>
+                </div>
+
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "We relocated from California and {{AGENT_FIRST_NAME}} made the entire process seamless. He found us the
+                        perfect home in {{CITY}}. His knowledge of the area is incredible."
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:linear-gradient(135deg, #4f46e5, #6366f1)">R</div>
+                        <div>
+                            <div class="review-name">Robert & Karen M.</div>
+                            <div class="review-role">Relocated from CA</div>
+                        </div>
+                    </div>
+                    <span class="review-platform">Zillow Review</span>
+                </div>
+
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "As a first-time homebuyer, I was nervous. {{AGENT_FIRST_NAME}} walked me through everything, answered
+                        every question, and negotiated below asking. I couldn't be happier!"
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:linear-gradient(135deg, #10b981, #34d399)">A</div>
+                        <div>
+                            <div class="review-name">Ashley S.</div>
+                            <div class="review-role">First-time homebuyer</div>
+                        </div>
+                    </div>
+                    <span class="review-platform">Google Review</span>
+                </div>
+
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "{{AGENT_FIRST_NAME}} helped us find an investment property in {{NEARBY_CITY_2}} that's already appreciating.
+                        His eye for value and market trends is remarkable. We'll be back for our next purchase."
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:linear-gradient(135deg, #f59e0b, #fbbf24)">D</div>
+                        <div>
+                            <div class="review-name">David & Lisa K.</div>
+                            <div class="review-role">Real estate investors</div>
+                        </div>
+                    </div>
+                    <span class="review-platform">Zillow Review</span>
+                </div>
+
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "We had a complicated situation — selling one home while buying another with specific
+                        contingency needs. {{AGENT_FIRST_NAME}} navigated it masterfully. Both transactions closed on time."
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:linear-gradient(135deg, #8b5cf6, #a78bfa)">P</div>
+                        <div>
+                            <div class="review-name">The Peterson Family</div>
+                            <div class="review-role">Buy + Sell simultaneously</div>
+                        </div>
+                    </div>
+                    <span class="review-platform">Google Review</span>
+                </div>
+
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "{{AGENT_FIRST_NAME}}'s MBA background shows in every interaction. He breaks down the numbers, explains
+                        the market data, and helps you make a truly informed decision. Not your average agent."
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:linear-gradient(135deg, #0891b2, #22d3ee)">S</div>
+                        <div>
+                            <div class="review-name">Sarah W.</div>
+                            <div class="review-role">Buyer in Durham Farms</div>
+                        </div>
+                    </div>
+                    <span class="review-platform">Zillow Review</span>
+                </div>
+
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "Honest, responsive, and genuinely cares about his clients. {{AGENT_FIRST_NAME}} was available nights
+                        and weekends for questions. You don't find that level of dedication everywhere."
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:linear-gradient(135deg, #3b82f6, #60a5fa)">J</div>
+                        <div>
+                            <div class="review-name">Jason T.</div>
+                            <div class="review-role">Seller in Saundersville</div>
+                        </div>
+                    </div>
+                    <span class="review-platform">Zillow Review</span>
+                </div>
+
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">
+                        "From our first conversation to closing day, {{AGENT_FIRST_NAME}} was organized, communicative, and
+                        strategic. He negotiated hard for us and saved us $15K. Can't recommend enough."
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:linear-gradient(135deg, #ec4899, #f472b6)">C</div>
+                        <div>
+                            <div class="review-name">Chris & Amanda L.</div>
+                            <div class="review-role">Buyers in Indian Lake</div>
+                        </div>
+                    </div>
+                    <span class="review-platform">Google Review</span>
+                </div>
+            </div>
+
+            <div class="zillow-embed reveal">
+                <h3>⭐ See All Reviews on Zillow</h3>
+                <p>{{AGENT_FIRST_NAME}} maintains a 5.0-star rating on Zillow with detailed reviews from verified clients. Click below to read every review.</p>
+                <a href="https://www.zillow.com/profile/{{AGENT_FULL_NAME}}smith4u" target="_blank" rel="noopener" class="zillow-btn">
+                    📋 Read All Zillow Reviews →
+                </a>
+            </div>
+
+            <div class="leave-review reveal">
+                <h3>Worked With {{AGENT_FIRST_NAME}}? Leave a Review</h3>
+                <p>Your feedback helps other buyers and sellers find the right agent. {{AGENT_FIRST_NAME}} would be grateful for your honest review.</p>
+                <a href="https://www.zillow.com/profile/{{AGENT_FULL_NAME}}smith4u" target="_blank" rel="noopener" class="btn btn-navy">
+                    ✍️ Leave a Review on Zillow →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="cta-banner-inner">
+            <h2>Experience the Difference Yourself</h2>
+            <p>Ready to see why clients consistently rate {{AGENT_FIRST_NAME}} 5 stars? Let's talk about your goals.</p>
+            <a href="/contact" class="btn btn-navy">Schedule a Consultation</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo">
+                    <div class="nav-logo-icon">{{INITIALS}}</div>
+                    <span class="nav-logo-text">{{AGENT_FULL_NAME}}</span>
+                </a>
+                <p>Licensed REALTOR® with {{BROKERAGE_FULL}}. MBA-educated with {{MARKETING_YEARS}} years of marketing expertise.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/about">About {{AGENT_FIRST_NAME}}</a></li>
+                    <li><a href="/listings">Featured Listings</a></li>
+                    <li><a href="/neighborhoods">Neighborhoods</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                    <li><a href="/home-valuation">Home Valuation</a></li>
+                    <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                    <li><a href="/sellers-guide">Seller's Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 {{AGENT_FULL_NAME}} | Christian REALTOR® at {{BROKERAGE_FULL}}. All rights reserved.</div>
+            <div class="footer-realtor">⚖️ Equal Housing Opportunity</div>
+        </div>
+        <div style="max-width:1280px;margin:12px auto 0;font-size:0.72rem;color:rgba(255,255,255,0.3);line-height:1.6;text-align:center;">
+            {{STATE_FULL}} Real Estate Commission Licensed Firm. Each {{BROKERAGE_SHORT}} office is independently owned and operated. All listing data is sourced from RealTracs MLS and is deemed reliable but not guaranteed. REALTOR® is a registered trademark of the National Association of REALTORS®. <a href="/privacy" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="js/main.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

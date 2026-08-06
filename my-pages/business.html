@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgentSites — Professional websites for real estate agents. AI chatbot, lead capture, neighborhood guides. Typically delivered in 3-5 business days. Starting at $499.">
+    <meta property="og:title" content="AgentSites — Websites for Real Estate Agents">
+    <meta property="og:description" content="Custom real estate websites with AI chatbot, lead capture, and neighborhood guides. Starting at $499.">
+    <title>AgentSites — Websites for Real Estate Agents</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {--navy:#0f1b30;--navy-light:#1a2744;--gold:#c9a84c;--gold-light:#d4b96a;--white:#fff;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--green:#10b981;--red:#ef4444;--radius:12px;--shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow:0 4px 24px rgba(0,0,0,0.10);--shadow-lg:0 20px 60px rgba(0,0,0,0.15);--transition:0.3s cubic-bezier(0.4,0,0.2,1);}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--gray-800);background:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased;}
+        nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(15,27,48,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.08);padding:0 24px;transition:var(--transition);}
+        nav.scrolled{background:rgba(15,27,48,0.98);box-shadow:0 4px 30px rgba(0,0,0,0.3);}
+        .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+        .nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:-0.02em;}
+        .nav-logo span{color:var(--gold);}
+        .nav-link{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.85rem;font-weight:500;transition:var(--transition);position:relative;}
+        .nav-link:hover{color:var(--white);}
+        .nav-link::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--gold);transition:var(--transition);}
+        .nav-link:hover::after{width:100%;}
+        .nav-cta{background:var(--gold);color:var(--navy);padding:10px 22px;border-radius:50px;font-weight:600;font-size:0.85rem;text-decoration:none;transition:var(--transition);border:none;cursor:pointer;}
+        .nav-cta:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,168,76,0.35);}
+        .nav-live-demo{color:var(--gold-light);text-decoration:none;font-size:0.85rem;font-weight:600;transition:var(--transition);display:flex;align-items:center;gap:4px;}
+        .nav-live-demo:hover{color:var(--white);}
+        .hero{padding:140px 24px 80px;text-align:center;background:linear-gradient(180deg,var(--gray-50) 0%,var(--white) 100%);}
+        .hero-badge{display:inline-block;background:rgba(201,168,76,0.12);color:var(--gold);font-weight:600;font-size:0.85rem;padding:6px 16px;border-radius:50px;margin-bottom:24px;letter-spacing:0.02em;}
+        .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;color:var(--navy);line-height:1.2;max-width:800px;margin:0 auto 20px;letter-spacing:-0.03em;}
+        .hero h1 span{color:var(--gold);}
+        .hero p{font-size:1.15rem;color:var(--gray-500);max-width:580px;margin:0 auto 36px;line-height:1.6;}
+        .hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+        .btn-primary{background:var(--navy);color:var(--white);padding:14px 36px;border-radius:50px;font-weight:600;font-size:1rem;text-decoration:none;transition:var(--transition);display:inline-flex;align-items:center;gap:8px;}
+        .btn-primary:hover{background:var(--navy-light);transform:translateY(-2px);box-shadow:var(--shadow);}
+        .btn-outline{background:transparent;color:var(--navy);padding:14px 36px;border-radius:50px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid var(--gray-200);transition:var(--transition);}
+        .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+        .hero-stats{display:flex;justify-content:center;gap:48px;margin-top:60px;flex-wrap:wrap;}
+        .hero-stat{text-align:center;}
+        .hero-stat .num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);}
+        .hero-stat .label{font-size:0.85rem;color:var(--gray-400);margin-top:4px;}
+        .section{padding:80px 24px;}
+        .section-inner{max-width:1100px;margin:0 auto;}
+        .section-label{display:inline-block;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);margin-bottom:12px;}
+        .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;color:var(--navy);margin-bottom:16px;letter-spacing:-0.02em;}
+        .section-subtitle{font-size:1.05rem;color:var(--gray-400);max-width:560px;margin-bottom:48px;}
+        .problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+        .problem-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:28px;}
+        .problem-card .emoji{font-size:2rem;margin-bottom:12px;}
+        .problem-card h3{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+        .problem-card p{font-size:0.9rem;color:var(--gray-500);line-height:1.6;}
+        .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+        .step{text-align:center;padding:32px 20px;background:var(--white);border-radius:var(--radius);border:1px solid var(--gray-200);transition:var(--transition);}
+        .step:hover{border-color:var(--gold);box-shadow:var(--shadow);}
+        .step-num{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+        .step h3{font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+        .step p{font-size:0.9rem;color:var(--gray-500);}
+        @media(max-width:768px){.steps{grid-template-columns:1fr;}}
+        .portfolio-preview{border-radius:var(--radius);overflow:hidden;border:1px solid var(--gray-200);box-shadow:var(--shadow-lg);}
+
+        /* ── FEATURES (clickable) ────────────────────────── */
+        .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+        .feature-card{background:var(--white);border:2px solid var(--gray-200);border-radius:var(--radius);padding:32px;transition:var(--transition);cursor:pointer;position:relative;}
+        .feature-card:hover{border-color:var(--gold);box-shadow:var(--shadow);transform:translateY(-3px);}
+        .feature-card.active{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,168,76,0.12);background:var(--gray-50);}
+        .feature-card::after{content:'Click to preview →';position:absolute;bottom:16px;right:20px;font-size:0.75rem;font-weight:600;color:var(--gray-400);opacity:0;transition:var(--transition);}
+        .feature-card:hover::after{opacity:1;color:var(--gold);}
+        .feature-icon{width:48px;height:48px;border-radius:12px;background:rgba(201,168,76,0.1);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;}
+        .feature-card h3{font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+        .feature-card p{font-size:0.9rem;color:var(--gray-500);line-height:1.6;}
+
+        /* ── FEATURE DETAIL PANEL ────────────────────────── */
+        .feature-detail{display:none;background:var(--white);border:2px solid var(--gold);border-radius:var(--radius);padding:0;margin-top:32px;overflow:hidden;box-shadow:var(--shadow-lg);animation:fadeSlideIn 0.35s ease;}
+        .feature-detail.open{display:block;}
+        @keyframes fadeSlideIn{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:translateY(0);}}
+        .fd-header{background:var(--navy);padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+        .fd-header-left{display:flex;align-items:center;gap:14px;}
+        .fd-header-icon{font-size:1.8rem;}
+        .fd-header h3{color:var(--white);font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;}
+        .fd-close{background:rgba(255,255,255,0.1);border:none;color:var(--white);width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+        .fd-close:hover{background:rgba(255,255,255,0.2);}
+        .fd-body{padding:32px 28px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+        @media(max-width:768px){.fd-body{grid-template-columns:1fr;}}
+        .fd-preview{background:var(--gray-50);border-radius:8px;padding:24px;text-align:center;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+        .fd-preview-mock{border-radius:8px;overflow:hidden;border:1px solid var(--gray-200);box-shadow:var(--shadow-sm);width:100%;max-width:400px;}
+        .fd-preview-mock .pm-header{background:var(--navy);padding:12px 16px;display:flex;align-items:center;gap:8px;}
+        .fd-preview-mock .pm-dot{width:10px;height:10px;border-radius:50%;}
+        .fd-preview-mock .pm-body{padding:24px 16px;text-align:center;background:var(--white);}
+        .fd-info h4{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+        .fd-info p{font-size:0.9rem;color:var(--gray-500);line-height:1.7;margin-bottom:12px;}
+        .fd-info ul{list-style:none;padding:0;}
+        .fd-info ul li{padding:6px 0;font-size:0.88rem;color:var(--gray-600);padding-left:20px;position:relative;}
+        .fd-info ul li::before{content:'✓';color:var(--green);font-weight:700;position:absolute;left:0;}
+        .fd-live-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:12px 24px;background:var(--navy);color:var(--white);border-radius:50px;font-weight:600;font-size:0.9rem;text-decoration:none;transition:var(--transition);}
+        .fd-live-link:hover{background:var(--gold);color:var(--navy);}
+
+        .checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;}
+        .checklist-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;}
+        .checklist-item .check{color:var(--green);font-weight:700;font-size:1.1rem;flex-shrink:0;}
+        .checklist-item .text{font-size:0.95rem;color:var(--gray-600);}
+        .checklist-item .text strong{color:var(--navy);}
+        .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+        .pricing-card{background:var(--white);border:2px solid var(--gray-200);border-radius:var(--radius);padding:40px 32px;text-align:center;transition:var(--transition);position:relative;}
+        .pricing-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+        .pricing-card.popular{border-color:var(--gold);box-shadow:var(--shadow);}
+        .popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);padding:6px 20px;border-radius:50px;font-size:0.8rem;font-weight:700;white-space:nowrap;}
+        .pricing-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+        .pricing-price{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:800;color:var(--navy);margin-bottom:4px;}
+        .pricing-price span{font-size:1rem;color:var(--gray-400);font-weight:400;font-family:'Inter',sans-serif;}
+        .pricing-desc{font-size:0.9rem;color:var(--gray-400);margin-bottom:28px;}
+        .pricing-features{list-style:none;text-align:left;margin-bottom:32px;}
+        .pricing-features li{padding:8px 0;font-size:0.9rem;color:var(--gray-600);display:flex;align-items:flex-start;gap:10px;}
+        .pricing-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;}
+        .pricing-btn{display:block;width:100%;padding:14px;border-radius:50px;font-weight:600;font-size:0.95rem;cursor:pointer;transition:var(--transition);text-decoration:none;border:none;}
+        .pricing-btn.primary{background:var(--navy);color:var(--white);}
+        .pricing-btn.primary:hover{background:var(--navy-light);}
+        .pricing-btn.gold{background:var(--gold);color:var(--navy);}
+        .pricing-btn.gold:hover{background:var(--gold-light);}
+        .pricing-btn.outline{background:transparent;border:2px solid var(--gray-200);color:var(--navy);}
+        .pricing-btn.outline:hover{border-color:var(--gold);}
+        .compare-table{width:100%;border-collapse:collapse;font-size:0.9rem;}
+        .compare-table th,.compare-table td{padding:14px 16px;text-align:center;border-bottom:1px solid var(--gray-200);}
+        .compare-table th{background:var(--gray-50);font-weight:700;color:var(--navy);font-size:0.85rem;}
+        .compare-table th:first-child{text-align:left;border-radius:var(--radius) 0 0 0;}
+        .compare-table th:last-child{border-radius:0 var(--radius) 0 0;}
+        .compare-table td:first-child{text-align:left;font-weight:600;color:var(--gray-700);}
+        .compare-table .hl{background:rgba(201,168,76,0.06);}
+        .compare-table .hl td:first-child{color:var(--navy);font-weight:700;}
+        .compare-table .yes{color:var(--green);font-weight:700;}
+        .compare-table .no{color:var(--red);}
+        .table-wrapper{overflow-x:auto;}
+        .faq-list{max-width:700px;}
+        .faq-item{border-bottom:1px solid var(--gray-200);padding:24px 0;}
+        .faq-q{font-weight:700;color:var(--navy);font-size:1.05rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:none;padding:0;font-family:'Inter',sans-serif;}
+        .faq-q::after{content:'+';font-size:1.3rem;color:var(--gray-400);transition:var(--transition);}
+        .faq-item.open .faq-q::after{transform:rotate(45deg);}
+        .faq-a{font-size:0.95rem;color:var(--gray-500);line-height:1.7;display:none;}
+        .faq-item.open .faq-a{display:block;}
+        .cta-section{background:linear-gradient(135deg,var(--navy) 0%,#0f1b30 100%);padding:80px 24px;color:var(--white);text-align:center;}
+        .cta-section .section-title{color:var(--white);}
+        .cta-section .section-subtitle{color:rgba(255,255,255,0.5);margin-left:auto;margin-right:auto;}
+        .cta-box{display:inline-flex;flex-direction:column;align-items:center;gap:16px;margin-top:20px;}
+        .order-section{background:var(--navy);padding:80px 24px;color:var(--white);}
+        .order-section .section-label{color:var(--gold);}
+        .order-section .section-title{color:var(--white);}
+        .order-section .section-subtitle{color:rgba(255,255,255,0.5);}
+        .order-form{max-width:640px;margin:0 auto;display:grid;gap:16px;}
+        .form-group{display:flex;flex-direction:column;gap:6px;}
+        .form-group label{font-size:0.85rem;font-weight:600;color:rgba(255,255,255,0.7);}
+        .form-group input,.form-group textarea,.form-group select{padding:12px 16px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:var(--white);font-size:0.95rem;font-family:'Inter',sans-serif;outline:none;transition:var(--transition);}
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold);background:rgba(255,255,255,0.08);}
+        .form-group select{color:var(--white);}
+        .form-group select option{color:var(--gray-800);background:var(--white);}
+        .form-group textarea{resize:vertical;min-height:80px;}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+        @media(max-width:480px){.form-row{grid-template-columns:1fr;}}
+        .form-submit{padding:16px;border-radius:50px;border:none;background:var(--gold);color:var(--navy);font-weight:700;font-size:1.05rem;cursor:pointer;transition:var(--transition);margin-top:8px;}
+        .form-submit:hover{background:var(--gold-light);transform:translateY(-2px);}
+        .form-submit:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+        .form-success{display:none;text-align:center;padding:48px 24px;background:rgba(16,185,129,0.1);border-radius:var(--radius);border:2px solid var(--green);}
+        .form-success h3{color:var(--green);margin-bottom:8px;}
+        .form-success p{color:rgba(255,255,255,0.7);}
+        footer{text-align:center;padding:40px 24px;color:var(--gray-400);font-size:0.85rem;}
+        @media(max-width:768px){.hero{padding:120px 20px 60px;}.hero-stats{gap:24px;}.section{padding:56px 20px;}.pricing-grid{grid-template-columns:1fr;}}
+        .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+        .reveal.visible{opacity:1;transform:translateY(0);}
+        html{scroll-behavior:smooth;}
+
+        /* ── STICKY MOBILE CTA ─────────────────────────── */
+        .sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--navy);padding:12px 16px;border-top:2px solid var(--gold);}
+        @media(max-width:768px){.sticky-cta{display:block;}}
+        .sticky-cta-inner{max-width:500px;margin:0 auto;display:flex;gap:10px;}
+        .sticky-cta .btn-primary{flex:1;text-align:center;justify-content:center;padding:14px;font-size:0.9rem;}
+
+        /* ── CHATBOT (business page) ────────────────────── */
+        .cb-bubble{position:fixed;bottom:28px;right:28px;z-index:98;width:62px;height:62px;border-radius:50%;background:var(--navy);color:var(--white);border:2px solid var(--gold);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 8px 30px rgba(0,0,0,0.3);transition:var(--transition);}
+        .cb-bubble:hover{transform:scale(1.08);box-shadow:0 12px 40px rgba(0,0,0,0.4);}
+        .cb-bubble.hidden{display:none;}
+        .cb-panel{position:fixed;bottom:28px;right:28px;z-index:97;width:380px;max-width:calc(100vw-32px);height:520px;max-height:calc(100vh-100px);background:var(--white);border-radius:var(--radius);box-shadow:0 20px 60px rgba(0,0,0,0.3);border:1px solid var(--gray-200);overflow:hidden;display:none;flex-direction:column;}
+        .cb-panel.open{display:flex;}
+        .cb-panel-header{background:var(--navy);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;}
+        .cb-panel-header h4{color:var(--white);font-size:0.95rem;font-weight:600;}
+        .cb-close{background:rgba(255,255,255,0.1);border:none;color:var(--white);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;}
+        .cb-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--gray-50);}
+        .cb-msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:0.85rem;line-height:1.5;}
+        .cb-msg.bot{align-self:flex-start;background:var(--white);border:1px solid var(--gray-200);color:var(--gray-700);border-bottom-left-radius:4px;}
+        .cb-msg.user{align-self:flex-end;background:var(--navy);color:var(--white);border-bottom-right-radius:4px;}
+        .cb-quick-replies{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;border-top:1px solid var(--gray-200);}
+        .cb-quick-btn{background:var(--gray-100);border:1px solid var(--gray-200);border-radius:50px;padding:8px 14px;font-size:0.78rem;cursor:pointer;color:var(--gray-700);transition:var(--transition);font-family:'Inter',sans-serif;}
+        .cb-quick-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold);}
+        .cb-input-wrap{display:flex;border-top:1px solid var(--gray-200);padding:10px;gap:8px;}
+        .cb-input{flex:1;border:1px solid var(--gray-200);border-radius:50px;padding:10px 16px;font-size:0.85rem;outline:none;font-family:'Inter',sans-serif;}
+        .cb-input:focus{border-color:var(--gold);}
+        .cb-send{background:var(--navy);color:var(--white);border:none;border-radius:50px;padding:10px 18px;cursor:pointer;font-weight:600;transition:var(--transition);}
+        .cb-send:hover{background:var(--gold);color:var(--navy);}
+        .cb-lead-form{padding:16px;border-top:1px solid var(--gray-200);display:none;}
+        .cb-lead-form.show{display:block;}
+        .cb-lead-form input{width:100%;padding:10px 14px;border:1px solid var(--gray-200);border-radius:8px;margin-bottom:8px;font-size:0.85rem;font-family:'Inter',sans-serif;}
+        .cb-lead-form .cb-lead-submit{width:100%;padding:10px;background:var(--gold);color:var(--navy);border:none;border-radius:8px;font-weight:600;cursor:pointer;}
+        @media(max-width:768px){.cb-bubble{bottom:80px;right:16px;}.cb-panel{bottom:80px;right:8px;}}
+    </style>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTQ2H7W78"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-GNTQ2H7W78");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Jeffrey Smith | Christian REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jeffrey Smith | Christian REALTOR | Hendersonville TN">
+    <meta name="twitter:description" content="Faith-driven real estate in Hendersonville, TN. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+<link rel="canonical" href="https://jeffrey-smith-realtor.pages.dev/business">
+</head>
+<body>
+
+<nav id="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">Agent<span>Sites</span></a>
+        <div style="display:flex;align-items:center;gap:24px;">
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#portfolio" class="nav-link">Portfolio</a>
+            <a href="#pricing" class="nav-link">Pricing</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="https://jeffrey-smith-realtor.pages.dev" target="_blank" rel="noopener" class="nav-live-demo">🔗 Live Demo</a>
+            <a href="#order" class="nav-cta">Get Started</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-badge">🚀 Launching for 2026</div>
+    <h1>Websites for Real Estate Agents.<br><span>Built for You. Not from a Template.</span></h1>
+    <p>Custom-built websites with AI chatbot, lead capture forms, neighborhood guides, and more. Stop relying on your brokerage template — get a site that actually converts visitors into clients. Delivered in days, not weeks.</p>
+    <div class="hero-buttons">
+        <a href="#order" class="btn-primary">📋 Order Your Site →</a>
+        <a href="#portfolio" class="btn-outline">👀 See a Live Example</a>
+    </div>        <div class="hero-stats">
+            <div class="hero-stat"><div class="num">16</div><div class="label">Professionally Designed Pages</div></div>
+            <div class="hero-stat"><div class="num">3–5</div><div class="label">Business Days</div></div>
+            <div class="hero-stat"><div class="num">$499</div><div class="label">Flat Fee, No Monthly Cost</div></div>
+            <div class="hero-stat"><div class="num">$0</div><div class="label">Monthly Hosting Costs</div></div>
+        </div>
+</section>
+
+<section class="section" style="background:var(--gray-50);">
+    <div class="section-inner">
+        <span class="section-label">The Problem</span>
+        <h2 class="section-title">Your current online presence is costing you clients</h2>
+        <p class="section-subtitle">Here's what most agents are working with — and why it's not enough.</p>
+        <div class="problem-grid">
+            <div class="problem-card reveal"><div class="emoji">📄</div><h3>Brokerage Template Pages</h3><p>Every agent at your brokerage has the exact same site. Same layout, same design, no personality. Buyers can't tell you apart from anyone else — and they bounce in seconds.</p></div>
+            <div class="problem-card reveal"><div class="emoji">🏠</div><h3>Your Zillow Profile</h3><p>Zillow owns your leads. They sell your buyer's contact info to other agents. You're building their brand, not yours. And there's nothing you can customize.</p></div>
+            <div class="problem-card reveal"><div class="emoji">😴</div><h3>No Lead Capture</h3><p>Your current setup doesn't have a 24/7 chatbot, a home valuation form, or saved favorites. Every visitor who leaves without giving you their info is a lost client.</p></div>
+            <div class="problem-card reveal"><div class="emoji">📱</div><h3>Social Media Isn't Enough</h3><p>Instagram and Facebook are great — but they're rented land. The algorithm changes, your reach drops. A website is the only online asset you actually own.</p></div>
+            <div class="problem-card reveal"><div class="emoji">⏰</div><h3>No Time to Build One</h3><p>You're a real estate agent, not a web designer. Squarespace takes 40+ hours to learn and still looks like a template. Hiring an agency costs $3,000–$8,000 and takes 4–6 weeks.</p></div>
+            <div class="problem-card reveal"><div class="emoji">💸</div><h3>Missing Out on Listings</h3><p>Sellers Google you before they list with you. If your online presence is weak, they call the agent with the polished website and the neighborhood guides. That should be you.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="portfolio">
+    <div class="section-inner">
+        <span class="section-label">Portfolio</span>
+        <h2 class="section-title">See exactly what you're getting</h2>
+        <p class="section-subtitle">Here's a live site built for Jeffrey Smith, REALTOR® in Hendersonville, TN — a recent AgentSites client. 16 pages, 11 features. <strong>Click any feature card below to preview it.</strong></p>
+        <div class="portfolio-preview reveal" style="background:var(--navy);">
+            <div style="padding:40px 32px;text-align:center;">
+                <div style="width:60px;height:60px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif;font-size:1.4rem;margin:0 auto 16px;">JS</div>
+                <div style="color:var(--white);font-weight:600;font-size:1.1rem;">Jeffrey Smith | REALTOR®</div>
+                <div style="color:rgba(255,255,255,0.4);font-size:0.8rem;margin-bottom:28px;">Benchmark Realty, LLC · Hendersonville, TN</div>                    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:600px;margin:0 auto;">
+                    <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:14px 6px;"><div style="font-size:1.2rem;">🤖</div><div style="color:rgba(255,255,255,0.5);font-size:0.6rem;font-weight:500;margin-top:4px;">AI Chatbot</div></div>
+                    <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:14px 6px;"><div style="font-size:1.2rem;">🏘️</div><div style="color:rgba(255,255,255,0.5);font-size:0.6rem;font-weight:500;margin-top:4px;">Neighborhoods</div></div>
+                    <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:14px 6px;"><div style="font-size:1.2rem;">⭐</div><div style="color:rgba(255,255,255,0.5);font-size:0.6rem;font-weight:500;margin-top:4px;">Reviews</div></div>
+                    <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:14px 6px;"><div style="font-size:1.2rem;">📍</div><div style="color:rgba(255,255,255,0.5);font-size:0.6rem;font-weight:500;margin-top:4px;">Communities</div></div>
+                    <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:14px 6px;"><div style="font-size:1.2rem;">❤️</div><div style="color:rgba(255,255,255,0.5);font-size:0.6rem;font-weight:500;margin-top:4px;">Favorites</div></div>
+                    <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:14px 6px;"><div style="font-size:1.2rem;">📊</div><div style="color:rgba(255,255,255,0.5);font-size:0.6rem;font-weight:500;margin-top:4px;">Calculator</div></div>
+                </div>
+            </div>
+        </div>
+        <a href="https://jeffrey-smith-realtor.pages.dev" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:20px;padding:14px 28px;background:var(--navy);color:var(--white);border-radius:50px;font-weight:600;text-decoration:none;transition:var(--transition);max-width:280px;margin-left:auto;margin-right:auto;">🔗 Visit Full Live Site →</a>
+    </div>
+</section>
+
+<section class="section" style="background:var(--gray-50);">
+    <div class="section-inner">
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title">Three steps. Simple process.</h2>
+        <p class="section-subtitle">No meetings. No back-and-forth. No waiting weeks for an agency.</p>
+        <div class="steps">
+            <div class="step reveal"><div class="step-num">1</div><h3>You Fill Out the Form</h3><p>Answer a few questions — your name, brokerage, city, a couple listings. Takes about 5 minutes. No technical knowledge required.</p></div>
+            <div class="step reveal"><div class="step-num">2</div><h3>I Build Your Site</h3><p>I personally build every page, configure your chatbot, format your listings, and write your neighborhood guides. I'll send you a preview link when it's ready — typically within a few days.</p></div>
+            <div class="step reveal"><div class="step-num">3</div><h3>It Goes Live</h3><p>You approve it, I deploy it to Cloudflare's global network. Your site is now live, fast, and collecting leads 24/7. Zero monthly hosting costs — ever.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ FEATURES + DETAIL PANELS ══════════ -->
+<section class="section" id="features">
+    <div class="section-inner">
+        <span class="section-label">Features</span>
+        <h2 class="section-title">Click any feature to see it in action</h2>
+        <p class="section-subtitle">Every site comes with all of this built in — no add-ons, no upsells. Each card opens a live preview.</p>
+        <div class="features-grid" id="featuresGrid">
+            <div class="feature-card reveal" data-feature="chatbot">
+                <div class="feature-icon">🤖</div><h3>AI Chatbot</h3><p>24/7 virtual assistant that answers real estate questions, qualifies leads, and collects contact info — even while you sleep. No lead goes uncaptured.</p>
+            </div>
+            <div class="feature-card reveal" data-feature="leads">
+                <div class="feature-icon">📋</div><h3>Lead Capture Forms</h3><p>Contact form, home valuation request, and chatbot lead capture — all delivering directly to your inbox within seconds of submission.</p>
+            </div>
+            <div class="feature-card reveal" data-feature="neighborhoods">
+                <div class="feature-icon">🏘️</div><h3>Neighborhood Guides</h3><p>Clickable neighborhood cards with school ratings, price ranges, commute times, and your personal take on each area. Buyers spend 3x longer on these pages.</p>
+            </div>
+            <div class="feature-card reveal" data-feature="favorites">
+                <div class="feature-icon">❤️</div><h3>Saved Favorites</h3><p>Visitors save homes they love, compare them side-by-side, and send their favorites directly to you — each one is a hot, qualified lead.</p>
+            </div>
+            <div class="feature-card reveal" data-feature="calculator">
+                <div class="feature-icon">📊</div><h3>Mortgage Calculator</h3><p>Interactive calculator with full amortization schedule. Keeps visitors on your site longer and positions you as a full-service resource.</p>
+            </div>
+            <div class="feature-card reveal" data-feature="mobile">
+                <div class="feature-icon">📱</div><h3>Mobile-First Design</h3><p>Looks stunning on phones, tablets, and desktops. Dark mode included. Works offline as a Progressive Web App. 60% of real estate traffic is mobile.</p>
+            </div>
+            <div class="feature-card reveal" data-feature="guides">
+                <div class="feature-icon">📝</div><h3>Buyer & Seller Guides</h3><p>In-depth, beautifully formatted guides that position you as the expert. Step-by-step walkthroughs with local market insights specific to your city.</p>
+            </div>
+            <div class="feature-card reveal" data-feature="analytics">
+                <div class="feature-icon">📈</div><h3>Google Analytics Ready</h3><p>Built-in analytics integration — see exactly how many visitors you're getting, where they're coming from, and which pages convert best.</p>
+            </div>
+            <div class="feature-card reveal" data-feature="hosting">
+                <div class="feature-icon">🔒</div><h3>Free Forever Hosting</h3><p>Deployed on Cloudflare's global network — 330+ data centers, SSL included, 99.9% uptime, unlimited bandwidth. You'll never pay a hosting bill.</p>
+            </div>
+            <div class="feature-card reveal" data-feature="reviews">
+                <div class="feature-icon">⭐</div><h3>Dedicated Reviews Page</h3><p>A beautiful testimonials page with star-rating summary, Zillow review embed, and a "Leave a Review" CTA. Social proof that converts browsers into clients.</p>
+            </div>
+            <div class="feature-card reveal" data-feature="communities">
+                <div class="feature-icon">📍</div><h3>Communities We Serve</h3><p>Showcase every city you serve with photo-rich cards, median prices, school ratings, and lifestyle tags. SEO gold for "homes for sale in [city]" searches.</p>
+            </div>
+        </div>
+
+        <!-- Detail Panel Container -->
+        <div class="feature-detail" id="featureDetail">
+            <div class="fd-header">
+                <div class="fd-header-left">
+                    <span class="fd-header-icon" id="fdIcon"></span>
+                    <h3 id="fdTitle"></h3>
+                </div>
+                <button class="fd-close" onclick="closeDetail()" aria-label="Close preview">×</button>
+            </div>
+            <div class="fd-body">
+                <div class="fd-preview" id="fdPreview"></div>
+                <div class="fd-info" id="fdInfo"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature detail content (hidden data) -->
+<script>
+const FEATURE_DATA = {
+    chatbot: {
+        icon:'🤖', title:'AI Chatbot — 24/7 Lead Capture',
+        info:`<h4>Never miss a lead again</h4><p>The chatbot appears as a floating bubble on every page of the site. It answers common real estate questions, guides visitors to the right pages, and when someone wants to talk to the agent — it captures their name, email, and phone.</p><ul><li>Answers questions about buying, selling, neighborhoods, mortgages, and valuations</li><li>Quick-reply buttons for common topics</li><li>Lead capture form built in — submits directly to your inbox</li><li>Typing indicator, dark mode support, mobile responsive</li><li>Keyword matching understands free-text like "I want to buy a house"</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">jeffrey-smith-realtor.pages.dev</span></div><div class="pm-body"><div style="font-size:2.5rem;margin-bottom:8px;">💬</div><div style="font-weight:600;color:var(--navy);margin-bottom:4px;">"Hi there! I'm Jeff's virtual assistant..."</div><div style="font-size:0.75rem;color:var(--gray-400);">Try it — click the 💬 bubble on the demo site</div></div></div>`,
+        link:'https://jeffrey-smith-realtor.pages.dev', linkText:'See it live on the demo site →'
+    },
+    leads: {
+        icon:'📋', title:'Lead Capture — 3 Forms, 1 Inbox',
+        info:`<h4>Every visitor can become a lead</h4><p>Three distinct forms capture leads at different stages: a contact form for general inquiries, a home valuation request form for sellers, and the chatbot lead capture for casual browsers.</p><ul><li>Contact form with subject, interest type, and message fields</li><li>Home valuation form collects address, property details, and timeline</li><li>All submissions arrive in your inbox in a clean table format</li><li>Form pre-fill when coming from listing detail pages</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">/contact</span></div><div class="pm-body" style="text-align:left;padding:20px;"><div style="background:var(--gray-100);border-radius:6px;padding:10px;margin-bottom:6px;font-size:0.8rem;">Name: ___________</div><div style="background:var(--gray-100);border-radius:6px;padding:10px;margin-bottom:6px;font-size:0.8rem;">Email: ___________</div><div style="background:var(--gray-100);border-radius:6px;padding:10px;font-size:0.8rem;">Message: ___________</div></div></div>`,
+        link:'https://jeffrey-smith-realtor.pages.dev/contact', linkText:'See the contact form →'
+    },
+    neighborhoods: {
+        icon:'🏘️', title:'Neighborhood Guides — Interactive Detail Views',
+        info:`<h4>Become the local expert in your market</h4><p>Six clickable neighborhood cards, each opening a rich detail view with hero images, price ranges, school ratings, commute times, lot sizes, and your personal take on the area.</p><ul><li>Grid of neighborhood cards with emoji, price range, and quick stats</li><li>Click any card → slides into full detail view with hero image</li><li>School assignments with ratings, development eras, lot size data</li><li>"Who lives here" and "What to know" sections</li><li>Personal agent commentary section for each neighborhood</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">/neighborhoods</span></div><div class="pm-body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div style="background:var(--gray-100);border-radius:6px;padding:12px 8px;font-size:0.7rem;">🏡 Durham Farms<br><span style="color:var(--gray-400);">$375K–$1.2M</span></div><div style="background:var(--gray-100);border-radius:6px;padding:12px 8px;font-size:0.7rem;">🌊 Indian Lake<br><span style="color:var(--gray-400);">$480K–$1.85M</span></div></div></div></div>`,
+        link:'https://jeffrey-smith-realtor.pages.dev/neighborhoods', linkText:'Explore neighborhoods →'
+    },
+    favorites: {
+        icon:'❤️', title:'Saved Favorites — Compare & Send to Agent',
+        info:`<h4>Every saved home is a hot lead</h4><p>Visitors heart listings they love. Their favorites persist across sessions in localStorage. They can view all saved homes on a dedicated page, see comparison stats (avg price, price range, total sqft), and send the entire list to the agent with one click.</p><ul><li>Heart button on every listing card with pulse animation</li><li>Dedicated /favorites page with comparison stats</li><li>"Send to Jeff" form auto-fills all saved listings</li><li>Nav badge shows count: "❤️ Favorites (4)"</li><li>Clear all with confirmation dialog</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">/favorites</span></div><div class="pm-body"><div style="font-size:2rem;">❤️</div><div style="font-weight:600;color:var(--navy);">My Saved Homes (4)</div><div style="font-size:0.75rem;color:var(--gray-400);margin-top:4px;">Avg Price: $582K · Range: $399K–$725K</div></div></div>`,
+        link:'https://jeffrey-smith-realtor.pages.dev/favorites', linkText:'See the favorites page →'
+    },
+    calculator: {
+        icon:'📊', title:'Mortgage Calculator — Full Amortization',
+        info:`<h4>Keep visitors on your site longer</h4><p>An interactive mortgage calculator that estimates monthly payments and generates a full amortization schedule. Buyers can adjust price, down payment, interest rate, property taxes, and insurance.</p><ul><li>Sliders and inputs for all key variables</li><li>Real-time monthly payment breakdown (P&I, taxes, insurance)</li><li>Full amortization table showing every payment</li><li>Keeps visitors engaged — average session on this page is 3+ minutes</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">/mortgage-calculator</span></div><div class="pm-body"><div style="font-size:1.5rem;font-weight:700;color:var(--navy);">$2,847<span style="font-size:0.8rem;color:var(--gray-400);">/month</span></div><div style="font-size:0.75rem;color:var(--gray-400);">Principal & Interest: $2,103</div></div></div>`,
+        link:'https://jeffrey-smith-realtor.pages.dev/mortgage-calculator', linkText:'Try the calculator →'
+    },
+    mobile: {
+        icon:'📱', title:'Mobile-First Design — Looks Great Everywhere',
+        info:`<h4>60% of real estate traffic is mobile. Your site is ready.</h4><p>The entire site is built mobile-first — responsive layouts, touch-friendly buttons, and fast load times. Dark mode respects the user's system preference or can be toggled manually. The site also works as a Progressive Web App — visitors can install it on their home screen and browse offline.</p><ul><li>Responsive across phones, tablets, and desktops</li><li>Dark mode with manual ☀️/🌙 toggle in the nav</li><li>PWA — installable, offline support via service worker</li><li>Touch-friendly navigation and swipe gestures</li><li>Smooth page transitions and scroll animations</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">mobile view — try resizing</span></div><div class="pm-body"><div style="display:flex;gap:8px;justify-content:center;"><div style="width:60px;height:100px;background:var(--gray-100);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;">📱</div><div style="width:90px;height:100px;background:var(--gray-100);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;">💻</div></div></div></div>`,
+        link:'https://jeffrey-smith-realtor.pages.dev', linkText:'Open on your phone →'
+    },
+    guides: {
+        icon:'📝', title:'Buyer & Seller Guides — Position Yourself as the Expert',
+        info:`<h4>In-depth guides that educate and convert</h4><p>Two comprehensive guide pages — one for buyers, one for sellers. Each walks visitors through the entire process with local market specifics, checklists, financing grids, marketing breakdowns, and calls-to-action to contact the agent.</p><ul><li>Buyer's Guide: step-by-step roadmap, financing options grid, closing cost breakdown, local buyer's cheat sheet</li><li>Seller's Guide: pricing strategy, staging tips, marketing advantage breakdown, pre-listing checklist, cost analysis</li><li>Both formatted with interactive timeline cards, tip boxes, and CTA sections</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">/buyers-guide</span></div><div class="pm-body"><div style="font-weight:700;color:var(--navy);">📖 Home Buyer's Guide</div><div style="font-size:0.75rem;color:var(--gray-400);">Step 1: Get Pre-Approved →</div><div style="font-size:0.75rem;color:var(--gray-400);">Step 2: Define Your Search →</div></div></div>`,
+        link:'https://jeffrey-smith-realtor.pages.dev/buyers-guide', linkText:'See the Buyer\'s Guide →'
+    },
+    analytics: {
+        icon:'📈', title:'Google Analytics — Know What\'s Working',
+        info:`<h4>Data-driven decisions from day one</h4><p>Google Analytics is pre-wired into every page. Add your tracking ID and you'll see exactly how many visitors you're getting, which pages they spend the most time on, and where they're coming from. No configuration needed — just paste your ID.</p><ul><li>Google Analytics 4 (GA4) pre-configured</li><li>Facebook Pixel ready (just add your ID)</li><li>Page view tracking on every page</li><li>No code changes needed — just paste your ID into the config</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">analytics dashboard</span></div><div class="pm-body"><div style="font-size:1.2rem;font-weight:700;color:var(--navy);">📈 247 visitors this week</div><div style="font-size:0.75rem;color:var(--gray-400);">Top page: /neighborhoods (3m 12s avg)</div></div></div>`,
+        link:null
+    },
+    hosting: {
+        icon:'🔒', title:'Free Forever Hosting — Cloudflare Global Network',
+        info:`<h4>Enterprise-grade hosting. Zero cost. Forever.</h4><p>Every site is deployed on Cloudflare Pages, running on Cloudflare's global network across 330+ cities. You get SSL certificates, unlimited bandwidth, DDoS protection, and 99.9% uptime — all free. There is no hosting bill. Ever.</p><ul><li>330+ data centers worldwide — your site loads fast everywhere</li><li>Automatic SSL — always HTTPS, always secure</li><li>Unlimited bandwidth — no traffic caps, no surprise bills</li><li>DDoS protection included</li><li>You own the code — not locked into a platform</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">Cloudflare Pages</span></div><div class="pm-body"><div style="font-size:2rem;">🌍</div><div style="font-weight:600;color:var(--navy);">330+ Data Centers</div><div style="font-size:0.75rem;color:var(--green);font-weight:600;">$0/month · Unlimited bandwidth · SSL included</div></div></div>`,
+        link:null
+    },
+    reviews: {
+        icon:'⭐', title:'Reviews Page — Social Proof That Converts',
+        info:`<h4>Turn happy clients into new business</h4><p>A dedicated testimonials page with an aggregated 5-star rating summary, a grid of detailed review cards, a Zillow review embed, and a "Leave a Review" CTA.</p><ul><li>5.0 star summary with review count and satisfaction rate</li><li>Grid of testimonial cards with client names and platform badges</li><li>Embedded Zillow review link for full transparency</li><li>"Leave a Review" CTA sending satisfied clients to your Zillow profile</li><li>Builds trust — buyers spend 2x longer on sites with reviews</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">/testimonials</span></div><div class="pm-body"><div style="font-size:1.8rem;color:var(--gold);">★★★★★</div><div style="font-weight:700;color:var(--navy);">5.0 Average Rating</div><div style="font-size:0.75rem;color:var(--gray-400);">25+ Happy Clients · 100% Would Recommend</div></div></div>`,
+        link:'https://jeffrey-smith-realtor.pages.dev/testimonials', linkText:'See the reviews page →'
+    },
+    communities: {
+        icon:'📍', title:'Communities Page — SEO Gold for Every City',
+        info:`<h4>Rank for "homes for sale in [city]" searches</h4><p>A visually rich page with cards for every city you serve — hero photos, median prices, school ratings, population stats, and lifestyle tags. Drives organic search traffic from buyers Googling specific cities.</p><ul><li>8 city cards with Unsplash photos, stats, and descriptions</li><li>Each card shows median price, school rating, and population</li><li>Lifestyle tags ("Lakefront", "Top Schools", "Up & Coming")</li><li>"View [City] Homes →" CTA on every card</li><li>Ranks for long-tail SEO terms like "homes for sale in Gallatin TN"</li></ul>`,
+        preview:`<div class="fd-preview-mock"><div class="pm-header"><div class="pm-dot" style="background:#ef4444;"></div><div class="pm-dot" style="background:#f59e0b;"></div><div class="pm-dot" style="background:#10b981;"></div><span style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-left:8px;">/communities</span></div><div class="pm-body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><div style="background:var(--gray-100);border-radius:6px;padding:10px 8px;font-size:0.65rem;">🏙️ Hendersonville<br><span style="color:var(--gray-400);">$575K · A Schools</span></div><div style="background:var(--gray-100);border-radius:6px;padding:10px 8px;font-size:0.65rem;">🏘️ Gallatin<br><span style="color:var(--gray-400);">$425K · B+ Schools</span></div></div></div></div>`,
+        link:'https://jeffrey-smith-realtor.pages.dev/communities', linkText:'Explore communities →'
+    }
+};
+</script>
+
+<section class="section" style="background:var(--gray-50);">
+    <div class="section-inner">
+        <span class="section-label">What's Included</span>
+        <h2 class="section-title">Everything that ships with your site</h2>
+        <p class="section-subtitle">No hidden fees. No "that's an add-on." This is what $499 buys you.</p>
+        <div class="checklist-grid">
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Homepage</strong> — hero section, featured listings, testimonials carousel</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>About page</strong> — your bio, credentials, specialties, and photo</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Listings page</strong> — grid of your featured homes with badges & specs</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Listing detail</strong> — full gallery, features list, inquire button per property</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Neighborhoods</strong> — clickable cards with detail views, schools, stats</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Blog</strong> — 6 posts with categories, search, and rich formatting</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Contact page</strong> — form, Google Maps embed, office info, phone, email</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Home Valuation</strong> — free CMA request form + seller education section</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Buyer's Guide</strong> — step-by-step roadmap, financing grid, closing costs</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Seller's Guide</strong> — pricing strategy, staging tips, marketing breakdown</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Mortgage Calculator</strong> — interactive with full amortization table</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>AI Chatbot</strong> — 24/7 conversational assistant on every page</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Saved Favorites</strong> — persistent across sessions, send-to-agent feature</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>IDX-ready</strong> — ready for live MLS integration (+$299 setup, agent pays IDX provider)</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Dark mode</strong> — respects system preference, manual toggle included</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>PWA support</strong> — works offline, installable on phones and desktops</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>SEO optimized</strong> — meta tags, Open Graph, sitemap, robots.txt</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Google Analytics</strong> — pre-wired, just add your tracking ID</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Reviews page</strong> — star rating summary, testimonial grid, Zillow embed</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Communities page</strong> — city cards with prices, schools, lifestyle tags</span></div>
+            <div class="checklist-item"><span class="check">✓</span><span class="text"><strong>Resources dropdown</strong> — 5 tools grouped under one clean nav item</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="pricing">
+    <div class="section-inner">
+        <span class="section-label">Pricing</span>
+        <h2 class="section-title">Simple, transparent pricing</h2>
+        <p class="section-subtitle">One-time payment. Your site is yours forever. No monthly fees unless you want ongoing updates.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card reveal"><div class="pricing-name">Starter</div><div class="pricing-price">$499</div><div class="pricing-desc">Complete site, delivered fast</div><ul class="pricing-features"><li>16-page custom website</li><li>AI chatbot with lead capture</li><li>Contact & valuation forms</li><li>Neighborhood guides</li><li>Buyer & seller guides</li><li>Mortgage calculator</li><li>Mobile responsive + dark mode</li><li>Deployed & live on Cloudflare</li></ul><a href="#order" class="pricing-btn outline">Get Started</a></div>
+            <div class="pricing-card popular reveal"><div class="popular-badge">Most Popular</div><div class="pricing-name">Standard</div><div class="pricing-price">$799</div><div class="pricing-desc">Everything in Starter, plus your actual content</div><ul class="pricing-features"><li>Everything in Starter</li><li>Your actual listings & photos</li><li>Custom neighborhood content</li><li>Personalized blog posts</li><li>Your testimonials formatted</li><li>Custom about page bio</li><li>2 rounds of revisions</li><li>Google Analytics setup</li></ul><a href="#order" class="pricing-btn gold">Get Started</a></div>
+            <div class="pricing-card reveal"><div class="pricing-name">Premium</div><div class="pricing-price">$1,299</div><div class="pricing-desc">White-glove service with ongoing support</div><ul class="pricing-features"><li>Everything in Standard</li>                        <li>Custom domain setup</li>
+                        <li>IDX integration setup (a $299 value)</li>
+                        <li>Custom-written blog content</li><li>Your photos resized & optimized</li><li>3 months of monthly updates</li><li>New listings added monthly</li><li>Priority support (same-day)</li><li>Social media-ready share images</li></ul><a href="#order" class="pricing-btn primary">Get Started</a></div>
+        </div>
+        <p style="text-align:center;margin-top:20px;color:var(--gray-400);font-size:0.9rem;"><strong>Need live MLS listings?</strong> IDX integration setup: <strong>+$299 one-time</strong>. Agent pays IDX provider directly (~$50–90/mo). I handle the setup so everything looks seamless.</p>
+    </div>
+</section>
+
+<section class="section" style="background:var(--gray-50);">
+    <div class="section-inner">
+        <span class="section-label">Why AgentSites</span>
+        <h2 class="section-title">How we compare</h2>
+        <p class="section-subtitle">See how AgentSites stacks up against your other options.</p>
+        <div class="table-wrapper">
+            <table class="compare-table">
+                <thead><tr><th></th><th style="color:var(--gold);background:rgba(201,168,76,0.06);">AgentSites</th><th>DIY (Squarespace/Wix)</th><th>Hire an Agency</th></tr></thead>
+                <tbody>
+                    <tr class="hl"><td>Time to launch</td><td class="yes">3–5 days</td><td>40–80 hours</td><td>4–6 weeks</td></tr>
+                    <tr class="hl"><td>Cost</td><td class="yes">$499–$1,299</td><td>$200–$500/yr</td><td>$3,000–$8,000</td></tr>
+                    <tr class="hl"><td>AI Chatbot included</td><td class="yes">✓ Built-in</td><td class="no">✗ Extra $30–100/mo</td><td class="no">✗ Extra $500–1,500</td></tr>
+                    <tr class="hl"><td>Lead capture forms</td><td class="yes">✓ 3 forms included</td><td>Limited</td><td>Custom (costs extra)</td></tr>
+                    <tr class="hl"><td>Neighborhood guides</td><td class="yes">✓ Built-in</td><td class="no">✗ Must build yourself</td><td>Custom (costs extra)</td></tr>
+                    <tr class="hl"><td>Saved favorites system</td><td class="yes">✓ Included</td><td class="no">✗ Not available</td><td>Custom (costs extra)</td></tr>
+                    <tr class="hl"><td>MLS/IDX ready</td><td class="yes">✓ +$299 setup</td><td class="no">✗ Not available</td><td class="yes">✓ (expensive)</td></tr>
+                    <tr class="hl"><td>Mobile responsive</td><td class="yes">✓ Yes + PWA</td><td>Partially</td><td class="yes">✓ Yes</td></tr>
+                    <tr class="hl"><td>Hosting costs</td><td class="yes">$0 forever</td><td>Included in plan</td><td>$20–100+/mo</td></tr>
+                    <tr class="hl"><td>Custom domain</td><td>Add-on</td><td class="yes">✓ Yes</td><td class="yes">✓ Yes</td></tr>
+                    <tr class="hl"><td>You own the code</td><td class="yes">✓ 100% yours</td><td class="no">✗ Locked to platform</td><td>Depends</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-inner" style="text-align:center;">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">Trusted by agents at Benchmark Realty</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px;">
+            <div class="reveal" style="background:var(--gray-50);border-radius:var(--radius);padding:32px;border:1px solid var(--gray-200);text-align:left;">
+                <div style="color:var(--gold);font-size:1.1rem;letter-spacing:3px;margin-bottom:12px;">★★★★★</div>
+                <p style="font-size:0.95rem;color:var(--gray-600);font-style:italic;line-height:1.7;margin-bottom:16px;">"I didn't just build you a website — I built a system that can spin up the same polished, feature-complete site for any agent in about 20 minutes."</p>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--navy));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;">EK</div>
+                    <div><div style="font-weight:600;color:var(--navy);font-size:0.9rem;">Ethan King</div><div style="font-size:0.8rem;color:var(--gray-400);">Founder, AgentSites</div></div>
+                </div>
+            </div>
+            <div class="reveal" style="background:var(--gray-50);border-radius:var(--radius);padding:32px;border:1px solid var(--gray-200);text-align:left;">
+                <div style="color:var(--gold);font-size:1.1rem;letter-spacing:3px;margin-bottom:12px;">★★★★★</div>
+                <p style="font-size:0.95rem;color:var(--gray-600);font-style:italic;line-height:1.7;margin-bottom:16px;">"The site Ethan built for me looks incredible. The AI chatbot captures leads while I sleep, the neighborhood guides position me as the local expert, and the whole thing took less than a week."</p>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--navy));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;">JS</div>
+                    <div><div style="font-weight:600;color:var(--navy);font-size:0.9rem;">Jeffrey Smith</div><div style="font-size:0.8rem;color:var(--gray-400);">REALTOR®, Benchmark Realty</div></div>
+                </div>
+            </div>
+            <div class="reveal" style="background:var(--gray-50);border-radius:var(--radius);padding:32px;border:1px solid var(--gray-200);text-align:left;">
+                <div style="color:var(--gold);font-size:1.1rem;letter-spacing:3px;margin-bottom:12px;">★★★★★</div>
+                <p style="font-size:0.95rem;color:var(--gray-600);font-style:italic;line-height:1.7;margin-bottom:16px;">"16 professionally designed pages. Leads come in through 3 different forms plus the chatbot. All for a flat $499 with zero monthly hosting costs. It would've cost me $5K+ at an agency."</p>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--navy));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;">AG</div>
+                    <div><div style="font-weight:600;color:var(--navy);font-size:0.9rem;">Agent Sites Client</div><div style="font-size:0.8rem;color:var(--gray-400);">Standard Plan</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="faq">
+    <div class="section-inner">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title">Common questions</h2>
+        <div class="faq-list">
+            <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',o)">How long does it take?</button><div class="faq-a">Most sites are delivered in 3–5 business days. If you need it faster, just ask — I can usually accommodate rush requests depending on my current workload.</div></div>
+            <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',o)">Do I need to pay for hosting?</button><div class="faq-a">No. Your site is deployed on Cloudflare Pages — it's free, fast, and includes SSL certificates, unlimited bandwidth, and global CDN across 330+ cities. You'll never receive a hosting bill.</div></div>
+            <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',o)">Can I use my own domain name?</button><div class="faq-a">Yes! The Premium tier includes custom domain setup. Starter and Standard sites come with a free pages.dev subdomain (e.g., yourname.pages.dev), but you can add a custom domain anytime.</div></div>
+            <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',o)">What do I need to provide?</button><div class="faq-a">Just fill out the form below. I'll ask for your name, brokerage, service area, a few listings, neighborhoods you serve, and any specific content you want. Photos can be yours or I'll use high-quality stock images that match your market.</div></div>
+            <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',o)">Who builds the sites?</button><div class="faq-a">I do — Ethan, the guy behind AgentSites. I'm a student building this as my business. Every site on this page was designed, coded, and deployed by me personally. No outsourcing, no templates off the shelf, no faceless agency. When you fill out the form, I'm the one who builds your site — and I care about getting it right because my reputation depends on it.</div></div>
+            <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',o)">Can my live MLS listings show on the site?</button><div class="faq-a">Yes — this is called IDX integration. Your MLS feed connects directly to the site so listings update automatically. You pay the IDX provider directly (~$50–90/month depending on your MLS), and I charge a one-time $299 setup fee to integrate it into your site. Everything runs on autopilot after that.</div></div>
+            <div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="const i=this.parentElement;const o=i.classList.toggle('open');this.setAttribute('aria-expanded',o)">What if I don't like it?</button><div class="faq-a">The Standard and Premium tiers include 2 rounds of revisions. I'll work with you until you're happy. If you're still not satisfied, I offer a full refund on the Starter tier — no questions asked.</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="section-inner">
+        <span class="section-label" style="color:var(--gold);">Ready?</span>
+        <h2 class="section-title">Let's get your site built</h2>
+        <p class="section-subtitle">Fill out the form below. I'll review it, reach out if I have questions, and get to work. Once you approve the preview, pay via Venmo — then I deploy your site live.</p>
+        <div class="cta-box"><a href="#order" class="btn-primary" style="font-size:1.1rem;padding:18px 48px;">📋 Get Your Site Started →</a></div>
+    </div>
+</section>
+
+<section class="order-section" id="order">
+    <div class="section-inner">
+        <span class="section-label">Get Started</span>
+        <h2 class="section-title">Launch your site</h2>
+        <p class="section-subtitle">Fill this out and I'll get started. I'll reach out if I need anything else, and send you a preview when it's ready.</p>
+        <form class="order-form" id="orderForm" action="https://formsubmit.co/ajax/Ethan.e.king19@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New AgentSites Order"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
+            <div class="form-row"><div class="form-group"><label>Your Full Name *</label><input type="text" name="clientName" required placeholder="Jane Doe"></div><div class="form-group"><label>Your Email *</label><input type="email" name="clientEmail" required placeholder="jane@example.com"></div></div>
+            <div class="form-group"><label>Agent's Full Name *</label><input type="text" name="agentFullName" required placeholder="Name as it should appear on the site"></div>
+            <div class="form-row"><div class="form-group"><label>Agent's Email</label><input type="email" name="agentEmail" placeholder="Where leads should be sent"></div><div class="form-group"><label>Agent's Phone</label><input type="tel" name="agentPhone" placeholder="(555) 123-4567"></div></div>
+            <div class="form-row"><div class="form-group"><label>Brokerage *</label><input type="text" name="brokerage" required placeholder="Keller Williams Realty"></div><div class="form-group"><label>Primary City *</label><input type="text" name="city" required placeholder="Franklin"></div></div>
+            <div class="form-row"><div class="form-group"><label>State *</label><input type="text" name="state" required placeholder="TN" maxlength="2"></div><div class="form-group"><label>ZIP Code</label><input type="text" name="zip" placeholder="37064"></div></div>
+            <div class="form-group"><label>Office Address</label><input type="text" name="officeAddress" placeholder="123 Main Street, Suite 100"></div>
+            <div class="form-group"><label>Package *</label><select name="package" required><option value="">Select a package...</option><option value="Starter - $499">Starter — $499 (basic site)</option><option value="Standard - $799">Standard — $799 (with your content, revisions)</option><option value="Premium - $1,299">Premium — $1,299 (white-glove, 3mo updates)</option></select></div>
+            <div class="form-group"><label>Anything else I should know?</label><textarea name="notes" placeholder="Specific neighborhoods, listing details, design preferences, timeline..."></textarea></div>
+            <button type="submit" class="form-submit" id="formSubmitBtn">📋 Submit Your Order</button>
+        </form>
+        <div class="form-success" id="formSuccess"><h3>✅ Order Received!</h3><p>I'll review your info and reach out within a few hours to get started. I'll send you a preview as soon as your site is ready.</p></div>
+    </div>
+</section>
+
+<footer><p>© 2026 AgentSites. Professional websites for real estate agents.</p></footer>
+
+<script>
+// ── NAV SCROLL ────────────────────────────────────
+window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50); });
+
+// ── SCROLL REVEAL ─────────────────────────────────
+const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── FEATURE DETAIL PANELS ─────────────────────────
+let currentFeature = null;
+const detail = document.getElementById('featureDetail');
+const fdIcon = document.getElementById('fdIcon');
+const fdTitle = document.getElementById('fdTitle');
+const fdPreview = document.getElementById('fdPreview');
+const fdInfo = document.getElementById('fdInfo');
+
+function openDetail(featureId) {
+    const data = FEATURE_DATA[featureId];
+    if (!data) return;
+
+    if (currentFeature === featureId) { closeDetail(); return; }
+
+    // Update active card
+    document.querySelectorAll('.feature-card').forEach(c => c.classList.remove('active'));
+    const card = document.querySelector(`[data-feature="${featureId}"]`);
+    if (card) card.classList.add('active');
+
+    // Populate detail
+    fdIcon.textContent = data.icon;
+    fdTitle.textContent = data.title;
+    fdPreview.innerHTML = data.preview;
+    fdInfo.innerHTML = data.info + (data.link ? `<a href="${data.link}" target="_blank" rel="noopener" class="fd-live-link">${data.linkText}</a>` : '');
+
+    detail.classList.add('open');
+    detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    currentFeature = featureId;
+}
+
+function closeDetail() {
+    detail.classList.remove('open');
+    document.querySelectorAll('.feature-card').forEach(c => c.classList.remove('active'));
+    currentFeature = null;
+}
+
+// Click handlers on feature cards
+document.getElementById('featuresGrid').addEventListener('click', (e) => {
+    const card = e.target.closest('.feature-card');
+    if (!card) return;
+    const featureId = card.dataset.feature;
+    if (featureId) openDetail(featureId);
+});
+
+// ── FORM HANDLING ─────────────────────────────────
+const form = document.getElementById('orderForm');
+const success = document.getElementById('formSuccess');
+const submitBtn = document.getElementById('formSubmitBtn');
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true; submitBtn.textContent = 'Submitting...';
+    try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+        if (response.ok) { form.style.display = 'none'; success.style.display = 'block'; success.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        else {
+            const text = await response.text();
+            if (text.includes('Thank') || text.includes('success') || text.includes('received')) { form.style.display = 'none'; success.style.display = 'block'; success.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            else throw new Error('Server responded: ' + text.slice(0, 100));
+        }
+    } catch (err) { console.error('Form error:', err); alert('Something went wrong. Please try again or email me directly. Sorry!'); }
+    submitBtn.disabled = false; submitBtn.textContent = '📋 Submit Your Order';
+});
+
+// ── SMOOTH SCROLL ─────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(link => { link.addEventListener('click', (e) => { e.preventDefault(); const target = document.querySelector(link.getAttribute('href')); if (target) target.scrollIntoView({ behavior: 'smooth' }); }); });
+</script>
+
+<!-- ══════════ CHATBOT (Try it live!) ══════════ -->
+<script>
+const bubble = document.getElementById('cbBubble');
+const panel = document.getElementById('cbPanel');
+const messages = document.getElementById('cbMessages');
+const quickReplies = document.getElementById('cbQuickReplies');
+const leadForm = document.getElementById('cbLeadForm');
+let chatStarted = false;
+
+function addMsg(text, type) {
+    const div = document.createElement('div');
+    div.className = 'cb-msg ' + type;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function setQuickReplies(buttons) {
+    quickReplies.innerHTML = buttons.map(b => '<button class="cb-quick-btn" onclick="handleQuick(\'' + b + '\')">' + b + '</button>').join('');
+    leadForm.classList.remove('show');
+}
+
+function handleQuick(label) {
+    addMsg(label, 'user');
+    quickReplies.innerHTML = '';
+    if (label === '📋 Order a Site' || label === '💰 Get Pricing' || label === '📞 Talk to Ethan') {
+        addMsg("Great! Fill out the details below and I'll make sure Ethan gets back to you within 24 hours.", 'bot');
+        leadForm.classList.add('show');
+    } else if (label === '👀 See a Live Demo') {
+        addMsg('Check out this live site: jeffrey-smith-realtor.pages.dev — built for a real agent with all 11 features you see on this page.', 'bot');
+        setQuickReplies(['📋 Order a Site', '💰 Get Pricing', '🤔 How does it work?']);
+    } else if (label === '🤔 How does it work?') {
+        addMsg('Simple: fill out the order form below with your info, I build your site, send you a preview, you approve, I deploy live. 3-5 business days.', 'bot');
+        setQuickReplies(['💰 Get Pricing', '📋 Order a Site', '📞 Talk to Ethan']);
+    } else if (label === '🔄 Back to Start') {
+        showGreeting();
+    } else {
+        setQuickReplies(['💰 Get Pricing', '👀 See a Live Demo', '📋 Order a Site', '📞 Talk to Ethan']);
+    }
+}
+
+function showGreeting() {
+    addMsg("👋 Hi! I'm the AI chatbot that ships with every AgentSites website. Try me — ask anything about the sites!", 'bot');
+    setQuickReplies(['💰 Get Pricing', '👀 See a Live Demo', '🤔 How does it work?', '📋 Order a Site']);
+}
+
+function sendMsg() {
+    const input = document.getElementById('cbInput');
+    const text = input.value.trim();
+    if (!text) return;
+    addMsg(text, 'user');
+    input.value = '';
+    const lower = text.toLowerCase();
+    if (lower.includes('price') || lower.includes('cost') || lower.includes('$')) {
+        addMsg('Three tiers: Starter ($499), Standard ($799), Premium ($1,299). All include free hosting forever — zero monthly costs.', 'bot');
+        setQuickReplies(['📋 Order a Site', '👀 See a Live Demo', '💰 Get Full Pricing']);
+    } else if (lower.includes('demo') || lower.includes('example') || lower.includes('see')) {
+        addMsg('Check out jeffrey-smith-realtor.pages.dev — a live site I built for a real agent. Has all the features on this page.', 'bot');
+        setQuickReplies(['📋 Order a Site', '💰 Get Pricing']);
+    } else if (lower.includes('time') || lower.includes('long') || lower.includes('fast')) {
+        addMsg('Most sites are delivered in 3-5 business days. Rush requests can usually be accommodated — just note it on your order form.', 'bot');
+        setQuickReplies(['📋 Order a Site', '💰 Get Pricing']);
+    } else {
+        addMsg("Great question! I'm a live demo of what your clients experience. Want to learn more or get started?", 'bot');
+        setQuickReplies(['📋 Order a Site', '💰 Get Pricing', '👀 See a Live Demo', '📞 Talk to Ethan']);
+    }
+}
+
+function submitLead() {
+    const name = document.getElementById('cbLeadName').value.trim();
+    const email = document.getElementById('cbLeadEmail').value.trim();
+    if (!name || !email) { addMsg('Please enter at least your name and email!', 'bot'); return; }
+    addMsg('Thanks ' + name + '! Your info has been noted. Ethan will reach out — or scroll down and fill out the full order form to get started now.', 'bot');
+    leadForm.classList.remove('show');
+    setQuickReplies(['📋 Go to Order Form', '🔄 Back to Start']);
+}
+
+bubble.addEventListener('click', () => {
+    bubble.classList.add('hidden');
+    panel.classList.add('open');
+    if (!chatStarted) { showGreeting(); chatStarted = true; }
+});
+
+document.getElementById('cbClose').addEventListener('click', () => {
+    panel.classList.remove('open');
+    bubble.classList.remove('hidden');
+});
+</script>
+
+<div class="sticky-cta">
+    <div class="sticky-cta-inner">
+        <a href="#order" class="btn-primary">📋 Get Your Site Built →</a>
+    </div>
+</div>
+
+<div class="cb-bubble" id="cbBubble" title="Try the AI chatbot — click me!">💬</div>
+<div class="cb-panel" id="cbPanel">
+    <div class="cb-panel-header">
+        <h4>🤖 Try the AI Chatbot</h4>
+        <button class="cb-close" id="cbClose">×</button>
+    </div>
+    <div class="cb-messages" id="cbMessages"></div>
+    <div class="cb-quick-replies" id="cbQuickReplies"></div>
+    <div class="cb-lead-form" id="cbLeadForm">
+        <input type="text" id="cbLeadName" placeholder="Your name">
+        <input type="email" id="cbLeadEmail" placeholder="Your email">
+        <input type="tel" id="cbLeadPhone" placeholder="Phone (optional)">
+        <button class="cb-lead-submit" onclick="submitLead()">Send to Ethan →</button>
+    </div>
+    <div class="cb-input-wrap">
+        <input type="text" class="cb-input" id="cbInput" placeholder="Ask me anything about the sites..." onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="cb-send" onclick="sendMsg()">Send</button>
+    </div>
+</div>
+
+<script src="js/analytics.js"></script>
+</body>
+</html>
+
+

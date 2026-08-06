@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your saved {{CITY}} {{STATE}} homes. Review, compare, and send your favorites to {{AGENT_FULL_NAME}}, REALTOR® at {{BROKERAGE_FULL}}.">
+    <meta property="og:title" content="My Saved Homes | {{AGENT_FULL_NAME}} | REALTOR® | {{CITY}} {{STATE}}">
+    <meta property="og:description" content="Review your saved homes and send them to {{AGENT_FULL_NAME}} for a personalized consultation.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>{{INITIALS}}</text></svg>">
+    <title>My Saved Homes | {{AGENT_FULL_NAME}} | REALTOR® | {{CITY}}, {{STATE}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        .fav-page { background: var(--bg-primary); }
+
+        .fav-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax({{YEARS_IN_AREA}}0px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .fav-stat-card {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 24px 16px;
+            text-align: center;
+        }
+
+        .fav-stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .fav-stat-lbl {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .fav-listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+        }
+
+        .fav-empty {
+            display: none;
+            text-align: center;
+            padding: 80px 24px;
+        }
+
+        .fav-empty.show { display: block; }
+
+        .fav-empty-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .fav-empty h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .fav-empty p {
+            color: var(--text-muted);
+            max-width: 440px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+
+        .fav-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .fav-remove-btn:hover {
+            background: #fee2e2 !important;
+            border-color: #fca5a5 !important;
+            transform: scale(1.1);
+        }
+
+        .fav-send-section {
+            margin-top: 48px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .fav-send-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .fav-send-section .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .fav-send-section form {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .fav-send-section .form-group {
+            margin-bottom: 16px;
+        }
+
+        .fav-send-section label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .fav-send-section input,
+        .fav-send-section textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .fav-send-section textarea {
+            min-height: 140px;
+            resize: vertical;
+            font-size: 0.85rem;
+        }
+
+        .fav-send-section input:focus,
+        .fav-send-section textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+        }
+
+        .fav-send-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .fav-send-submit:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        .fav-clear-btn {
+            display: none;
+            background: none;
+            border: 1px solid #fca5a5;
+            color: #dc2626;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .fav-clear-btn:hover {
+            background: #fef2f2;
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 32px;
+        }
+
+        .form-success.show { display: block; }
+        .form-success-icon { font-size: 3rem; margin-bottom: 12px; }
+        .form-success h3 { font-family: 'Playfair Display', serif; color: var(--text-primary); margin-bottom: 8px; }
+
+        @media (max-width: 768px) {
+            .fav-stats-grid { grid-template-columns: 1fr 1fr; }
+            .fav-listings-grid { grid-template-columns: 1fr; }
+            .fav-send-section { padding: 28px 20px; }
+        }
+    </style>
+
+    <!-- Google Analytics (GA4) — replace G-XXXXXXXXXX with your Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-XXXXXXXXXX");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="{{AGENT_FULL_NAME}} | Christian REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{AGENT_FULL_NAME}} | Christian REALTOR | Hendersonville TN">
+    <meta name="twitter:description" content="Faith-driven real estate in Hendersonville, TN. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+<link rel="canonical" href="https://jeffrey-smith-realtor.pages.dev/favorites">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">{{INITIALS}}</div>
+                <span class="nav-logo-text">{{AGENT_FULL_NAME}}</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/listings">Listings</a></li>
+                <li><a href="/neighborhoods">Neighborhoods</a></li>
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-dropdown-toggle" onclick="return false">Resources ▾</a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                        <li><a href="/home-valuation">Home Valuation</a></li>
+                        <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                        <li><a href="/sellers-guide">Seller's Guide</a></li>
+                        <li><a href="/communities">Communities</a></li>
+                    </ul>
+                </li>
+                <li><a href="/favorites" style="position:relative;">❤️ Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.7rem;font-weight:700;margin-left:2px;display:none;">0</span></a></li>
+                <li><a href="/contact" class="nav-cta">Contact {{AGENT_FIRST_NAME}}</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/listings">Listings</a>
+        <a href="/neighborhoods">Neighborhoods</a>
+        <button class="mobile-dropdown-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▸')?'Resources ▾':'Resources ▸'">Resources ▸</button>
+        <div class="mobile-submenu">
+                        <a href="/blog">📝 Blog</a>
+<a href="/mortgage-calculator">📊 Mortgage Calculator</a>
+            <a href="/home-valuation">🏠 Home Valuation</a>
+            <a href="/buyers-guide">📘 Buyer's Guide</a>
+            <a href="/sellers-guide">📗 Seller's Guide</a>
+            <a href="/communities">📍 Communities</a>
+            <a href="/testimonials">⭐ Reviews</a>
+        </div>
+        <a href="/favorites">❤️ My Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.75rem;font-weight:700;display:none;">0</span></a>
+        <a href="/contact" class="mobile-cta">Contact {{AGENT_FIRST_NAME}}</a>
+    </div>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb">
+                <a href="/">Home</a> <span>›</span> My Saved Homes
+            </div>
+            <h1 class="section-title">My Saved Homes</h1>
+            <p class="section-subtitle">
+                <span id="favCount">0</span> homes saved — review, compare, and send them to {{AGENT_FIRST_NAME}} for a personalized consultation.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section fav-page">
+        <div class="section-inner">
+
+            <!-- Empty State -->
+            <div class="fav-empty" id="favoritesEmpty">
+                <span class="fav-empty-icon">🏠</span>
+                <h3>No Saved Homes Yet</h3>
+                <p>Tap the ♡ heart on any listing to save it here. You can compare your favorites side-by-side and send them directly to {{AGENT_FIRST_NAME}} when you're ready.</p>
+                <div class="fav-actions">
+                    <a href="/listings" class="btn btn-primary">🏡 Browse Listings</a>
+                    <a href="/neighborhoods" class="btn btn-outline">📍 Explore Neighborhoods</a>
+                </div>
+            </div>
+
+            <!-- Stats + Content (shown when favorites exist) -->
+            <div id="favoritesContent" style="display:none;">
+
+                <!-- Comparison Stats -->
+                <div id="favoritesStats"></div>
+
+                <!-- Action bar -->
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:28px;">
+                    <h2 class="section-title" style="margin-bottom:0;font-size:1.4rem;">Your Saved Homes</h2>
+                    <button class="fav-clear-btn" id="favClearAll">🗑️ Clear All</button>
+                </div>
+
+                <!-- Favorites Grid -->
+                <div class="fav-listings-grid" id="favoritesGrid"></div>
+            </div>
+
+            <!-- Send to {{AGENT_FIRST_NAME}} -->
+            <div class="fav-send-section reveal" id="favSendSection">
+                <h3>📩 Send These Homes to {{AGENT_FIRST_NAME}}</h3>
+                <p class="subtitle">{{AGENT_FIRST_NAME}} will review your saved homes and reach out with personalized insights, availability, and similar listings you might like.</p>
+
+                <form id="favSendForm" action="https://formsubmit.co/ajax/{{FORM_EMAIL}}" method="POST">
+                    <input type="hidden" name="_subject" value="Saved Favorites — {{AGENT_FULL_NAME}} Realtor">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="text" name="_honey" style="display:none">
+
+                    <div class="form-group">
+                        <label for="favName">Your Name *</label>
+                        <input type="text" id="favName" name="name" required placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="favEmail">Email Address *</label>
+                        <input type="email" id="favEmail" name="email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="favPhone">Phone Number</label>
+                        <input type="tel" id="favPhone" name="phone" placeholder="(615) 555-0123">
+                    </div>
+                    <div class="form-group">
+                        <label for="favMessage">Your Favorites (auto-filled)</label>
+                        <textarea id="favMessage" name="message" rows="6"></textarea>
+                    </div>
+                    <button type="submit" class="fav-send-submit">📞 Send My Favorites to {{AGENT_FIRST_NAME}} →</button>
+                </form>
+
+                <div class="form-success" id="favFormSuccess">
+                    <div class="form-success-icon">✅</div>
+                    <h3>Sent to {{AGENT_FIRST_NAME}}!</h3>
+                    <p>{{AGENT_FIRST_NAME}} will review your saved homes and get back to you within 24 hours. Thanks for reaching out!</p>
+                </div>
+
+                <p style="font-size:0.8rem;color:var(--text-muted);margin-top:14px;text-align:center;">
+                    🔒 Your information is private and never shared.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="cta-banner-inner">
+            <h2>Ready to See These Homes in Person?</h2>
+            <p>{{AGENT_FIRST_NAME}} can schedule a private tour of any of your saved homes — often within 48 hours.</p>
+            <a href="/contact" class="btn btn-navy">📞 Schedule a Tour</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo">
+                    <div class="nav-logo-icon">{{INITIALS}}</div>
+                    <span class="nav-logo-text">{{AGENT_FULL_NAME}}</span>
+                </a>
+                <p>Licensed REALTOR® with {{BROKERAGE_FULL}}. MBA-educated with {{MARKETING_YEARS}} years of marketing expertise. Serving {{CITY}}, {{NEARBY_CITY}} & {{REGION}}.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/about">About {{AGENT_FIRST_NAME}}</a></li>
+                    <li><a href="/listings">Featured Listings</a></li>
+                    <li><a href="/neighborhoods">Neighborhoods</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                    <li><a href="/home-valuation">Home Valuation</a></li>
+                    <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                    <li><a href="/sellers-guide">Seller's Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 {{AGENT_FULL_NAME}} | REALTOR® at {{BROKERAGE_FULL}}. All rights reserved.</div>
+            <div class="footer-realtor">⚖️ Equal Housing Opportunity</div>
+        </div>
+        <div style="max-width:1280px;margin:12px auto 0;font-size:0.72rem;color:rgba(255,255,255,0.3);line-height:1.6;text-align:center;">
+            {{STATE_FULL}} Real Estate Commission Licensed Firm. Each {{BROKERAGE_SHORT}} office is independently owned and operated. All listing data is sourced from RealTracs MLS and is deemed reliable but not guaranteed. REALTOR® is a registered trademark of the National Association of REALTORS®. <a href="/privacy" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="js/main.js"></script>
+    <script src="js/favorites.js"></script>
+    <script>
+        // Form handling for Send-to-{{AGENT_FIRST_NAME}}
+        const favSendForm = document.getElementById('favSendForm');
+        const favFormSuccess = document.getElementById('favFormSuccess');
+
+        if (favSendForm) {
+            favSendForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const data = new FormData(favSendForm);
+                const btn = favSendForm.querySelector('button[type="submit"]');
+                if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+
+                try {
+                    const response = await fetch(favSendForm.action, {
+                        method: 'POST',
+                        body: data,
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    let result = null;
+                    try { result = await response.json(); } catch (e) {}
+                    const explicitFailure = result && (result.success === 'false' || result.success === false);
+
+                    if (response.ok && !explicitFailure) {
+                        favSendForm.style.display = 'none';
+                        favFormSuccess.classList.add('show');
+                        favSendForm.reset();
+                    } else {
+                        throw new Error((result && result.message) || 'Submission failed');
+                    }
+                } catch (error) {
+                    const rawMsg = (error && error.message) || '';
+                    const isNetworkError = !rawMsg || rawMsg === 'Failed to fetch';
+                    alert((isNetworkError ? 'There was an error sending.' : rawMsg) + ' If this persists, please call {{PHONE_DISPLAY}}.');
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = '📞 Send My Favorites to {{AGENT_FIRST_NAME}} →'; }
+                }
+            });
+        }
+    </script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

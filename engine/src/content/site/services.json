@@ -1,0 +1,37 @@
+{
+  "section_label": "How I Serve",
+  "section_title": "Guided by Faith, Grounded in Integrity",
+  "section_subtitle": "Every family's journey is different. Whether you're buying your first home or selling to upsize, you'll get the same commitment: honesty, diligence, and genuine care.",
+  "service1": {
+    "title": "Home Buying",
+    "icon": "🏠",
+    "front_desc": "Patient guidance from pre-approval to closing — Jeff stewards your trust with integrity at every step.",
+    "back_desc": "Patient guidance from pre-approval to closing. Jeff stewards your trust with integrity at every step.",
+    "back_cta": "Read the Buyer's Guide →",
+    "link": "/buyers-guide"
+  },
+  "service2": {
+    "title": "Home Selling",
+    "icon": "💰",
+    "front_desc": "Strategic marketing that sells your home for its full value — serving your family's next chapter with excellence.",
+    "back_desc": "Strategic marketing that sells your home for its full value — serving your family's next chapter with excellence.",
+    "back_cta": "Read the Seller's Guide →",
+    "link": "/sellers-guide"
+  },
+  "service3": {
+    "title": "Kingdom Planting",
+    "icon": "🌱",
+    "front_desc": "Beyond finding a house — helping you settle where family, faith, and community take root and flourish.",
+    "back_desc": "Beyond finding a house — helping you settle where family, faith, and community take root and flourish.",
+    "back_cta": "Meet Jeff & his mission →",
+    "link": "/about"
+  },
+  "service4": {
+    "title": "First-Time Buyers",
+    "icon": "🤲",
+    "front_desc": "Walking alongside you with patience and clarity through every step. No question is too small.",
+    "back_desc": "Walking alongside you with patience and clarity through every step. No question is too small, no concern too minor.",
+    "back_cta": "Read the Buyer's Guide →",
+    "link": "/buyers-guide"
+  }
+}

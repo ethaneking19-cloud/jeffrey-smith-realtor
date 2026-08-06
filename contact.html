@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Jeffrey Smith, Christian REALTOR® at Benchmark Realty, LLC. Faith-driven real estate in Hendersonville, TN. Call (615) 945-0279.">
+    <meta property="og:title" content="Contact Jeffrey Smith | Christian REALTOR® | Hendersonville TN">
+    <meta property="og:description" content="Get in touch with Jeffrey Smith — a Christian REALTOR® serving families in Hendersonville, TN with faith, integrity, and excellence.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>JS</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <title>Contact Jeffrey Smith | Christian REALTOR® | Hendersonville, TN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-page { background: var(--white); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 52px;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-icon {
+            width: 52px; height: 52px;
+            border-radius: var(--radius);
+            background: rgba(201,168,76,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item-label {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-item-value {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1rem;
+        }
+
+        .contact-item-value a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-item-value a:hover { color: var(--gold-dark); }
+
+        .contact-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .contact-social-link {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--gray-500);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .contact-social-link:hover {
+            border-color: var(--gold);
+            color: var(--gold-dark);
+            background: rgba(201,168,76,0.08);
+            transform: translateY(-2px);
+        }
+
+        .contact-form-wrap {
+            background: var(--gray-50);
+            padding: 36px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+        }
+
+        .contact-form-wrap h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .form-success.show { display: block; }
+        .form-success-icon { font-size: 3rem; margin-bottom: 16px; }
+        .form-success h3 { font-family: 'Playfair Display', serif; color: var(--navy); margin-bottom: 8px; }
+        .form-success p { color: var(--gray-500); }
+
+        .contact-map {
+            margin-top: 60px;
+            background: var(--cream);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            border: 1px solid var(--gray-200);
+            text-align: center;
+        }
+
+        .contact-map h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .contact-map-img {
+            width: 100%;
+            aspect-ratio: 16/7;
+            min-height: 360px;
+            background: linear-gradient(135deg, #dce8f0, #c5d5e0);
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .contact-map-img iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Dark mode contrast fixes */
+
+        @media (max-width: 1024px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTQ2H7W78"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-GNTQ2H7W78");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Jeffrey Smith | Christian REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jeffrey Smith | Christian REALTOR | Hendersonville TN">
+    <meta name="twitter:description" content="Faith-driven real estate in Hendersonville, TN. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+<link rel="canonical" href="https://jeffrey-smith-realtor.pages.dev/contact">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">JS</div>
+                <span class="nav-logo-text">Jeffrey Smith</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/listings">Listings</a></li>
+                <li><a href="/neighborhoods">Neighborhoods</a></li>
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-dropdown-toggle" onclick="return false">Resources ▾</a>
+                    <ul class="nav-dropdown-menu">                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                        <li><a href="/home-valuation">Home Valuation</a></li>
+                        <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                        <li><a href="/sellers-guide">Seller's Guide</a></li>
+                        <li><a href="/communities">Communities</a></li>
+                        <li><a href="/testimonials">Reviews</a></li>
+                    </ul>
+                </li>
+                <li><a href="/favorites">❤️ Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.7rem;font-weight:700;margin-left:2px;display:none;">0</span></a></li>
+                <li><a href="/contact" class="nav-cta">Contact Jeff</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/listings">Listings</a>
+        <a href="/neighborhoods">Neighborhoods</a>
+        <button class="mobile-dropdown-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▸')?'Resources ▾':'Resources ▸'">Resources ▸</button>
+        <div class="mobile-submenu">
+                        <a href="/blog">📝 Blog</a>
+<a href="/mortgage-calculator">📊 Mortgage Calculator</a>
+            <a href="/home-valuation">🏠 Home Valuation</a>
+            <a href="/buyers-guide">📘 Buyer's Guide</a>
+            <a href="/sellers-guide">📗 Seller's Guide</a>
+            <a href="/communities">📍 Communities</a>
+            <a href="/testimonials">⭐ Reviews</a>
+        </div>
+        <a href="/favorites">❤️ My Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.75rem;font-weight:700;display:none;">0</span></a>
+        <a href="/contact" class="mobile-cta">Contact Jeff</a>
+    </div>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb">
+                <a href="/">Home</a> <span>›</span> Contact
+            </div>
+            <h1 class="section-title">Get In Touch</h1>
+            <p class="section-subtitle">
+                Jeff would be honored to serve your family. Reach out anytime — no pressure, just a conversation.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact-page">
+        <div class="section-inner">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h3>Contact Information</h3>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <div class="contact-item-label">Cell Phone</div>
+                            <div class="contact-item-value"><a href="tel:+16159450279">(615) 945-0279</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🏢</div>
+                        <div>
+                            <div class="contact-item-label">Office</div>
+                            <div class="contact-item-value"><a href="tel:+16159914949">(615) 991-4949</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <div class="contact-item-label">Email</div>
+                            <div class="contact-item-value">
+                                <a href="mailto:jeffsellsnash@gmail.com">jeffsellsnash@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <div class="contact-item-label">Office Address</div>
+                            <div class="contact-item-value">
+                                Benchmark Realty, LLC<br>
+                                131 Saundersville Road, Suite 130<br>
+                                Hendersonville, TN 37075
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <div class="contact-item-label">Office Hours</div>
+                            <div class="contact-item-value">
+                                Monday – Friday: 9 AM – 6 PM<br>
+                                Saturday: 10 AM – 4 PM<br>
+                                Sunday: By appointment
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-social">
+                        <a href="https://www.instagram.com/realtorjeffreysmith/" target="_blank" rel="noopener" class="contact-social-link" title="Instagram">📷</a>
+                        <a href="https://www.zillow.com/profile/Jeffreysmith4u" target="_blank" rel="noopener" class="contact-social-link" title="Zillow">Z</a>
+                        <a href="https://www.linkedin.com/in/jeffrey-w-smith" target="_blank" rel="noopener" class="contact-social-link" title="LinkedIn">in</a>
+                        <a href="https://benchmarkrealtytn.com/realestate/agent/jeffrey-smith/" target="_blank" rel="noopener" class="contact-social-link" title="Benchmark Realty">🏠</a>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrap reveal" id="formWrapper">
+                    <h3>Send Jeff a Message</h3>
+                    <form id="contactForm" action="https://formsubmit.co/ajax/Ethan.e.king19@gmail.com" method="POST">
+                        <!-- !! Powered by FormSubmit.co (free, no account needed, unlimited submissions). -->
+                        <!-- !! Emails deliver to: Ethan.e.king19@gmail.com (temporary — switch to jeffsellsnash@gmail.com when Jeff is ready) -->
+                        <!-- !! TO CHANGE LATER: replace the email in the 'action' URL above ONLY. -->
+                        <!-- !! NOTE: the noscript fallback below intentionally keeps jeffsellsnash@gmail.com — it's Jeff's public contact email shown on the page. Leave it as-is. -->
+                        <!-- !! First submission sends an activation link — click it once, then all submissions flow through. -->
+                        <input type="hidden" name="_subject" value="New inquiry — Jeffrey Smith Realtor">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="text" name="_honey" style="display:none">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(615) 555-0123">
+                        </div>
+                        <div class="form-group">
+                            <label for="interest">I'm Interested In</label>
+                            <select id="interest" name="interest">
+                                <option value="">Select an option</option>
+                                <option value="Buying a Home">Buying a Home</option>
+                                <option value="Selling a Home">Selling a Home</option>
+                                <option value="Buying & Selling">Buying & Selling</option>
+                                <option value="Relocating to TN">Relocating to TN</option>
+                                <option value="Commercial Real Estate">Commercial Real Estate</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required placeholder="Tell Jeff about your real estate goals..."></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">Send Message</button>
+                    </form>
+                    <noscript>
+                        <p style="font-size:0.85rem;color:var(--gray-500);margin-top:12px;text-align:center;">
+                            ⚠️ JavaScript is disabled — please email Jeff directly at
+                            <a href="mailto:jeffsellsnash@gmail.com" style="color:var(--gold-dark);">jeffsellsnash@gmail.com</a>
+                        </p>
+                    </noscript>
+                    <p style="font-size:0.8rem;color:var(--gray-400);margin-top:12px;text-align:center;">
+                        🔒 Your information is private and never shared. Responses typically arrive within 24 hours.
+                    </p>
+                    <div class="form-success" id="formSuccess">
+                        <div class="form-success-icon">✅</div>
+                        <h3>Message Sent!</h3>
+                        <p>Thank you for reaching out! Jeff will get back to you within 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real Google Map embed -->
+            <div class="contact-map reveal">
+                <h3>📍 Benchmark Realty — Hendersonville Office</h3>
+                <div class="contact-map-img">
+                    <iframe
+                        src="https://www.google.com/maps?q=131+Saundersville+Road+Suite+130,+Hendersonville,+TN+37075&output=embed"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Benchmark Realty Hendersonville Office Map"></iframe>
+                </div>
+                <p style="color: var(--gray-500); margin-top: 16px; font-size: 0.9rem;">
+                    Conveniently located in the heart of Hendersonville. Free parking available.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="cta-banner-inner">
+            <h2>Prefer to Talk?</h2>
+            <p>Give Jeff a call. He's always happy to have a real conversation about your family's next chapter.</p>
+            <a href="tel:+16159450279" class="btn btn-navy">📞 Call (615) 945-0279</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo">
+                    <div class="nav-logo-icon">JS</div>
+                    <span class="nav-logo-text">Jeffrey Smith</span>
+                </a>
+                <p>Licensed Christian REALTOR® with Benchmark Realty, LLC. MBA-educated with 16+ years of marketing expertise. Called to serve families.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/about">About Jeff</a></li>
+                    <li><a href="/listings">Featured Listings</a></li>
+                    <li><a href="/neighborhoods">Neighborhoods</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                    <li><a href="/home-valuation">Home Valuation</a></li>
+                    <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 Jeffrey Smith | Christian REALTOR® at Benchmark Realty, LLC. All rights reserved.</div>
+            <div class="footer-realtor">⚖️ Equal Housing Opportunity</div>
+        </div>
+        <div style="max-width:1280px;margin:12px auto 0;font-size:0.72rem;color:rgba(255,255,255,0.3);line-height:1.6;text-align:center;">
+            Tennessee Real Estate Commission Licensed Firm. Each Benchmark Realty office is independently owned and operated. All listing data is sourced from RealTracs MLS and is deemed reliable but not guaranteed. REALTOR® is a registered trademark of the National Association of REALTORS®. <a href="/privacy" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="js/main.js"></script>
+    <script src="js/analytics.js"></script>
+    <script>
+        // Pre-fill the message box when arriving from a listing "Inquire" button
+        // (e.g. /contact?property=123+Main+St%2C+Hendersonville)
+        (function prefillFromListing() {
+            const params = new URLSearchParams(window.location.search);
+            const property = params.get('property');
+            if (!property) return;
+            const msgBox = document.getElementById('message');
+            if (msgBox && !msgBox.value) {
+                msgBox.value = `Hi Jeff, I'm interested in ${property}. Could you tell me more about it?`;
+            }
+        })();
+
+        // Form handling with FormSubmit.co (AJAX — no page reload)
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const submitBtn = contactForm ? contactForm.querySelector('button[type="submit"]') : null;
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const data = new FormData(contactForm);
+
+                // Disable button while sending
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Sending...';
+                }
+
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: 'POST',
+                        body: data,
+                        headers: { 'Accept': 'application/json' }
+                    });
+
+                    // Parse JSON defensively. The email may be delivered even if the
+                    // response body is unparseable or a redirect lands on HTML — so
+                    // an HTTP 2xx always means success unless the body explicitly says otherwise.
+                    let result = null;
+                    try {
+                        result = await response.json();
+                    } catch (e) {
+                        result = null;
+                    }
+
+                    const explicitFailure = result && (result.success === 'false' || result.success === false);
+
+                    if (response.ok && !explicitFailure) {
+                        // Track lead capture in analytics
+                        if (window.JSAnalytics) {
+                            window.JSAnalytics.trackContactForm({
+                                name: document.getElementById('name').value,
+                                email: document.getElementById('email').value,
+                                phone: document.getElementById('phone').value,
+                                interest: document.getElementById('interest').value
+                            });
+                        }
+                        // Email delivered (or request accepted) — always show success.
+                        contactForm.style.display = 'none';
+                        formSuccess.classList.add('show');
+                        contactForm.reset();
+                    } else {
+                        throw new Error((result && result.message) || 'Submission failed');
+                    }
+                } catch (error) {
+                    // Only surface the actual FormSubmit message when it's a real response;
+                    // network failures ("Failed to fetch") should show the friendly fallback.
+                    const errName = error && error.name;
+                    const rawMsg = (error && error.message) || '';
+                    const isNetworkError = !rawMsg || rawMsg === 'Failed to fetch' || rawMsg.includes('NetworkError') || errName === 'SyntaxError' || errName === 'TypeError';
+                    const msg = isNetworkError ? 'There was an error sending your message.' : rawMsg;
+
+                    if (msg.toLowerCase().includes('activation')) {
+                        alert("✅ Almost there! FormSubmit sent an activation link to the site owner's email (check the inbox and spam folder) — click 'Activate Form', then resubmit.");
+                    } else {
+                        const cleanMsg = msg.endsWith('.') || msg.endsWith('!') || msg.endsWith('?') ? msg : msg + '.';
+                        alert(cleanMsg + ' If this persists, please call (615) 945-0279 directly.');
+                    }
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Send Message';
+                    }
+                }
+            });
+        }
+    </script>
+    <script src="js/favorites.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

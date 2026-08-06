@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real estate blog by Jeffrey Smith, Christian REALTOR® at Benchmark Realty. Tips for buying, selling, and relocating in Hendersonville TN.">
+    <meta property="og:title" content="Real Estate Blog | Jeffrey Smith | Christian REALTOR® | Hendersonville TN">
+    <meta property="og:description" content="Expert advice on Hendersonville TN real estate. Buying, selling, and relocating tips from Jeffrey Smith.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>JS</text></svg>">
+    <title>Real Estate Blog | Jeffrey Smith | Christian REALTOR® | Hendersonville, TN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        .blog-page { background: var(--bg-primary); }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 32px;
+            margin-top: 52px;
+        }
+
+        .blog-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--gold);
+        }
+
+        .blog-image {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .blog-category {
+            position: absolute;
+            top: 14px; left: 14px;
+            background: var(--navy);
+            color: var(--white);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .blog-category.buying { background: #10b981; }
+        .blog-category.selling { background: #f59e0b; }
+        .blog-category.lifestyle { background: #8b5cf6; }
+
+        .blog-body { padding: 24px; }
+
+        .blog-body .date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .blog-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .blog-body p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gold-dark);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 12px;
+        }
+
+        /* Blog Post Detail */
+        .blog-post { background: var(--bg-primary); }
+
+        .blog-post-content {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .blog-post-content .featured-image {
+            width: 100%;
+            aspect-ratio: 21/9;
+            border-radius: var(--radius-lg);
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 32px;
+        }
+
+        .blog-post-content .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .blog-post-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--text-primary);
+            margin: 28px 0 12px;
+        }
+
+        .blog-post-content p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .blog-post-content ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 24px;
+        }
+
+        .blog-post-content li {
+            padding: 8px 0 8px 24px;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .blog-post-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold-dark);
+            font-weight: 700;
+        }
+
+        .blog-post-cta {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            text-align: center;
+            margin-top: 48px;
+            border: 1px solid var(--border-color);
+        }
+
+        .blog-post-cta h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .blog-post-cta p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .blog-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTQ2H7W78"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-GNTQ2H7W78");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Jeffrey Smith | Christian REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jeffrey Smith | Christian REALTOR | Hendersonville TN">
+    <meta name="twitter:description" content="Faith-driven real estate in Hendersonville, TN. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+<link rel="canonical" href="https://jeffrey-smith-realtor.pages.dev/blog">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">JS</div>
+                <span class="nav-logo-text">Jeffrey Smith</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/listings">Listings</a></li>
+                <li><a href="/neighborhoods">Neighborhoods</a></li>
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-dropdown-toggle" onclick="return false">Resources ▾</a>
+                    <ul class="nav-dropdown-menu">                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                        <li><a href="/home-valuation">Home Valuation</a></li>
+                        <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                        <li><a href="/sellers-guide">Seller's Guide</a></li>
+                        <li><a href="/communities">Communities</a></li>
+                        <li><a href="/testimonials">Reviews</a></li>
+                    </ul>
+                </li>
+                <li><a href="/favorites">❤️ Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.7rem;font-weight:700;margin-left:2px;display:none;">0</span></a></li>
+                <li><a href="/contact" class="nav-cta">Contact Jeff</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/listings">Listings</a>
+        <a href="/neighborhoods">Neighborhoods</a>
+        <button class="mobile-dropdown-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▸')?'Resources ▾':'Resources ▸'">Resources ▸</button>
+        <div class="mobile-submenu">
+                        <a href="/blog">📝 Blog</a>
+<a href="/mortgage-calculator">📊 Mortgage Calculator</a>
+            <a href="/home-valuation">🏠 Home Valuation</a>
+            <a href="/buyers-guide">📘 Buyer's Guide</a>
+            <a href="/sellers-guide">📗 Seller's Guide</a>
+            <a href="/communities">📍 Communities</a>
+            <a href="/testimonials">⭐ Reviews</a>
+        </div>
+        <a href="/favorites">❤️ My Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.75rem;font-weight:700;display:none;">0</span></a>
+        <a href="/contact" class="mobile-cta">Contact Jeff</a>
+    </div>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Blog Listing -->
+    <section class="page-hero" id="blogListing">
+        <div class="page-hero-inner">
+            <div class="breadcrumb"><a href="/">Home</a> <span>›</span> Blog</div>
+            <h1 class="section-title">Real Estate Insights</h1>
+            <p class="section-subtitle">Faith-driven advice from Jeffrey Smith on buying, selling, community, and finding home in Hendersonville, TN.</p>
+        </div>
+    </section>
+
+    <section class="section blog-page">
+        <div class="section-inner">
+            <div class="blog-grid">
+                <a href="?post=moving-to-hendersonville" class="blog-card reveal" onclick="showPost(event,'moving-to-hendersonville')">
+                    <div class="blog-image" style="background-image:url('https://images.unsplash.com/photo-1505159940484-4f46d6db00d8?auto=format&fit=crop&w=800&q=80')">
+                        <span class="blog-category lifestyle">Lifestyle</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="date">July 15, 2026</div>
+                        <h3>Moving to Hendersonville TN: The Complete 2026 Guide</h3>
+                        <p>Everything you need to know about relocating to one of Middle Tennessee's most desirable cities. From school districts to lake life, here's your ultimate guide to calling Hendersonville home.</p>
+                        <span class="read-more">Read Article →</span>
+                    </div>
+                </a>
+
+                <a href="?post=top-neighborhoods" class="blog-card reveal" onclick="showPost(event,'top-neighborhoods')">
+                    <div class="blog-image" style="background-image:url('https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=800&q=80')">
+                        <span class="blog-category buying">Buying</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="date">June 28, 2026</div>
+                        <h3>Top 10 Neighborhoods in Sumner County for Families</h3>
+                        <p>From Durham Farms to Millstone, discover which Hendersonville neighborhoods offer the best schools, amenities, and community for your family.</p>
+                        <span class="read-more">Read Article →</span>
+                    </div>
+                </a>
+
+                <a href="?post=home-selling-tips" class="blog-card reveal" onclick="showPost(event,'home-selling-tips')">
+                    <div class="blog-image" style="background-image:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80')">
+                        <span class="blog-category selling">Selling</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="date">June 10, 2026</div>
+                        <h3>Home Selling Tips for 2026: How to Maximize Your Return</h3>
+                        <p>The market has shifted — here's how to position your Hendersonville home to sell fast and for top dollar in today's competitive landscape.</p>
+                        <span class="read-more">Read Article →</span>
+                    </div>
+                </a>
+
+                <a href="?post=first-time-buyer" class="blog-card reveal" onclick="showPost(event,'first-time-buyer')">
+                    <div class="blog-image" style="background-image:url('https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=800&q=80')">
+                        <span class="blog-category buying">Buying</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="date">May 20, 2026</div>
+                        <h3>First-Time Homebuyer's Roadmap to Hendersonville</h3>
+                        <p>Buying your first home can feel overwhelming. Jeff breaks down the process step by step — from pre-approval to closing day.</p>
+                        <span class="read-more">Read Article →</span>
+                    </div>
+                </a>
+
+                <a href="?post=lake-living" class="blog-card reveal" onclick="showPost(event,'lake-living')">
+                    <div class="blog-image" style="background-image:url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=80')">
+                        <span class="blog-category lifestyle">Lifestyle</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="date">April 30, 2026</div>
+                        <h3>Lake Living: What to Know Before Buying on Old Hickory Lake</h3>
+                        <p>Waterfront property comes with unique considerations. From dock permits to flood zones, here's your complete lake home buyer's checklist.</p>
+                        <span class="read-more">Read Article →</span>
+                    </div>
+                </a>
+
+                <a href="?post=digital-marketing" class="blog-card reveal" onclick="showPost(event,'digital-marketing')">
+                    <div class="blog-image" style="background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80')">
+                        <span class="blog-category selling">Selling</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="date">April 12, 2026</div>
+                        <h3>Why Digital Marketing Matters When Selling Your Home</h3>
+                        <p>With 16+ years of marketing experience, Jeff explains why traditional listing strategies fall short and how digital-first marketing sells homes faster.</p>
+                        <span class="read-more">Read Article →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Post Details (Hidden by default, shown by JS) -->
+    <section id="postContent" style="display:none;">
+        <section class="page-hero" id="postHero"></section>
+        <section class="section blog-post">
+            <div class="section-inner">
+                <div class="blog-post-content" id="postBody"></div>
+                <div class="blog-post-cta reveal">
+                    <h3>Have Questions About Hendersonville Real Estate?</h3>
+                    <p>Jeff is always happy to chat — no pressure, just expert advice.</p>
+                    <a href="/contact" class="btn btn-primary">Contact Jeff Today →</a>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <section class="cta-banner" id="ctaBanner">
+        <div class="cta-banner-inner">
+            <h2>Want More Local Insights?</h2>
+            <p>Jeff knows Hendersonville inside and out. Get personalized advice for your situation.</p>
+            <a href="/contact" class="btn btn-navy">Talk to Jeff</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo">
+                    <div class="nav-logo-icon">JS</div>
+                    <span class="nav-logo-text">Jeffrey Smith</span>
+                </a>
+                <p>Licensed Christian REALTOR® with Benchmark Realty, LLC. MBA-educated with 16+ years of marketing expertise. Called to serve families.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/about">About Jeff</a></li>
+                    <li><a href="/listings">Featured Listings</a></li>
+                    <li><a href="/neighborhoods">Neighborhoods</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                    <li><a href="/home-valuation">Home Valuation</a></li>
+                    <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                    <li><a href="/sellers-guide">Seller's Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 Jeffrey Smith | Christian Christian REALTOR® at Benchmark Realty, LLC. All rights reserved.</div>
+            <div class="footer-realtor">⚖️ Equal Housing Opportunity</div>
+        </div>
+        <div style="max-width:1280px;margin:12px auto 0;font-size:0.72rem;color:rgba(255,255,255,0.3);line-height:1.6;text-align:center;">
+            Tennessee Real Estate Commission Licensed Firm. Each Benchmark Realty office is independently owned and operated. All listing data is sourced from RealTracs MLS and is deemed reliable but not guaranteed. REALTOR® is a registered trademark of the National Association of REALTORS®. <a href="/privacy" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="js/main.js"></script>
+    <script>
+        const BLOG_POSTS = {
+            'moving-to-hendersonville': {
+                title: 'Moving to Hendersonville TN: The Complete 2026 Guide',
+                category: 'Lifestyle',
+                date: 'July 15, 2026',
+                image: 'https://images.unsplash.com/photo-1505159940484-4f46d6db00d8?auto=format&fit=crop&w=1200&q=80',
+                content: `<p>Just 18 miles northeast of Nashville, Hendersonville has quietly become one of Middle Tennessee's most coveted places to live. With its stunning lakefront setting, top-rated schools, and small-town feel with big-city access, it's no wonder families, professionals, and retirees are flocking here.</p>
+<h2>Why Hendersonville?</h2>
+<p>Hendersonville offers something rare: true waterfront living within commuting distance of a major metropolitan area. Old Hickory Lake — all 22,500 acres of it — defines the city's geography and lifestyle. But beyond the lake, Hendersonville boasts:</p>
+<ul>
+    <li>Sumner County Schools — consistently ranked among Tennessee's top districts</li>
+    <li>The Streets of Indian Lake — a premier outdoor shopping and dining destination</li>
+    <li>Drakes Creek Park — 100+ acres of sports fields, greenways, and walking trails</li>
+    <li>A thriving local economy with low unemployment and steady job growth</li>
+    <li>25-minute commute to downtown Nashville via Vietnam Veterans Boulevard</li>
+</ul>
+<h2>Cost of Living</h2>
+<p>Hendersonville's median home price sits around $550,000-$600,000 — above the national average but well below Nashville's most expensive suburbs. Property taxes in Sumner County are among the lowest in the Nashville metro, and Tennessee's lack of state income tax means more money stays in your pocket.</p>
+<h2>Getting Started</h2>
+<p>Whether you're relocating from across the country or just across town, Jeff's relocation expertise — honed by living in seven different states — means he knows exactly what matters during a move. He'll help you find the right neighborhood, connect you with trusted local lenders, and make your transition seamless.</p>`
+            },
+            'top-neighborhoods': {
+                title: 'Top 10 Neighborhoods in Sumner County for Families',
+                category: 'Buying',
+                date: 'June 28, 2026',
+                image: 'https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=1200&q=80',
+                content: `<p>Finding the right neighborhood is about more than just the house — it's about schools, community, amenities, and lifestyle. Here are the top neighborhoods in Hendersonville and Sumner County for families in 2026.</p>
+<h2>1. Durham Farms</h2>
+<p>The gold standard for master-planned living in Hendersonville. Resort pool, clubhouse, fitness center, miles of trails, and zoned for the prestigious Beech High corridor.</p>
+<h2>2. Millstone</h2>
+<p>With its zero-entry pool and Station Camp school zone, Millstone attracts families who want community amenities and top-tier education. Townhomes to executive homes available.</p>
+<h2>3. Indian Lake Peninsula</h2>
+<p>For families who want lake life without sacrificing convenience. Minutes from shopping, dining, and zoned for the highly-rated Indian Lake Elementary.</p>
+<h2>4. Saundersville Station</h2>
+<p>Established, stable, and family-oriented. All-brick construction and the Station Camp school zone make this a perennial favorite.</p>
+<h2>5. Cherokee Woods & Lakefront Communities</h2>
+<p>For families who prioritize waterfront living. Private docks, boating, fishing — a lifestyle unlike anywhere else in the region.</p>
+<h2>Making Your Decision</h2>
+<p>The best neighborhood depends on your priorities. Jeff offers personalized neighborhood tours — he knows these communities because he lives and works here every day.</p>`
+            },
+            'home-selling-tips': {
+                title: 'Home Selling Tips for 2026: How to Maximize Your Return',
+                category: 'Selling',
+                date: 'June 10, 2026',
+                image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80',
+                content: `<p>The 2026 market presents unique opportunities for sellers — but only if you position your home correctly. Here's Jeff's proven playbook for maximizing your return.</p>
+<h2>1. Price Strategically, Not Emotionally</h2>
+<p>Overpricing is the #1 mistake sellers make. Jeff uses data-driven CMAs — backed by his MBA training — to price your home at the sweet spot: competitive enough to draw multiple offers, high enough to maximize your equity.</p>
+<h2>2. Digital-First Marketing</h2>
+<p>Over 95% of buyers start their search online. Jeff's 16+ years of digital marketing experience means your listing gets professional photography, drone aerials, social media campaigns, and targeted digital ads — not just an MLS entry.</p>
+<h2>3. Staging That Sells</h2>
+<p>Declutter, depersonalize, and let the light in. Jeff connects you with professional stagers who transform your home into a buyer's dream. Staged homes sell 73% faster on average.</p>
+<h2>4. Pre-Inspection Advantage</h2>
+<p>Getting a pre-listing inspection removes surprises and strengthens your negotiating position. Buyers bid more confidently on pre-inspected homes.</p>
+<h2>Ready to Sell?</h2>
+<p>Jeff offers free home valuations with a detailed CMA. No obligation — just straight answers about what your home is worth in today's market.</p>`
+            },
+            'first-time-buyer': {
+                title: "First-Time Homebuyer's Roadmap to Hendersonville",
+                category: 'Buying',
+                date: 'May 20, 2026',
+                image: 'https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1200&q=80',
+                content: `<p>Buying your first home is exciting — and with the right guide, it doesn't have to be stressful. Here's Jeff's step-by-step roadmap to becoming a Hendersonville homeowner.</p>
+<h2>Step 1: Get Pre-Approved</h2>
+<p>Before you start looking, know your budget. Jeff can connect you with trusted local lenders who offer competitive rates and first-time buyer programs. A pre-approval letter also makes your offer stronger in competitive situations.</p>
+<h2>Step 2: Define Your Must-Haves</h2>
+<p>School zone? Lake access? Commute time? Make a list of non-negotiables versus nice-to-haves. Jeff helps you prioritize based on what's realistic in your budget.</p>
+<h2>Step 3: Start the Search</h2>
+<p>Jeff sets up custom MLS alerts so you see new listings the moment they hit the market. Weekend showings are scheduled around your availability.</p>
+<h2>Step 4: Make Your Offer</h2>
+<p>Jeff negotiates aggressively on your behalf — he knows what terms get accepted in today's Hendersonville market. From escalation clauses to inspection contingencies, he's got you covered.</p>
+<h2>Step 5: Close With Confidence</h2>
+<p>From the home inspection to the final walkthrough, Jeff is with you every step. His clients consistently praise his communication and attention to detail — see for yourself on his Zillow profile.</p>`
+            },
+            'lake-living': {
+                title: 'Lake Living: What to Know Before Buying on Old Hickory Lake',
+                category: 'Lifestyle',
+                date: 'April 30, 2026',
+                image: 'https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=80',
+                content: `<p>Owning a home on Old Hickory Lake is a dream for many — but it comes with unique considerations that first-time lake buyers often overlook.</p>
+<h2>Dock Permits and Regulations</h2>
+<p>The U.S. Army Corps of Engineers manages Old Hickory Lake, which means dock permits, shoreline modifications, and even tree removal are subject to federal regulations. Existing docks typically transfer with the property, but building new ones requires permits.</p>
+<h2>Flood Zones and Insurance</h2>
+<p>Not all lakefront properties are in flood zones, but many require flood insurance. Jeff helps you understand FEMA flood maps and factor insurance costs into your budget before making an offer.</p>
+<h2>Water Levels</h2>
+<p>Old Hickory Lake is a reservoir — water levels fluctuate seasonally. Summer pool is typically May through October, while winter drawdown can affect dock access. Understanding these patterns is essential for year-round enjoyment.</p>
+<h2>Maintenance</h2>
+<p>Lakefront homes face more wear from humidity, storms, and water exposure. Budget for higher maintenance costs — but the lifestyle is worth every penny.</p>
+<h2>Is Lake Living For You?</h2>
+<p>Jeff has helped dozens of clients find their perfect lake home. He'll walk you through every consideration so you can make an informed, confident decision.</p>`
+            },
+            'digital-marketing': {
+                title: 'Why Digital Marketing Matters When Selling Your Home',
+                category: 'Selling',
+                date: 'April 12, 2026',
+                image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
+                content: `<p>Most agents put your home on the MLS and wait. Jeff doesn't. Here's why his digital marketing background gives your listing an unfair advantage.</p>
+<h2>Beyond the MLS</h2>
+<p>The MLS is just the starting point. Jeff runs targeted Facebook and Instagram ad campaigns, creates virtual tours, produces professional video walkthroughs, and uses SEO-optimized listing descriptions to reach buyers wherever they're searching.</p>
+<h2>Professional Photography That Converts</h2>
+<p>Listings with professional photos sell 32% faster and for more money. Jeff includes pro photography, drone aerials, and twilight shoots in his standard marketing package — no extra charge.</p>
+<h2>Social Media Reach</h2>
+<p>Jeff's marketing background means he knows exactly how to craft social media content that stops the scroll. Your listing gets presented to thousands of potential buyers — not just the ones actively searching Zillow.</p>
+<h2>The Data Advantage</h2>
+<p>Jeff tracks every campaign with the same analytical rigor he used as a marketing director. You'll know exactly how many views, inquiries, and showings your listing generates — and he'll adjust the strategy if numbers aren't meeting targets.</p>
+<h2>Ready to Market Your Home?</h2>
+<p>Let Jeff put his 16+ years of marketing expertise to work selling your home. Schedule a free consultation to see what a digital-first listing strategy looks like for your property.</p>`
+            }
+        };
+
+        function showPost(e, slug) {
+            e.preventDefault();
+            const post = BLOG_POSTS[slug];
+            if (!post) return;
+
+            document.getElementById('blogListing').style.display = 'none';
+            document.querySelector('.blog-page').style.display = 'none';
+            document.getElementById('ctaBanner').style.display = 'none';
+
+            const postSection = document.getElementById('postContent');
+            postSection.style.display = 'block';
+
+            document.getElementById('postHero').innerHTML = `<div class="page-hero-inner">
+                <div class="breadcrumb"><a href="/">Home</a> <span>›</span> <a href="/blog">Blog</a> <span>›</span> ${post.category}</div>
+                <span class="section-label">${post.category}</span>
+                <h1 class="section-title">${post.title}</h1>
+                <p class="section-subtitle">${post.date} · By Jeffrey Smith, REALTOR®</p>
+            </div>`;
+
+            document.getElementById('postBody').innerHTML = `
+                <div class="featured-image" style="background-image:url('${post.image}')"></div>
+                <div class="post-meta">
+                    <span>📅 ${post.date}</span>
+                    <span>✍️ Jeffrey Smith</span>
+                    <span>🏷️ ${post.category}</span>
+                </div>
+                ${post.content}
+            `;
+
+            postSection.scrollIntoView({ behavior: 'smooth' });
+            window.history.pushState({}, '', `?post=${slug}`);
+        }
+
+        // Check for post on load
+        const params = new URLSearchParams(window.location.search);
+        const postSlug = params.get('post');
+        if (postSlug && BLOG_POSTS[postSlug]) {
+            showPost({preventDefault:()=>{}}, postSlug);
+        }
+
+        // Handle back button
+        window.addEventListener('popstate', () => {
+            const p = new URLSearchParams(window.location.search).get('post');
+            if (!p) {
+                document.getElementById('blogListing').style.display = '';
+                document.querySelector('.blog-page').style.display = '';
+                document.getElementById('ctaBanner').style.display = '';
+                document.getElementById('postContent').style.display = 'none';
+            }
+        });
+    </script>
+    <script src="js/favorites.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

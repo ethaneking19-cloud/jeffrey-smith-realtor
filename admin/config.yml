@@ -1,0 +1,200 @@
+backend:
+  name: github
+  repo: ethaneking19-cloud/jeffrey-smith-realtor
+  branch: main
+  base_url: https://jeffrey-smith-realtor.pages.dev
+  auth_endpoint: /api/auth
+
+# Where uploaded images are stored in the repo
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+# Enable editorial workflow (draft → review → publish) — set to false for single user
+publish_mode: editorial_workflow
+
+# Site URL for previews
+site_url: https://jeffrey-smith-realtor.pages.dev
+display_url: https://jeffrey-smith-realtor.pages.dev
+logo_url: https://jeffrey-smith-realtor.pages.dev/favicon.ico
+
+# ── COLLECTIONS ──────────────────────────────────────────────────
+
+collections:
+  # ── BLOG POSTS ──
+  - name: "blog"
+    label: "Blog Posts"
+    label_singular: "Blog Post"
+    folder: "content/blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime", format: "MMMM D, YYYY" }
+      - { label: "Featured Image", name: "image", widget: "image", required: false,
+          hint: "1200×630px recommended. Upload or paste Unsplash URL." }
+      - { label: "Category", name: "category", widget: "select",
+          options: ["Buying", "Selling", "Market Updates", "Lifestyle", "Faith & Home"] }
+      - { label: "Excerpt", name: "excerpt", widget: "text",
+          hint: "Short summary shown on blog listing page (2-3 sentences)." }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  # ── SITE CONTENT ──
+  - name: "site_content"
+    label: "Site Content"
+    label_singular: "Content Block"
+    files:
+      - label: "Homepage Hero"
+        name: "hero"
+        file: "content/site/hero.json"
+        fields:
+          - { label: "Badge Text", name: "badge", widget: "string",
+              default: "Faith-Driven Real Estate" }
+          - { label: "Headline (use <gold> for gold text)", name: "headline", widget: "string",
+              default: "Bringing You <gold>Home</gold> to What Matters Most" }
+          - { label: "Subtitle", name: "subtitle", widget: "text" }
+          - { label: "Location Line", name: "location", widget: "string" }
+          - { label: "Stat 1 — Value", name: "stat1_value", widget: "string", default: "18+" }
+          - { label: "Stat 1 — Label", name: "stat1_label", widget: "string", default: "Years in TN" }
+          - { label: "Stat 2 — Value", name: "stat2_value", widget: "string", default: "5.0" }
+          - { label: "Stat 2 — Label", name: "stat2_label", widget: "string", default: "Star Rating" }
+          - { label: "Stat 3 — Value", name: "stat3_value", widget: "string", default: "⛪" }
+          - { label: "Stat 3 — Label", name: "stat3_label", widget: "string", default: "Faith-Led Service" }
+
+      - label: "About Section (Homepage)"
+        name: "about_home"
+        file: "content/site/about-home.json"
+        fields:
+          - { label: "Section Label", name: "section_label", widget: "string", default: "Meet Your Realtor" }
+          - { label: "Section Title", name: "section_title", widget: "string" }
+          - { label: "Section Subtitle", name: "section_subtitle", widget: "text" }
+          - { label: "About Heading (next to 9 cards)", name: "about_heading", widget: "string" }
+          - { label: "About Bio Paragraph", name: "about_bio", widget: "markdown" }
+          - { label: "About Stat 1 Icon", name: "stat1_icon", widget: "string", default: "⛪" }
+          - { label: "About Stat 1 Label", name: "stat1_label", widget: "string", default: "Faith-Led Service" }
+          - { label: "About Stat 2 Icon", name: "stat2_icon", widget: "string", default: "🎓" }
+          - { label: "About Stat 2 Label", name: "stat2_label", widget: "string", default: "MBA, CU Boulder" }
+          - { label: "About Stat 3 Icon", name: "stat3_icon", widget: "string", default: "🏠" }
+          - { label: "About Stat 3 Label", name: "stat3_label", widget: "string", default: "Residential Specialist" }
+          - { label: "About Stat 4 Icon", name: "stat4_icon", widget: "string", default: "🤝" }
+          - { label: "About Stat 4 Label", name: "stat4_label", widget: "string", default: "Relocation Expert" }
+
+      - label: "Services Section"
+        name: "services"
+        file: "content/site/services.json"
+        fields:
+          - { label: "Section Label", name: "section_label", widget: "string", default: "How I Serve" }
+          - { label: "Section Title", name: "section_title", widget: "string" }
+          - { label: "Section Subtitle", name: "section_subtitle", widget: "text" }
+          - label: "Service 1"
+            name: "service1"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string", default: "Home Buying" }
+              - { label: "Icon", name: "icon", widget: "string", default: "🏠" }
+              - { label: "Front Description", name: "front_desc", widget: "string" }
+              - { label: "Back Description", name: "back_desc", widget: "string" }
+              - { label: "Back CTA", name: "back_cta", widget: "string", default: "Read the Buyer's Guide →" }
+              - { label: "Link", name: "link", widget: "string", default: "/buyers-guide" }
+          - label: "Service 2"
+            name: "service2"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string", default: "Home Selling" }
+              - { label: "Icon", name: "icon", widget: "string", default: "💰" }
+              - { label: "Front Description", name: "front_desc", widget: "string" }
+              - { label: "Back Description", name: "back_desc", widget: "string" }
+              - { label: "Back CTA", name: "back_cta", widget: "string", default: "Read the Seller's Guide →" }
+              - { label: "Link", name: "link", widget: "string", default: "/sellers-guide" }
+          - label: "Service 3"
+            name: "service3"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string", default: "Kingdom Planting" }
+              - { label: "Icon", name: "icon", widget: "string", default: "🌱" }
+              - { label: "Front Description", name: "front_desc", widget: "string" }
+              - { label: "Back Description", name: "back_desc", widget: "string" }
+              - { label: "Back CTA", name: "back_cta", widget: "string", default: "Meet Jeff & his mission →" }
+              - { label: "Link", name: "link", widget: "string", default: "/about" }
+          - label: "Service 4"
+            name: "service4"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string", default: "First-Time Buyers" }
+              - { label: "Icon", name: "icon", widget: "string", default: "🤲" }
+              - { label: "Front Description", name: "front_desc", widget: "string" }
+              - { label: "Back Description", name: "back_desc", widget: "string" }
+              - { label: "Back CTA", name: "back_cta", widget: "string", default: "Read the Buyer's Guide →" }
+              - { label: "Link", name: "link", widget: "string", default: "/buyers-guide" }
+
+      - label: "CTA Banner"
+        name: "cta"
+        file: "content/site/cta.json"
+        fields:
+          - { label: "Title", name: "title", widget: "string", default: "Let's Find Your Home — Together" }
+          - { label: "Subtitle", name: "subtitle", widget: "text" }
+          - { label: "Button Text", name: "button_text", widget: "string", default: "📞 Start the Conversation" }
+          - { label: "Button Link", name: "button_link", widget: "string", default: "/contact" }
+
+      - label: "Footer"
+        name: "footer"
+        file: "content/site/footer.json"
+        fields:
+          - { label: "About Text", name: "about_text", widget: "markdown" }
+          - { label: "Bible Verse", name: "verse", widget: "string", default: "Unless the Lord builds the house, those who build it labor in vain. — Psalm 127:1" }
+
+      - label: "Contact Info"
+        name: "contact"
+        file: "content/site/contact.json"
+        fields:
+          - { label: "Phone Number", name: "phone", widget: "string", default: "+1-615-945-0279" }
+          - { label: "Email Address", name: "email", widget: "string", default: "jeffsellsnash@gmail.com" }
+          - { label: "Zillow Profile URL", name: "zillow", widget: "string", default: "https://www.zillow.com/profile/Jeffreysmith4u" }
+          - { label: "Instagram URL", name: "instagram", widget: "string", default: "https://www.instagram.com/realtorjeffreysmith/" }
+          - { label: "LinkedIn URL", name: "linkedin", widget: "string", default: "https://www.linkedin.com/in/jeffrey-w-smith" }
+          - { label: "Brokerage Name", name: "brokerage", widget: "string", default: "Benchmark Realty, LLC" }
+          - { label: "Office Address", name: "office_address", widget: "string", default: "131 Saundersville Road, Suite 130, Hendersonville, TN 37075" }
+
+  # ── TESTIMONIALS ──
+  - name: "testimonials"
+    label: "Testimonials"
+    label_singular: "Testimonial"
+    folder: "content/testimonials"
+    create: true
+    slug: "{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Client Name(s)", name: "name", widget: "string" }
+      - { label: "Location / Context", name: "location", widget: "string",
+          hint: "e.g., 'Sold in Millstone' or 'First home in Indian Lake'" }
+      - { label: "Star Rating", name: "stars", widget: "select",
+          options: ["★★★★★", "★★★★☆", "★★★☆☆"], default: "★★★★★" }
+      - { label: "Quote", name: "quote", widget: "text" }
+      - { label: "Client Photo", name: "photo", widget: "image", required: false,
+          hint: "Square photo, 200×200px minimum" }
+
+  # ── FEATURED LISTINGS ──
+  - name: "listings"
+    label: "Featured Listings"
+    label_singular: "Listing"
+    folder: "content/listings"
+    create: true
+    slug: "{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Status", name: "status", widget: "select",
+          options: ["For Sale", "Pending", "Sold", "Coming Soon"], default: "For Sale" }
+      - { label: "Address", name: "address", widget: "string" }
+      - { label: "City", name: "city", widget: "string", default: "Hendersonville" }
+      - { label: "Price", name: "price", widget: "number", value_type: "int",
+          hint: "e.g., 549900 (no commas or dollar sign)" }
+      - { label: "Bedrooms", name: "beds", widget: "number", value_type: "int" }
+      - { label: "Bathrooms", name: "baths", widget: "number", value_type: "float" }
+      - { label: "Square Footage", name: "sqft", widget: "number", value_type: "int" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Main Photo", name: "photo", widget: "image",
+          hint: "Primary listing photo. 800×600px recommended." }
+      - { label: "Neighborhood", name: "neighborhood", widget: "string", required: false }

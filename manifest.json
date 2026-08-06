@@ -1,0 +1,20 @@
+{
+    "name": "Jeffrey Smith | REALTOR® | Hendersonville TN",
+    "short_name": "Jeffrey Smith",
+    "description": "Expert real estate agent serving Hendersonville, TN and Middle Tennessee. MBA-educated REALTOR® at Benchmark Realty, LLC.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#1a2744",
+    "theme_color": "#1a2744",
+    "orientation": "any",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%231a2744'/><text x='256' y='350' font-family='serif' font-size='280' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>JS</text></svg>",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["business", "real estate"],
+    "lang": "en-US"
+}

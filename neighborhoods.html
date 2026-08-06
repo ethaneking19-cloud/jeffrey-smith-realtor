@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Hendersonville TN neighborhoods - Indian Lake, Durham Farms, Millstone, Saundersville, and lakefront communities. Expert guide by Jeffrey Smith, REALTOR®.">
+    <meta property="og:title" content="Hendersonville TN Neighborhood Guide | Jeffrey Smith | Christian REALTOR®">
+    <meta property="og:description" content="Discover the best neighborhoods in Hendersonville, TN. Expert local knowledge from Jeffrey Smith, Benchmark Realty.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>JS</text></svg>">
+    <title>Hendersonville Neighborhood Guide | Jeffrey Smith | Christian REALTOR®</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        .hood-page { background: var(--bg-primary); }
+
+        .hood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 32px;
+            margin-top: 52px;
+        }
+
+        .hood-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .hood-card::after {
+            content: 'Click for details →';
+            position: absolute;
+            bottom: 20px;
+            right: 24px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--gold-dark);
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hood-card:hover::after {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        .hood-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--gold);
+        }
+
+        .hood-image {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hood-image-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 80px;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 16px 20px;
+        }
+
+        .hood-image-overlay .price {
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .hood-body { padding: 24px; }
+
+        .hood-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .hood-body p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .hood-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .hood-tag {
+            padding: 6px 14px;
+            background: rgba(201,168,76,0.1);
+            border: 1px solid rgba(201,168,76,0.25);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--gold-dark);
+        }
+
+        .hood-schools {
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .hood-schools h5 {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .hood-schools .school {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .hood-schools .school::before {
+            content: '🎓';
+            font-size: 0.9rem;
+        }
+
+        .hood-cta {
+            text-align: center;
+            margin-top: 48px;
+            padding: 36px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .hood-cta p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .lake-banner {
+            margin-top: 60px;
+            padding: 60px 32px;
+            background: linear-gradient(135deg, var(--navy) 0%, #0f1b30 100%);
+            border-radius: var(--radius-xl);
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lake-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://images.unsplash.com/photo-1505159940484-4f46d6db00d8?auto=format&fit=crop&w=1200&q=80') center/cover;
+            opacity: 0.15;
+        }
+
+        .lake-banner-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .lake-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            margin-bottom: 16px;
+        }
+
+        .lake-banner p {
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto 24px;
+        }
+
+        @media (max-width: 768px) {
+            .hood-grid { grid-template-columns: 1fr; }
+        } { aspect-ratio: 16/10; }
+            
+            
+            
+        }
+    </style>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTQ2H7W78"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-GNTQ2H7W78");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Jeffrey Smith | Christian REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jeffrey Smith | Christian REALTOR | Hendersonville TN">
+    <meta name="twitter:description" content="Faith-driven real estate in Hendersonville, TN. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+<link rel="canonical" href="https://jeffrey-smith-realtor.pages.dev/neighborhoods">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">JS</div>
+                <span class="nav-logo-text">Jeffrey Smith</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/listings">Listings</a></li>
+                <li><a href="/neighborhoods">Neighborhoods</a></li>
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-dropdown-toggle" onclick="return false">Resources ▾</a>
+                    <ul class="nav-dropdown-menu">                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                        <li><a href="/home-valuation">Home Valuation</a></li>
+                        <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                        <li><a href="/sellers-guide">Seller's Guide</a></li>
+                        <li><a href="/communities">Communities</a></li>
+                        <li><a href="/testimonials">Reviews</a></li>
+                    </ul>
+                </li>
+                <li><a href="/favorites">❤️ Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.7rem;font-weight:700;margin-left:2px;display:none;">0</span></a></li>
+                <li><a href="/contact" class="nav-cta">Contact Jeff</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/listings">Listings</a>
+        <a href="/neighborhoods">Neighborhoods</a>
+        <button class="mobile-dropdown-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▸')?'Resources ▾':'Resources ▸'">Resources ▸</button>
+        <div class="mobile-submenu">
+                        <a href="/blog">📝 Blog</a>
+<a href="/mortgage-calculator">📊 Mortgage Calculator</a>
+            <a href="/home-valuation">🏠 Home Valuation</a>
+            <a href="/buyers-guide">📘 Buyer's Guide</a>
+            <a href="/sellers-guide">📗 Seller's Guide</a>
+            <a href="/communities">📍 Communities</a>
+            <a href="/testimonials">⭐ Reviews</a>
+        </div>
+        <a href="/favorites">❤️ My Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.75rem;font-weight:700;display:none;">0</span></a>
+        <a href="/contact" class="mobile-cta">Contact Jeff</a>
+    </div>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb"><a href="/">Home</a> <span>›</span> Neighborhoods</div>
+            <h1 class="section-title">Hendersonville Neighborhoods</h1>
+            <p class="section-subtitle">Discover the distinct communities that make Hendersonville one of Middle Tennessee's most desirable places to live.</p>
+        </div>
+    </section>
+
+    <section class="section hood-page">
+        <div class="section-inner">
+            <span class="section-label">Area Guide</span>
+            <h2 class="section-title">Find Your Perfect Neighborhood</h2>
+            <p class="section-subtitle">From lakefront luxury to family-friendly master-planned communities, there's a Hendersonville neighborhood for every lifestyle.</p>
+
+            <div class="hood-grid" id="neighborhoodGrid">
+                <!-- Indian Lake -->
+                <div class="hood-card reveal" data-neighborhood="indian-lake" onclick="window.location.href='/neighborhood-indian-lake'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.click()" aria-label="View Indian Lake Peninsula neighborhood details">
+                    <div class="hood-image" style="background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80')">
+                        <div class="hood-image-overlay"><span class="price">$340K – $1.85M+</span></div>
+                    </div>
+                    <div class="hood-body">
+                        <h3>Indian Lake Peninsula</h3>
+                        <p>One of Hendersonville's most prestigious addresses featuring custom waterfront estates, luxury homes, and upscale communities. Minutes from Old Hickory Lake with private boat docks and stunning lake views. Adjacent to The Streets of Indian Lake shopping and dining.</p>
+                        <div class="hood-tags">
+                            <span class="hood-tag">Lakefront</span>
+                            <span class="hood-tag">Luxury</span>
+                            <span class="hood-tag">Shopping Nearby</span>
+                            <span class="hood-tag">Established</span>
+                        </div>
+                        <div class="hood-schools">
+                            <h5>Schools</h5>
+                            <div class="school">Indian Lake Elementary (Top Rated)</div>
+                            <div class="school">Robert E. Ellis Middle</div>
+                            <div class="school">Hendersonville High</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Durham Farms -->
+                <div class="hood-card reveal" data-neighborhood="durham-farms" onclick="window.location.href='/neighborhood-durham-farms'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.click()" aria-label="View Durham Farms neighborhood details">
+                    <div class="hood-image" style="background-image:url('https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=800&q=80')">
+                        <div class="hood-image-overlay"><span class="price">$375K – $1.26M</span></div>
+                    </div>
+                    <div class="hood-body">
+                        <h3>Durham Farms</h3>
+                        <p>Hendersonville's flagship master-planned community with resort-style amenities. Features townhomes, villas, and luxury single-family homes by premier builders (Lennar, David Weekley, Pulte). The Farmhouse clubhouse, pool, fitness center, and miles of walking trails make this a top choice for families.</p>
+                        <div class="hood-tags">
+                            <span class="hood-tag">Master-Planned</span>
+                            <span class="hood-tag">Resort Pool</span>
+                            <span class="hood-tag">New Construction</span>
+                            <span class="hood-tag">Trails</span>
+                        </div>
+                        <div class="hood-schools">
+                            <h5>Schools</h5>
+                            <div class="school">Dr. William Burrus Elementary</div>
+                            <div class="school">Knox Doss Middle at Drakes Creek</div>
+                            <div class="school">Beech High (Premium Zone)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Millstone -->
+                <div class="hood-card reveal" data-neighborhood="millstone" onclick="window.location.href='/neighborhood-millstone'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.click()" aria-label="View Millstone neighborhood details">
+                    <div class="hood-image" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80')">
+                        <div class="hood-image-overlay"><span class="price">$350K – $1.21M</span></div>
+                    </div>
+                    <div class="hood-body">
+                        <h3>Millstone</h3>
+                        <p>A prominent master-planned community by Goodall Homes and Pulte Homes. Zero-entry pool, state-of-the-art fitness center, and neighborhood green spaces. Single-family homes, cottages, and townhomes available — located in the highly sought-after Station Camp school zone.</p>
+                        <div class="hood-tags">
+                            <span class="hood-tag">Master-Planned</span>
+                            <span class="hood-tag">Pool Community</span>
+                            <span class="hood-tag">Station Camp Zone</span>
+                            <span class="hood-tag">Townhomes Available</span>
+                        </div>
+                        <div class="hood-schools">
+                            <h5>Schools</h5>
+                            <div class="school">Station Camp Elementary</div>
+                            <div class="school">Station Camp Middle</div>
+                            <div class="school">Station Camp High (Top Rated)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saundersville -->
+                <div class="hood-card reveal" data-neighborhood="saundersville" onclick="window.location.href='/neighborhood-saundersville'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.click()" aria-label="View Saundersville Station neighborhood details">
+                    <div class="hood-image" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80')">
+                        <div class="hood-image-overlay"><span class="price">$415K – $750K</span></div>
+                    </div>
+                    <div class="hood-body">
+                        <h3>Saundersville Station</h3>
+                        <p>Stable, family-oriented mid-market community with all-brick homes and gated townhome sections. Mature tree canopies in established phases with new construction still available. Close to Drakes Creek parks, athletic complexes, and Indian Lake shopping.</p>
+                        <div class="hood-tags">
+                            <span class="hood-tag">Family-Friendly</span>
+                            <span class="hood-tag">Gated Options</span>
+                            <span class="hood-tag">All-Brick</span>
+                            <span class="hood-tag">Established</span>
+                        </div>
+                        <div class="hood-schools">
+                            <h5>Schools</h5>
+                            <div class="school">Station Camp Elementary</div>
+                            <div class="school">Station Camp Middle</div>
+                            <div class="school">Station Camp High</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Old Hickory Lake Area -->
+                <div class="hood-card reveal" data-neighborhood="old-hickory-lake" onclick="window.location.href='/neighborhood-old-hickory-lake'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.click()" aria-label="View Old Hickory Lake Communities neighborhood details">
+                    <div class="hood-image" style="background-image:url('https://images.unsplash.com/photo-1505159940484-4f46d6db00d8?auto=format&fit=crop&w=800&q=80')">
+                        <div class="hood-image-overlay"><span class="price">$550K – $5M+</span></div>
+                    </div>
+                    <div class="hood-body">
+                        <h3>Old Hickory Lake Communities</h3>
+                        <p>Hendersonville's scenic waterfront neighborhoods including Cherokee Woods and Windstar Bay. Direct water access, private docks, and breathtaking lake views. Interior homes start in the mid-$500s while true lakefront estates range well into the millions.</p>
+                        <div class="hood-tags">
+                            <span class="hood-tag">Waterfront</span>
+                            <span class="hood-tag">Private Docks</span>
+                            <span class="hood-tag">Boating</span>
+                            <span class="hood-tag">Scenic Views</span>
+                        </div>
+                        <div class="hood-schools">
+                            <h5>Parks Nearby</h5>
+                            <div class="school" style="align-items:center;"><span style="font-size:0.9rem;">🌳</span> Sanders Ferry Park</div>
+                            <div class="school" style="align-items:center;"><span style="font-size:0.9rem;">🚤</span> Rockland Recreation Area</div>
+                            <div class="school" style="align-items:center;"><span style="font-size:0.9rem;">⛵</span> Multiple Marinas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Winding Way / Cherry Grove -->
+                <div class="hood-card reveal" data-neighborhood="cherry-grove" onclick="window.location.href='/neighborhood-cherry-grove'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.click()" aria-label="View Cherry Grove & Winding Way neighborhood details">
+                    <div class="hood-image" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80')">
+                        <div class="hood-image-overlay"><span class="price">$400K – $725K</span></div>
+                    </div>
+                    <div class="hood-body">
+                        <h3>Cherry Grove &amp; Winding Way</h3>
+                        <p>Established neighborhoods with mature landscaping and larger lots. These areas offer a mix of traditional and modern farmhouse styles at attractive mid-to-upper price points. Quiet streets with easy access to Hendersonville's best amenities and schools.</p>
+                        <div class="hood-tags">
+                            <span class="hood-tag">Mature Trees</span>
+                            <span class="hood-tag">Larger Lots</span>
+                            <span class="hood-tag">Quiet Streets</span>
+                            <span class="hood-tag">Great Value</span>
+                        </div>
+                        <div class="hood-schools">
+                            <h5>Schools</h5>
+                            <div class="school">Sumner County Schools</div>
+                            <div class="school" style="align-items:center;"><span style="font-size:0.9rem;">📍</span> Multiple Zone Options</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lake Banner -->
+            <div class="lake-banner reveal">
+                <div class="lake-banner-content">
+                    <h2>Life on Old Hickory Lake</h2>
+                    <p>Hendersonville is defined by its stunning 22,500-acre lake. From sunrise kayaking to sunset dinner cruises, waterfront living here is unmatched in Middle Tennessee.</p>
+                    <a href="/contact" class="btn btn-outline-white">Find Your Lake Home →</a>
+                </div>
+            </div>
+
+            <div class="hood-cta reveal">
+                <p style="font-size:1.1rem;color:var(--text-primary);">Not sure which neighborhood fits your lifestyle? Jeff knows every street in Hendersonville.</p>
+                <a href="/contact" class="btn btn-primary">Get Personalized Neighborhood Advice</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="cta-banner-inner">
+            <h2>Ready to Explore Hendersonville?</h2>
+            <p>Let Jeff show you around. He knows these neighborhoods from years of helping families find their perfect home.</p>
+            <a href="/contact" class="btn btn-navy">Schedule a Neighborhood Tour</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo">
+                    <div class="nav-logo-icon">JS</div>
+                    <span class="nav-logo-text">Jeffrey Smith</span>
+                </a>
+                <p>Licensed REALTOR® with Benchmark Realty, LLC. MBA-educated with 16+ years of marketing expertise.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/about">About Jeff</a></li>
+                    <li><a href="/listings">Featured Listings</a></li>
+                    <li><a href="/neighborhoods">Neighborhoods</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                    <li><a href="/home-valuation">Home Valuation</a></li>
+                    <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                    <li><a href="/sellers-guide">Seller's Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 Jeffrey Smith | Christian REALTOR® at Benchmark Realty, LLC. All rights reserved.</div>
+            <div class="footer-realtor">⚖️ Equal Housing Opportunity</div>
+        </div>
+        <div style="max-width:1280px;margin:12px auto 0;font-size:0.72rem;color:rgba(255,255,255,0.3);line-height:1.6;text-align:center;">
+            Tennessee Real Estate Commission Licensed Firm. Each Benchmark Realty office is independently owned and operated. All listing data is sourced from RealTracs MLS and is deemed reliable but not guaranteed. REALTOR® is a registered trademark of the National Association of REALTORS®. <a href="/privacy" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Redirect old hash-based neighborhood links to new dedicated pages
+        const HOOD_PAGES = {
+            'indian-lake': '/neighborhood-indian-lake',
+            'durham-farms': '/neighborhood-durham-farms',
+            'millstone': '/neighborhood-millstone',
+            'saundersville': '/neighborhood-saundersville',
+            'old-hickory-lake': '/neighborhood-old-hickory-lake',
+            'cherry-grove': '/neighborhood-cherry-grove'
+        };
+        (function() {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && HOOD_PAGES[hash]) {
+                window.location.replace(HOOD_PAGES[hash]);
+            }
+        })();
+    </script>
+    <script src="js/favorites.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

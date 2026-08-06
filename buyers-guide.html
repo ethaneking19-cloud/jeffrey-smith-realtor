@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete home buyer's guide for Hendersonville TN by Jeffrey Smith, Christian Christian REALTOR® at Benchmark Realty, LLC. Faith-driven step-by-step roadmap from pre-approval to closing.">
+    <meta property="og:title" content="Home Buyer's Guide | Hendersonville TN | Jeffrey Smith | Christian REALTOR®">
+    <meta property="og:description" content="Everything you need to know about buying a home in Hendersonville, TN — from a Christian REALTOR® who treats every transaction as a ministry of service. Free guide from Jeffrey Smith.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>JS</text></svg>">
+    <title>Home Buyer's Guide | Hendersonville TN | Jeffrey Smith | Christian REALTOR®</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        .guide-page { background: var(--bg-primary); }
+
+        .guide-content {
+            max-width: 840px;
+            margin: 0 auto;
+        }
+
+        .guide-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin: 48px 0 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .guide-content h2:first-of-type { margin-top: 0; }
+
+        .guide-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin: 28px 0 10px;
+        }
+
+        .guide-content p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .guide-content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px;
+        }
+
+        .guide-content li {
+            padding: 10px 0 10px 28px;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .guide-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--gold-dark);
+            font-weight: 700;
+        }
+
+        .step-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 36px 40px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--navy);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .step-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin: 0 0 12px;
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            font-size: 0.98rem;
+        }
+
+        .checklist-box {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .checklist-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+        }
+
+        .checklist-box ul { margin: 0; }
+        .checklist-box li {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            padding: 8px 0 8px 28px;
+        }
+
+        .checklist-box li::before {
+            content: '☐';
+            color: var(--gold);
+        }
+
+        .tip-card {
+            background: rgba(201,168,76,0.08);
+            border: 1px solid rgba(201,168,76,0.25);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
+            margin: 24px 0;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .tip-card .tip-icon {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .tip-card p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .tip-card strong {
+            color: var(--gold-dark);
+        }
+
+        .timeline-bar {
+            display: flex;
+            gap: 0;
+            margin: 32px 0;
+            overflow-x: auto;
+            padding-bottom: 16px;
+        }
+
+        .timeline-step {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            position: relative;
+            padding: 0 8px;
+        }
+
+        .timeline-step::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: calc(50% + 16px);
+            right: calc(-50% + 16px);
+            height: 3px;
+            background: var(--gold);
+            z-index: 0;
+        }
+
+        .timeline-step:last-child::after { display: none; }
+
+        .timeline-dot {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 10px;
+        }
+
+        .timeline-step .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            display: block;
+            line-height: 1.3;
+        }
+
+        .finance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .finance-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .finance-card:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-md);
+        }
+
+        .finance-card .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .finance-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .finance-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .step-card { padding: 24px; }
+            .checklist-box { padding: 28px 24px; }
+            .timeline-bar { flex-wrap: wrap; gap: 12px; }
+            .timeline-step { min-width: 80px; flex: 0 0 auto; }
+            .timeline-step::after { display: none; }
+            .finance-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTQ2H7W78"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-GNTQ2H7W78");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Jeffrey Smith | Christian REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jeffrey Smith | Christian REALTOR | Hendersonville TN">
+    <meta name="twitter:description" content="Faith-driven real estate in Hendersonville, TN. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+<link rel="canonical" href="https://jeffrey-smith-realtor.pages.dev/buyers-guide">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">JS</div>
+                <span class="nav-logo-text">Jeffrey Smith</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/listings">Listings</a></li>
+                <li><a href="/neighborhoods">Neighborhoods</a></li>
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-dropdown-toggle" onclick="return false">Resources ▾</a>
+                    <ul class="nav-dropdown-menu">                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                        <li><a href="/home-valuation">Home Valuation</a></li>
+                        <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                        <li><a href="/sellers-guide">Seller's Guide</a></li>
+                        <li><a href="/communities">Communities</a></li>
+                        <li><a href="/testimonials">Reviews</a></li>
+                    </ul>
+                </li>
+                <li><a href="/favorites">❤️ Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.7rem;font-weight:700;margin-left:2px;display:none;">0</span></a></li>
+                <li><a href="/contact" class="nav-cta">Contact Jeff</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/listings">Listings</a>
+        <a href="/neighborhoods">Neighborhoods</a>
+        <button class="mobile-dropdown-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▸')?'Resources ▾':'Resources ▸'">Resources ▸</button>
+        <div class="mobile-submenu">
+                        <a href="/blog">📝 Blog</a>
+<a href="/mortgage-calculator">📊 Mortgage Calculator</a>
+            <a href="/home-valuation">🏠 Home Valuation</a>
+            <a href="/buyers-guide">📘 Buyer's Guide</a>
+            <a href="/sellers-guide">📗 Seller's Guide</a>
+            <a href="/communities">📍 Communities</a>
+            <a href="/testimonials">⭐ Reviews</a>
+        </div>
+        <a href="/favorites">❤️ My Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.75rem;font-weight:700;display:none;">0</span></a>
+        <a href="/contact" class="mobile-cta">Contact Jeff</a>
+    </div>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb">
+                <a href="/">Home</a> <span>›</span> Buyer's Guide
+            </div>
+            <h1 class="section-title">The Complete Home Buyer's Guide</h1>
+            <p class="section-subtitle">
+                Your step-by-step roadmap to buying a home in Hendersonville, TN — from pre-approval to the keys in your hand.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section guide-page">
+        <div class="section-inner">
+            <div class="guide-content">
+
+                <!-- Overview -->
+                <div class="reveal">
+                    <p>
+                        Buying a home is one of the biggest financial decisions you'll ever make — and in a competitive
+                        market like Hendersonville, having the right REALTOR® in your corner makes all the difference.
+                        This guide walks you through every stage of the process, from getting your finances in order to
+                        celebrating at the closing table.
+                    </p>
+                </div>
+
+                <!-- Timeline -->
+                <div class="timeline-bar reveal">
+                    <div class="timeline-step">
+                        <div class="timeline-dot">1</div>
+                        <span class="label">Get<br>Pre-Approved</span>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-dot">2</div>
+                        <span class="label">Define<br>Your Search</span>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-dot">3</div>
+                        <span class="label">Tour<br>Homes</span>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-dot">4</div>
+                        <span class="label">Make<br>an Offer</span>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-dot">5</div>
+                        <span class="label">Due<br>Diligence</span>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-dot">6</div>
+                        <span class="label">Close &<br>Get Keys!</span>
+                    </div>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="step-card reveal">
+                    <div class="step-number">1</div>
+                    <h3>Get Pre-Approved for a Mortgage</h3>
+                    <p>Before you fall in love with a house, know exactly what you can afford. A pre-approval letter from a reputable lender tells sellers you're serious and gives you a competitive edge in multiple-offer situations. Jeff works with trusted local lenders who offer competitive rates and first-time homebuyer programs — including FHA, VA, USDA, and conventional loans. <strong>Pro tip:</strong> get pre-approved, not just pre-qualified. Sellers can tell the difference.</p>
+                </div>
+
+                <!-- Financing options -->
+                <h2 class="reveal">Understanding Your Financing Options</h2>
+                <p class="reveal">Tennessee offers a variety of mortgage programs. Here are the most common:</p>
+
+                <div class="finance-grid reveal">
+                    <div class="finance-card">
+                        <div class="icon">🏦</div>
+                        <h4>Conventional</h4>
+                        <p>3–5% down minimum. Best rates for buyers with good credit (typically 620+). No PMI with 20% down.</p>
+                    </div>
+                    <div class="finance-card">
+                        <div class="icon">🏠</div>
+                        <h4>FHA Loan</h4>
+                        <p>3.5% down minimum. More flexible credit requirements. Popular with first-time buyers. Requires mortgage insurance.</p>
+                    </div>
+                    <div class="finance-card">
+                        <div class="icon">🎖️</div>
+                        <h4>VA Loan</h4>
+                        <p>0% down for qualifying veterans and active military. No PMI. Competitive rates. A fantastic benefit.</p>
+                    </div>
+                    <div class="finance-card">
+                        <div class="icon">🌾</div>
+                        <h4>USDA Loan</h4>
+                        <p>0% down for eligible rural and suburban areas. Parts of Sumner County qualify. Income limits apply.</p>
+                    </div>
+                    <div class="finance-card">
+                        <div class="icon">🏗️</div>
+                        <h4>New Construction</h4>
+                        <p>Builder financing often includes incentives like rate buydowns. Jeff negotiates builder contracts on your behalf.</p>
+                    </div>
+                    <div class="finance-card">
+                        <div class="icon">📊</div>
+                        <h4>THDA Programs</h4>
+                        <p>Tennessee Housing Development Agency offers down payment assistance and competitive rates for eligible buyers.</p>
+                    </div>
+                </div>
+
+                <div class="tip-card reveal">
+                    <span class="tip-icon">💡</span>
+                    <p><strong>Jeff's Advice:</strong> Interview at least two lenders. Rates matter, but so does communication. A lender who answers their phone on weekends can make or break your offer in a hot market. Jeff can recommend lenders he's worked with successfully for years.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card reveal">
+                    <div class="step-number">2</div>
+                    <h3>Define Your Home Search Criteria</h3>
+                    <p>School zone or commute time? Lake access or low maintenance? New construction or established neighborhood? Jeff helps you separate "must-haves" from "nice-to-haves" and sets up custom MLS alerts so you're the first to know when a matching property hits the market. He'll also share off-market and pocket listings that never appear on Zillow.</p>
+                </div>
+
+                <!-- Hendersonville-specific tips -->
+                <h2 class="reveal">Hendersonville Buyer's Cheat Sheet</h2>
+
+                <div class="checklist-box reveal">
+                    <h3>Questions to Ask Yourself</h3>
+                    <ul>
+                        <li>Do I need to be in a specific school zone? (Station Camp, Beech, and Hendersonville High all have distinct boundaries)</li>
+                        <li>Lakefront living or lake-access community? (Very different price points and maintenance levels)</li>
+                        <li>New construction (Durham Farms, Millstone) or established neighborhood (Indian Lake Peninsula, Cherokee Woods)?</li>
+                        <li>What's my tolerance for HOA fees? (They range from $0 to $300+/month depending on amenities)</li>
+                        <li>Commute to Nashville — 25 minutes from central Hendersonville, longer from Gallatin or outlying areas</li>
+                        <li>Flood zone? (Critical for lakefront and low-lying properties — Jeff can help you check FEMA maps)</li>
+                        <li>Future resale value? (Jeff's MBA background means he analyzes appreciation trends, not just current prices)</li>
+                    </ul>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card reveal">
+                    <div class="step-number">3</div>
+                    <h3>Tour Homes & Evaluate Properties</h3>
+                    <p>This is the fun part! Jeff schedules showings around your availability — evenings and weekends included. He'll point out things you might miss: potential foundation issues, HVAC age, roof condition, water pressure, neighborhood noise levels. His goal isn't just to sell you a house; it's to help you buy the <em>right</em> house. When you find "the one," Jeff runs a fresh CMA to ensure you're paying fair market value.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-card reveal">
+                    <div class="step-number">4</div>
+                    <h3>Make a Competitive Offer</h3>
+                    <p>In Hendersonville's market, the strongest offer isn't always the highest price. Jeff crafts strategic offers using escalation clauses, flexible closing timelines, appraisal gap coverage, and personalized offer letters that resonate with sellers. He's negotiated hundreds of deals and knows what terms win in Sumner County. You'll understand every line before you sign — Jeff never pushes, he advises.</p>
+                </div>
+
+                <div class="tip-card reveal">
+                    <span class="tip-icon">⚡</span>
+                    <p><strong>Hot Market Tip:</strong> In 2026, well-priced homes in top Hendersonville school zones often receive multiple offers within the first 3–5 days. Don't wait until the weekend open house — have Jeff schedule a private showing the day a listing goes live.</p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-card reveal">
+                    <div class="step-number">5</div>
+                    <h3>Due Diligence: Inspections & Appraisal</h3>
+                    <p>Once your offer is accepted, the clock starts. Tennessee's standard due diligence period is typically 7–14 days. During this window, Jeff coordinates:</p>
+                    <ul style="margin-top:12px;">
+                        <li><strong>Home inspection</strong> — A licensed inspector examines the property top to bottom. Jeff attends every inspection so nothing is lost in translation.</li>
+                        <li><strong>Termite/wood-destroying insect inspection</strong> — Required by most lenders in Tennessee.</li>
+                        <li><strong>Radon test</strong> — Common in Middle Tennessee; Jeff always recommends testing.</li>
+                        <li><strong>Appraisal</strong> — Your lender orders this; Jeff provides the appraiser with comps to support the contract price.</li>
+                        <li><strong>Survey</strong> — Optional but recommended for properties with unclear lot lines or shared driveways.</li>
+                        <li><strong>Septic/well inspection</strong> — Critical for rural properties outside city utilities.</li>
+                    </ul>
+                    <p>If issues arise, Jeff negotiates repairs or credits with the seller. You're never locked in — Tennessee contracts include inspection and financing contingencies to protect you.</p>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="step-card reveal">
+                    <div class="step-number">6</div>
+                    <h3>Closing Day: Get Your Keys!</h3>
+                    <p>The finish line! A few days before closing, you'll do a final walkthrough to confirm the property is in the agreed condition. At the closing table, you'll sign the final documents (Jeff will have reviewed them with you beforehand so there are no surprises), transfer funds, and receive your keys. Congratulations — you're a Hendersonville homeowner!</p>
+                </div>
+
+                <!-- Closing Costs -->
+                <h2 class="reveal">What to Budget: Closing Costs</h2>
+                <p class="reveal">In Tennessee, buyers typically pay 2–5% of the purchase price in closing costs. Here's a breakdown:</p>
+
+                <div class="finance-grid reveal">
+                    <div class="finance-card">
+                        <div class="icon">📄</div>
+                        <h4>Lender Fees</h4>
+                        <p>Origination, underwriting, credit report. Typically $1,000–$2,500 depending on lender.</p>
+                    </div>
+                    <div class="finance-card">
+                        <div class="icon">🔍</div>
+                        <h4>Inspections</h4>
+                        <p>Home inspection ~$400–$600. Radon ~$150. Termite ~$75. Well/septic extra if applicable.</p>
+                    </div>
+                    <div class="finance-card">
+                        <div class="icon">📊</div>
+                        <h4>Appraisal</h4>
+                        <p>$500–$700. Required by lenders. Jeff helps ensure the appraisal supports your contract price.</p>
+                    </div>
+                    <div class="finance-card">
+                        <div class="icon">🏷️</div>
+                        <h4>Title & Escrow</h4>
+                        <p>Title search, title insurance, escrow fees. Typically $1,500–$3,000 total.</p>
+                    </div>
+                    <div class="finance-card">
+                        <div class="icon">🏦</div>
+                        <h4>Prepaids</h4>
+                        <p>Property taxes, homeowners insurance, and prepaid interest (varies by closing date).</p>
+                    </div>
+                    <div class="finance-card">
+                        <div class="icon">💼</div>
+                        <h4>Agent Commission</h4>
+                        <p>In TN, seller typically pays both agents' commissions. Confirm in your offer — Jeff will advise.</p>
+                    </div>
+                </div>
+
+                <div class="tip-card reveal">
+                    <span class="tip-icon">💰</span>
+                    <p><strong>Money-Saving Tip:</strong> You can negotiate for the seller to contribute toward your closing costs — this is common in Hendersonville, especially on homes that have been on the market 30+ days. Jeff knows when and how to ask.</p>
+                </div>
+
+                <!-- CTA -->
+                <div class="checklist-box reveal" style="text-align:center;">
+                    <h3>Ready to Start Your Home Buying Journey?</h3>
+                    <p style="color:rgba(255,255,255,0.7);margin-bottom:24px;">Jeff offers free buyer consultations — no pressure, just honest advice about the Hendersonville market and what you can expect at your price point.</p>
+                    <a href="/contact" class="btn btn-primary" style="display:inline-flex;">Schedule Your Free Consultation →</a>
+                </div>
+
+                <p class="reveal" style="text-align:center;color:var(--text-muted);font-size:0.9rem;margin-top:40px;">
+                    📞 Prefer to talk right now? Call Jeff at <a href="tel:+16159450279" style="color:var(--gold-dark);">(615) 945-0279</a>
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="cta-banner-inner">
+            <h2>Found Your Dream Neighborhood?</h2>
+            <p>Browse current listings in Hendersonville's most desirable communities.</p>
+            <a href="/listings" class="btn btn-navy">🏠 View Featured Listings</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo">
+                    <div class="nav-logo-icon">JS</div>
+                    <span class="nav-logo-text">Jeffrey Smith</span>
+                </a>
+                <p>Licensed REALTOR® with Benchmark Realty, LLC. MBA-educated with 16+ years of marketing expertise. Serving Hendersonville, Nashville & Middle Tennessee.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/about">About Jeff</a></li>
+                    <li><a href="/listings">Featured Listings</a></li>
+                    <li><a href="/neighborhoods">Neighborhoods</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                    <li><a href="/home-valuation">Home Valuation</a></li>
+                    <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                    <li><a href="/sellers-guide">Seller's Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 Jeffrey Smith | Christian Christian REALTOR® at Benchmark Realty, LLC. All rights reserved.</div>
+            <div class="footer-realtor">⚖️ Equal Housing Opportunity</div>
+        </div>
+        <div style="max-width:1280px;margin:12px auto 0;font-size:0.72rem;color:rgba(255,255,255,0.3);line-height:1.6;text-align:center;">
+            Tennessee Real Estate Commission Licensed Firm. Each Benchmark Realty office is independently owned and operated. All listing data is sourced from RealTracs MLS and is deemed reliable but not guaranteed. REALTOR® is a registered trademark of the National Association of REALTORS®. <a href="/privacy" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="js/main.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

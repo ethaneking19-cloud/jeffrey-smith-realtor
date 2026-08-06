@@ -1,0 +1,257 @@
+{
+  "agent": {
+    "fullName": "Sarah Mitchell",
+    "firstName": "Sarah",
+    "initials": "SM",
+    "designation": "REALTOR®",
+    "email": "sarah.mitchell@summitrealty.com",
+    "phone": {
+      "display": "(615) 555-0187",
+      "link": "+16155550187",
+      "international": "+1-615-555-0187"
+    },
+    "headshot": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    "bio": "Williamson County native with deep roots in Franklin real estate. After 12 years in corporate finance, Sarah combines analytical precision with genuine care for matching families with homes. A Vanderbilt graduate, she serves on the Williamson County Association of REALTORS® board."
+  },
+  "brokerage": {
+    "fullName": "Summit Realty, LLC",
+    "shortName": "Summit Realty"
+  },
+  "location": {
+    "city": "Franklin",
+    "state": "TN",
+    "stateFull": "Tennessee",
+    "zip": "37064",
+    "county": "Williamson County",
+    "region": "Middle Tennessee",
+    "nearbyCity": "Nashville",
+    "nearbyCity2": "Brentwood",
+    "lakeName": "",
+    "lakeAcres": ""
+  },
+  "office": {
+    "address": "231 Public Square, Suite 200",
+    "cityStateZip": "Franklin, TN 37064",
+    "googleMapsEmbed": "https://www.google.com/maps?q=231+Public+Square+Suite+200,+Franklin,+TN+37064&output=embed"
+  },
+  "forms": {
+    "submitEmail": "Ethan.e.king19@gmail.com"
+  },
+  "marketing": {
+    "yearsExperience": "12+",
+    "yearsInArea": "25",
+    "yearsMarketing": "12+",
+    "education": "Vanderbilt-educated",
+    "specialMove": "12+ years in corporate finance gives you a data-driven edge on pricing and negotiation"
+  },
+  "site": {
+    "projectSlug": "summit-realtor-demo",
+    "domain": "summit-realtor-demo.pages.dev",
+    "storagePrefix": "smitchell",
+    "gaId": "G-XXXXXXXXXX",
+    "fbPixelId": "YOUR_PIXEL_ID"
+  },
+  "seo": {
+    "defaultDescription": "REALTOR® at Summit Realty, LLC. Expert real estate agent serving Franklin, TN and Middle Tennessee.",
+    "defaultOgImage": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80",
+    "tagline": "Data-driven real estate in Franklin, TN. 5-star rated."
+  },
+  "listings": [
+    {
+      "id": 1,
+      "address": "405 Lewisburg Pike",
+      "city": "Franklin, TN 37064",
+      "price": 875000,
+      "beds": 4,
+      "baths": 3.5,
+      "sqft": 3200,
+      "lotSize": "0.4 acres",
+      "yearBuilt": 2020,
+      "type": "Single Family",
+      "style": "Colonial Revival",
+      "subdivision": "Historic Downtown",
+      "badge": "new",
+      "badgeText": "New Listing",
+      "description": "Stunning Colonial Revival just blocks from Downtown Franklin. Custom-built with 10-foot ceilings, chef's kitchen, and screened porch overlooking landscaped backyard.",
+      "features": [
+        "10-Foot Ceilings",
+        "Chef's Kitchen",
+        "Marble Countertops",
+        "Walk to Main Street"
+      ],
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+      ]
+    },
+    {
+      "id": 2,
+      "address": "212 Westhaven Boulevard",
+      "city": "Franklin, TN 37064",
+      "price": 635000,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 2450,
+      "lotSize": "0.28 acres",
+      "yearBuilt": 2018,
+      "type": "Single Family",
+      "style": "Craftsman",
+      "subdivision": "Westhaven",
+      "badge": "hot",
+      "badgeText": "Hot",
+      "description": "Immaculate craftsman in award-winning Westhaven. Stone fireplace, farmhouse sink, main-level primary suite, and resort-style amenities.",
+      "features": [
+        "Stone Fireplace",
+        "Farmhouse Sink",
+        "Main-Level Primary",
+        "Resort Amenities"
+      ],
+      "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"
+      ]
+    },
+    {
+      "id": 3,
+      "address": "718 Boyd Mill Avenue",
+      "city": "Franklin, TN 37064",
+      "price": 1450000,
+      "beds": 5,
+      "baths": 4.5,
+      "sqft": 4800,
+      "lotSize": "5.2 acres",
+      "yearBuilt": 2016,
+      "type": "Single Family",
+      "style": "Modern Farmhouse",
+      "subdivision": "Boyd Mill Estates",
+      "badge": "",
+      "badgeText": "For Sale",
+      "description": "Exceptional modern farmhouse on 5 private acres. Two-story great room, Wolf/Sub-Zero kitchen, wine cellar, saltwater pool.",
+      "features": [
+        "5 Private Acres",
+        "Wolf & Sub-Zero",
+        "Wine Cellar",
+        "Saltwater Pool"
+      ],
+      "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Sarah negotiated $25K off our purchase price and spotted issues in the comps no one else caught.",
+      "author": "Mark & Jennifer K.",
+      "role": "Bought in Westhaven",
+      "year": "2025",
+      "stars": 5
+    },
+    {
+      "quote": "Sarah listed our home Thursday and we had four offers by Sunday — all above asking.",
+      "author": "The Thompsons",
+      "role": "Sold in Carriage Park",
+      "year": "2024",
+      "stars": 5
+    },
+    {
+      "quote": "We relocated from California and Sarah made it seamless — video walkthroughs, lender connections, even preschool recommendations.",
+      "author": "David & Katie L.",
+      "role": "Relocated from out of state",
+      "year": "2025",
+      "stars": 5
+    }
+  ],
+  "neighborhoods": [
+    {
+      "id": "westhaven",
+      "name": "Westhaven",
+      "priceRange": "$600K – $1.8M+",
+      "lotSizes": "0.15 – 0.5 acres",
+      "commute": "30 min to Nashville",
+      "schools": "Pearre Creek Elementary, Independence High",
+      "era": "2005–present, master-planned",
+      "description": "<p>Franklin's most celebrated master-planned community with resort amenities, town center, and front-porch living.</p>",
+      "whoLivesHere": "Executives, healthcare professionals, and families.",
+      "whatToKnow": "Homes turn over quickly. Town center adds walkable convenience.",
+      "schoolsDetail": [
+        {
+          "name": "Pearre Creek Elementary",
+          "rating": "9/10"
+        },
+        {
+          "name": "Independence High",
+          "rating": "9/10"
+        }
+      ],
+      "jeffsTake": "Westhaven is a lifestyle — community spirit, top schools, and resort amenities.",
+      "heroImage": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+      "stats": [
+        {
+          "label": "Median Price",
+          "value": "$850K"
+        },
+        {
+          "label": "Avg DOM",
+          "value": "8 days"
+        }
+      ]
+    },
+    {
+      "id": "downtown-franklin",
+      "name": "Historic Downtown Franklin",
+      "priceRange": "$700K – $3M+",
+      "lotSizes": "0.2 – 2+ acres",
+      "commute": "25 min to Nashville",
+      "schools": "Franklin Elementary, Franklin High",
+      "era": "1800s–present, historic & custom",
+      "description": "<p>Walk to Main Street from carefully preserved historic homes. Named America's favorite Main Street.</p>",
+      "whoLivesHere": "Business owners, music industry pros, history lovers.",
+      "whatToKnow": "Historic overlay protects values. Homes rarely come on market.",
+      "schoolsDetail": [
+        {
+          "name": "Franklin Elementary",
+          "rating": "8/10"
+        },
+        {
+          "name": "Franklin High",
+          "rating": "8/10"
+        }
+      ],
+      "jeffsTake": "Owning a home within walking distance of Main Street is a privilege — these properties hold value exceptionally well.",
+      "heroImage": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80",
+      "stats": [
+        {
+          "label": "Median Price",
+          "value": "$1.1M"
+        },
+        {
+          "label": "Walk Score",
+          "value": "74"
+        }
+      ]
+    }
+  ],
+  "blogPosts": [
+    {
+      "id": "moving-to-franklin",
+      "title": "Moving to Franklin, TN: The Complete 2026 Guide",
+      "date": "July 20, 2026",
+      "category": "Relocation",
+      "readTime": "8 min read",
+      "excerpt": "Everything you need to know about relocating to one of America's most charming small towns.",
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+      "content": "<p>Franklin consistently ranks among the best places to live in the US. Top-rated Williamson County schools and historic charm.</p>"
+    },
+    {
+      "id": "franklin-neighborhoods",
+      "title": "Top 8 Franklin Neighborhoods for Families in 2026",
+      "date": "July 12, 2026",
+      "category": "Neighborhoods",
+      "readTime": "7 min read",
+      "excerpt": "From Westhaven to Fieldstone Farms, discover which Franklin neighborhoods offer the best schools and value.",
+      "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80",
+      "content": "<p>Finding the right neighborhood in Franklin is about matching your priorities.</p>"
+    }
+  ]
+}

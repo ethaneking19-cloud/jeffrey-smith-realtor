@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{AGENT_FULL_NAME}} - REALTOR® at {{BROKERAGE_FULL}}. Bringing you home to what matters most in {{CITY}}, {{STATE}} and {{REGION}}.">
+    <meta property="og:title" content="{{AGENT_FULL_NAME}} | REALTOR® | {{CITY}} {{STATE}}">
+    <meta property="og:description" content="Passion-driven real estate in {{CITY}}, {{STATE}}. 5-star rated agent with {{BROKERAGE_FULL}} — bringing you home to what matters most.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>{{INITIALS}}</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <title>{{AGENT_FULL_NAME}} | REALTOR® | {{CITY}}, {{STATE}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- {{INITIALS}}ON-LD Structured Data for RealEstateAgent -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        "name": "{{AGENT_FULL_NAME}}",
+        "description": "REALTOR® at {{BROKERAGE_FULL}}. Passion-driven real estate — bringing you home to what matters most in {{CITY}}, {{STATE}} and {{REGION}}.",
+        "telephone": "{{PHONE_INTERNATIONAL}}",
+        "email": "{{EMAIL_ADDRESS}}",
+        "url": "https://benchmarkrealtytn.com/realestate/agent/jeffrey-smith/",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "{{OFFICE_ADDRESS}}",
+            "addressLocality": "{{CITY}}",
+            "addressRegion": "{{STATE}}",
+            "postalCode": "{{ZIP}}",
+            "addressCountry": "US"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 36.3048,
+            "longitude": -86.6200
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5.0",
+            "bestRating": "5",
+            "ratingCount": "25"
+        },
+        "sameAs": [
+            "https://www.zillow.com/profile/{{AGENT_FIRST_NAME}}smith4u",
+            "https://www.instagram.com/realtorjeffreysmith/",
+            "https://www.linkedin.com/in/jeffrey-w-smith",
+            "https://benchmarkrealtytn.com/realestate/agent/jeffrey-smith/"
+        ],
+        "parentOrganization": {
+            "@type": "RealEstateAgent",
+            "name": "{{BROKERAGE_FULL}}"
+        }
+    }
+    </script>
+    <style>
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(170deg, var(--linen) 0%, var(--cream) 40%, #f0ebe0 100%);
+            overflow: hidden;
+            padding: 120px 24px 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%; right: -15%;
+            width: 60%; height: 140%;
+            background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text { max-width: 600px; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(201,168,76,0.12);
+            border: 1px solid rgba(201,168,76,0.25);
+            color: var(--gold-dark);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 28px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .hero-badge-dot {
+            width: 8px; height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4rem);
+            font-weight: 700;
+            color: var(--charcoal);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .hero h1 .gold { color: var(--gold-dark); }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--gray-500);
+            font-weight: 400;
+            margin-bottom: 12px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .hero-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-400);
+            font-size: 0.95rem;
+            margin-bottom: 36px;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .hero-stat { text-align: center; }
+
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease 0.5s both;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 0.8s ease 0.3s both;
+        }
+
+        .hero-image-main {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 3/4;
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(201,168,76,0.2);
+            position: relative;
+            overflow: hidden;
+            margin-left: auto;
+            box-shadow: 0 20px 60px rgba(26,39,68,0.2);
+        }
+
+        .hero-image-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 48px 28px 28px;
+            background: linear-gradient(to top, rgba(26,39,68,0.92) 0%, rgba(26,39,68,0.6) 50%, transparent 100%);
+            text-align: center;
+        }
+
+        .hero-image-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .hero-image-role {
+            color: var(--gold-light);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-image-brokerage {
+            color: rgba(255,255,255,0.55);
+            font-size: 0.8rem;
+            margin-top: 6px;
+        }
+
+        .hero-floating-card {
+            position: absolute;
+            bottom: 30px; left: -20px;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-floating-stars {
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-floating-text {
+            font-size: 0.8rem;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ========== FEATURED SECTION ========== */
+        .featured { background: var(--white); }
+        .featured-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 28px;
+        }
+
+        .listings-cta { text-align: center; margin-top: 48px; }
+
+        /* ========== ABOUT PREVIEW ========== */
+        .about-preview {
+            background: var(--cream);
+        }
+
+        .about-preview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+            margin-top: 52px;
+        }
+
+        /* ── Compact Showcase Cards (3x3, reduced height) ── */
+        .about-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .about-showcase-card {
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(201,168,76,0.12);
+            position: relative;
+        }
+
+        .about-showcase-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+
+        .about-showcase-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(201,168,76,0.35);
+        }
+
+        .about-showcase-card:hover::before {
+            opacity: 1;
+        }
+
+        .sc-photo {
+            width: 100%;
+            aspect-ratio: 3/2;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .sc-photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,39,68,0.55) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        /* Placeholder photos from Unsplash — {{AGENT_FIRST_NAME}} can replace these src references */
+        .sc-photo-1 { background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=400&fit=crop&crop=faces'); }
+        .sc-photo-2 { background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=400&fit=crop'); }
+        .sc-photo-3 { background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=400&fit=crop'); }
+        .sc-photo-4 { background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=400&fit=crop'); }
+        .sc-photo-5 { background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&h=400&fit=crop'); }
+        .sc-photo-6 { background-image: url('https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=400&h=400&fit=crop'); }
+        .sc-photo-7 { background-image: url('https://images.unsplash.com/photo-15586{{YEARS_IN_AREA}}666-fcd25c85f82e?w=400&h=400&fit=crop'); }
+        .sc-photo-8 { background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=400&fit=crop'); }
+        .sc-photo-9 { background-image: url('https://images.unsplash.com/photo-1598228723793-52759bba239c?w=400&h=400&fit=crop'); }
+
+        .sc-body {
+            padding: 8px 10px 10px;
+        }
+
+        .about-showcase-card .sc-stars {
+            color: var(--gold);
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+        }
+
+        .sc-name {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            margin-bottom: 1px;
+        }
+
+        .sc-location {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 6px;
+        }
+
+        .about-showcase-card blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.72rem;
+            font-style: italic;
+            line-height: 1.45;
+            color: rgba(255,255,255,0.78);
+            border: none;
+            padding: 0;
+        }
+
+        .about-preview-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .about-preview-text p {
+            color: var(--gray-600);
+            margin-bottom: 16px;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-preview-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .about-stat-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .about-stat-card .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+        }
+
+        .about-stat-card .lbl {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        /* ========== SERVICES PREVIEW ========== */
+        .services-preview {
+            background: var(--navy);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-preview::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .services-preview .section-label { color: var(--gold-light); }
+        .services-preview .section-title { color: var(--white); }
+        .services-preview .section-subtitle { color: rgba(255,255,255,0.6); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 52px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Flip Card Container ── */
+        .service-card {
+            background: transparent;
+            border: none;
+            padding: 0;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            perspective: 800px;
+            min-height: 220px;
+        }
+
+        .service-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 220px;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        /* Flip only on devices that support hover (mouse/trackpad) */
+        @media (hover: hover) and (pointer: fine) {
+            .service-card:hover .service-card-inner,
+            .service-card:focus-visible .service-card-inner {
+                transform: rotateY(180deg);
+            }
+        }
+
+        /* ── Front & Back shared ── */
+        .service-card-front,
+        .service-card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 24px;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* ── Front face ── */
+        .service-card-front {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .service-card:hover .service-card-front {
+            border-color: var(--gold);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-icon {
+            width: 48px; height: 48px;
+            border-radius: var(--radius);
+            background: rgba(201,168,76,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card-front h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--charcoal);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Description shown on front for touch devices, hidden for hover devices */
+        .service-front-desc {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+            max-width: 260px;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card-front .service-hint {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            margin-top: 12px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* On hover-capable devices: hide description, show hint */
+        @media (hover: hover) and (pointer: fine) {
+            .service-front-desc { display: none; }
+        }
+        /* On touch devices: hide hint, show description */
+        @media (hover: none) or (pointer: coarse) {
+            .service-hint { display: none; }
+        }
+
+        /* ── Back face ── */
+        .service-card-back {
+            background: var(--navy);
+            border: 2px solid var(--gold);
+            transform: rotateY(180deg);
+            color: var(--white);
+        }
+
+        .service-card-back h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .service-card-back p {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.8);
+            max-width: 260px;
+        }
+
+        .service-card-back .back-cta {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        /* ========== TESTIMONIALS ========== */
+        .testimonials { background: var(--white); }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 28px;
+            margin-top: 52px;
+        }
+
+        .testimonial-card {
+            background: var(--cream);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-text {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--white);
+        }
+
+        .ta-1 { background: #4f46e5; }
+        .ta-2 { background: #0891b2; }
+        .ta-3 { background: #7c3aed; }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-role {
+            color: var(--gray-400);
+            font-size: 0.8rem;
+        }
+
+        /* ========== STICKY MOBILE CTA ========== */
+        .mobile-sticky-cta {
+            display: none;
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            z-index: 998;
+            background: var(--white);
+            border-top: 1px solid var(--border-color);
+            padding: 10px 16px;
+            gap: 12px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+        }
+        .mobile-sticky-btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: block;
+            font-family: 'Inter', sans-serif;
+        }
+        .mobile-sticky-btn.call { background: var(--navy); color: var(--white); }
+        .mobile-sticky-btn.text { background: var(--gold); color: var(--navy); }
+
+        /* ========== RESPONSIVE ========== */
+        /* Dark mode: hero reverts to navy */
+        body.dark .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #0f1b30 40%, #1a2744 100%);
+        }
+        body.dark .hero h1 { color: #ffffff; }
+        body.dark .hero h1 .gold { color: var(--gold); }
+        body.dark .hero-subtitle { color: rgba(255,255,255,0.7); }
+        body.dark .hero-location { color: rgba(255,255,255,0.6); }
+        body.dark .hero-stat-number { color: var(--gold); }
+        body.dark .hero-stat-label { color: rgba(255,255,255,0.55); }
+        body.dark .hero-badge { background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.3); color: var(--gold-light); }
+
+        /* Dark mode fix: about-preview and testimonial text */
+        body.dark .about-preview-text h3,
+        body.dark .testimonial-name {
+            color: var(--text-primary);
+        }
+
+        body.dark .about-preview-text p,
+        body.dark .testimonial-text {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 1100px) {
+            .about-preview-grid { grid-template-columns: 1fr; gap: 48px; }
+            .about-showcase { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text { max-width: 100%; }
+            .hero-stats { justify-content: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-image { display: none; }
+        }
+
+        @media (max-width: 900px) {
+            .about-showcase { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 480px) {
+            .about-showcase { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 100px 20px 60px; }
+            .hero-stats { flex-wrap: wrap; gap: 24px; }
+            .listings-grid, .testimonials-grid, .services-grid { grid-template-columns: 1fr; }
+            .featured-header { flex-direction: column; align-items: flex-start; }
+            .about-preview-stats { grid-template-columns: 1fr; }
+            .mobile-sticky-cta { display: flex; }
+            body { padding-bottom: 80px; }
+            .cb-bubble { bottom: 90px !important; }
+        }
+    </style>
+
+    <!-- Google Analytics (GA4) — replace {{GA_ID}} with your Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{GA_ID}}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "{{GA_ID}}");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://{{DOMAIN}}/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="{{AGENT_FULL_NAME}} | REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{AGENT_FULL_NAME}} | REALTOR | {{CITY}} {{STATE}}">
+    <meta name="twitter:description" content="Passion-driven real estate in {{CITY}}, {{STATE}}. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://{{DOMAIN}}/og-image.jpg">
+<link rel="canonical" href="https://{{DOMAIN}}/">
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">{{INITIALS}}</div>
+                <span class="nav-logo-text">{{AGENT_FULL_NAME}}</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/listings">Listings</a></li>
+                <li><a href="/neighborhoods">Neighborhoods</a></li>
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-dropdown-toggle" onclick="return false">Resources ▾</a>
+                    <ul class="nav-dropdown-menu">                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                        <li><a href="/home-valuation">Home Valuation</a></li>
+                        <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                        <li><a href="/sellers-guide">Seller's Guide</a></li>
+                        <li><a href="/communities">Communities</a></li>
+                        <li><a href="/testimonials">Reviews</a></li>
+                    </ul>
+                </li>
+                <li><a href="/contact" class="nav-cta">Contact {{AGENT_FIRST_NAME}}</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☀️</button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== MOBILE NAV ========== -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/listings">Listings</a>
+        <a href="/neighborhoods">Neighborhoods</a>
+        <button class="mobile-dropdown-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▸')?'Resources ▾':'Resources ▸'">Resources ▸</button>
+        <div class="mobile-submenu">
+                        <a href="/blog">📝 Blog</a>
+<a href="/mortgage-calculator">📊 Mortgage Calculator</a>
+            <a href="/home-valuation">🏠 Home Valuation</a>
+            <a href="/buyers-guide">📘 Buyer's Guide</a>
+            <a href="/sellers-guide">📗 Seller's Guide</a>
+            <a href="/communities">📍 Communities</a>
+            <a href="/testimonials">⭐ Reviews</a>
+        </div>
+        <a href="/favorites">❤️ My Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.75rem;font-weight:700;display:none;">0</span></a>
+        <a href="/contact" class="mobile-cta">Contact {{AGENT_FIRST_NAME}}</a>
+    </div>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="home">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Dedicated to Service
+                </div>
+                <h1>Bringing You <span class="gold">Home</span> to What Matters Most</h1>
+                <p class="hero-subtitle">
+                    More than a transaction — I'm here to help your family plant roots, build community,
+                    and find the place where your story unfolds.
+                </p>
+                <div class="hero-location">
+                    <span>📍</span> Serving {{CITY}}, {{NEARBY_CITY}} & All of {{REGION}}
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">{{YEARS_IN_AREA}}</div>
+                        <div class="hero-stat-label">Years in {{STATE}}</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">5.0</div>
+                        <div class="hero-stat-label">Star Rating</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">⛪</div>
+                        <div class="hero-stat-label">Service-First Approach</div>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="/listings" class="btn btn-primary">Explore Homes</a>
+                    <a href="/contact" class="btn btn-outline">Let's Talk</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-main">
+                    <img src="{{AGENT_FIRST_NAME}}-smith.png" alt="{{AGENT_FULL_NAME}} — REALTOR®" class="hero-image-photo">
+                    <div class="hero-image-overlay">
+                        <div class="hero-image-name">{{AGENT_FULL_NAME}}</div>
+                        <div class="hero-image-role">REALTOR®</div>
+                        <div class="hero-image-brokerage">{{BROKERAGE_FULL}}</div>
+                    </div>
+                </div>
+                <div class="hero-floating-card">
+                    <div class="hero-floating-stars">★★★★★</div>
+                    <div class="hero-floating-text">5.0 on Zillow · 25+ Reviews</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT PREVIEW ========== -->
+    <section class="section about-preview">
+        <div class="section-inner">
+            <span class="section-label">Meet Your Realtor</span>
+            <h2 class="section-title">More Than a Transaction — A Passion for People</h2>
+            <p class="section-subtitle">
+                {{AGENT_FIRST_NAME}} believes real estate isn't just business — it's a privilege to help families
+                find the place where they can plant roots, build community, and thrive.
+            </p>
+
+            <div class="about-preview-grid">
+                <div class="reveal">
+                    <div class="about-showcase">
+                        <div class="about-showcase-card">
+                            <div class="sc-photo sc-photo-1" role="img" aria-label="Photo of Michael and Teresa in front of their sold home"></div>
+                            <div class="sc-body">
+                                <div class="sc-stars">★★★★★</div>
+                                <div class="sc-name">Michael & Teresa</div>
+                                <div class="sc-location">📍 Sold in Millstone</div>
+                                <blockquote>"Our home sold in 4 days at asking price. {{AGENT_FIRST_NAME}}'s marketing is a game-changer."</blockquote>
+                            </div>
+                        </div>
+                        <div class="about-showcase-card">
+                            <div class="sc-photo sc-photo-2" role="img" aria-label="Photo of Robert and Karen at their new home"></div>
+                            <div class="sc-body">
+                                <div class="sc-stars">★★★★★</div>
+                                <div class="sc-name">Robert & Karen</div>
+                                <div class="sc-location">📍 Found home in Durham Farms</div>
+                                <blockquote>"Relocated from California — {{AGENT_FIRST_NAME}} made the whole process seamless and honest."</blockquote>
+                            </div>
+                        </div>
+                        <div class="about-showcase-card">
+                            <div class="sc-photo sc-photo-3" role="img" aria-label="Photo of Ashley at her first home"></div>
+                            <div class="sc-body">
+                                <div class="sc-stars">★★★★★</div>
+                                <div class="sc-name">Ashley S.</div>
+                                <div class="sc-location">📍 First home in Indian Lake</div>
+                                <blockquote>"As a first-time buyer, {{AGENT_FIRST_NAME}} walked me through everything with patience."</blockquote>
+                            </div>
+                        </div>
+                        <div class="about-showcase-card">
+                            <div class="sc-photo sc-photo-4" role="img" aria-label="Photo of the Williams family"></div>
+                            <div class="sc-body">
+                                <div class="sc-stars">★★★★★</div>
+                                <div class="sc-name">The Williams Family</div>
+                                <div class="sc-location">📍 Repeat clients, 2 transactions</div>
+                                <blockquote>"A genuine heart — not a sales pitch. {{AGENT_FIRST_NAME}} truly cares about families."</blockquote>
+                            </div>
+                        </div>
+                        <div class="about-showcase-card">
+                            <div class="sc-photo sc-photo-5" role="img" aria-label="Photo of David and Sarah at their lakefront home"></div>
+                            <div class="sc-body">
+                                <div class="sc-stars">★★★★★</div>
+                                <div class="sc-name">David & Sarah</div>
+                                <div class="sc-location">📍 Lakefront in Old Hickory</div>
+                                <blockquote>"{{AGENT_FIRST_NAME}} found us a lakefront gem we never would've seen on Zillow. True local knowledge."</blockquote>
+                            </div>
+                        </div>
+                        <div class="about-showcase-card">
+                            <div class="sc-photo sc-photo-6" role="img" aria-label="Photo of the Martinez family in front of their new home"></div>
+                            <div class="sc-body">
+                                <div class="sc-stars">★★★★★</div>
+                                <div class="sc-name">The Martinez Family</div>
+                                <div class="sc-location">📍 Upsized in {{NEARBY_CITY_2}}</div>
+                                <blockquote>"Selling and buying at the same time seemed impossible — {{AGENT_FIRST_NAME}} made it smooth and stress-free."</blockquote>
+                            </div>
+                        </div>
+                        <div class="about-showcase-card">
+                            <div class="sc-photo sc-photo-7" role="img" aria-label="Photo of James and his family at closing day"></div>
+                            <div class="sc-body">
+                                <div class="sc-stars">★★★★★</div>
+                                <div class="sc-name">James & Emily</div>
+                                <div class="sc-location">📍 New build in Durham Farms</div>
+                                <blockquote>"{{AGENT_FIRST_NAME}} negotiated upgrades we didn't think were possible with the builder. Saved us $15k."</blockquote>
+                            </div>
+                        </div>
+                        <div class="about-showcase-card">
+                            <div class="sc-photo sc-photo-8" role="img" aria-label="Photo of Linda at her downsized condo"></div>
+                            <div class="sc-body">
+                                <div class="sc-stars">★★★★★</div>
+                                <div class="sc-name">Linda H.</div>
+                                <div class="sc-location">📍 Downsized to {{CITY}}</div>
+                                <blockquote>"Downsizing after 30 years was emotional. {{AGENT_FIRST_NAME}} handled it with such grace and patience."</blockquote>
+                            </div>
+                        </div>
+                        <div class="about-showcase-card">
+                            <div class="sc-photo sc-photo-9" role="img" aria-label="Photo of the Thompsons at their investment property"></div>
+                            <div class="sc-body">
+                                <div class="sc-stars">★★★★★</div>
+                                <div class="sc-name">The Thompsons</div>
+                                <div class="sc-location">📍 First investment property</div>
+                                <blockquote>"We wanted to build generational wealth through real estate. {{AGENT_FIRST_NAME}} guided us to the perfect starter rental."</blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-preview-text reveal">
+                    <h3>Dedicated to Families, Not Just Transactions</h3>
+                    <p>
+                        {{AGENT_FIRST_NAME}} spent {{MARKETING_YEARS}} years as a marketing director before discovering a passion for real estate —
+                        a career where he could combine professional excellence with genuine care for families.
+                        Holding a {{AGENT_FIRST_NAME}} holds a B.S. from {{NEARBY_CITY}} University and an MBA from CU Boulder, he brings
+                        strategic precision and genuine care to every relationship. For {{AGENT_FIRST_NAME}}, a "home"
+                        is where life is lived out, families grow, and communities are built.
+                    </p>
+                    <div class="about-preview-stats">
+                        <div class="about-stat-card">
+                            <div class="num">⛪</div>
+                            <div class="lbl">Service-First Approach</div>
+                        </div>
+                        <div class="about-stat-card">
+                            <div class="num">🎓</div>
+                            <div class="lbl">MBA, CU Boulder</div>
+                        </div>
+                        <div class="about-stat-card">
+                            <div class="num">🏠</div>
+                            <div class="lbl">Residential Specialist</div>
+                        </div>
+                        <div class="about-stat-card">
+                            <div class="num">🤝</div>
+                            <div class="lbl">Relocation Expert</div>
+                        </div>
+                    </div>
+                    <a href="/about" class="btn btn-outline" style="margin-top: 28px;">Read Full Bio →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURED LISTINGS ========== -->
+    <section class="section featured" id="listings">
+        <div class="section-inner">
+            <div class="featured-header">
+                <div>
+                    <span class="section-label">Featured Properties</span>
+                    <h2 class="section-title">{{CITY}}'s Finest Homes</h2>
+                    <p class="section-subtitle">
+                        Explore exceptional properties in the most desirable neighborhoods across {{COUNTY}}.
+                    </p>
+                </div>
+                <a href="/listings" class="btn btn-primary">View All Listings</a>
+            </div>
+
+            <!-- IDX Live MLS Featured Listings Widget (shown when provider configured) -->
+            <div id="idx-featured-listings" style="display:none;min-height:400px;"></div>
+
+            <!-- Static Featured Listings (fallback when no IDX provider configured) -->
+            <div class="static-listings-wrapper">
+            <div class="listings-grid" id="featured-listings-grid">
+                <!-- Populated by {{INITIALS}} -->
+            </div>
+            </div><!-- /static-listings-wrapper -->
+
+            <div class="listings-cta">
+                <p style="color: var(--gray-500); margin-bottom: 16px;">
+                    Don't see what you're looking for? {{AGENT_FIRST_NAME}} has access to exclusive off-market listings.
+                </p>
+                <a href="/contact" class="btn btn-outline">Request a Personalized Search</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES PREVIEW ========== -->
+    <section class="section services-preview" style="background:var(--bg-secondary);padding:80px 24px;">
+        <div class="section-inner">
+            <span class="section-label">How I Serve</span>
+            <h2 class="section-title" style="color:var(--charcoal);">Guided by Passion, Grounded in Integrity</h2>
+            <p class="section-subtitle">
+                Every family's journey is different. Whether you're buying your first home or selling to upsize,
+                you'll get the same commitment: honesty, diligence, and genuine care.
+            </p>
+
+            <div class="services-grid">
+                <!-- Home Buying -->
+                <a href="/buyers-guide" class="service-card reveal">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">🏠</div>
+                            <h3>Home Buying</h3>
+                            <p class="service-front-desc">Patient guidance from pre-approval to closing — {{AGENT_FIRST_NAME}} stewards your trust with integrity at every step.</p>
+                            <span class="service-hint">Hover to learn more →</span>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>🏠 Home Buying</h3>
+                            <p>Patient guidance from pre-approval to closing. {{AGENT_FIRST_NAME}} stewards your trust with integrity at every step.</p>
+                            <span class="back-cta">Read the Buyer's Guide →</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Home Selling -->
+                <a href="/sellers-guide" class="service-card reveal">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">💰</div>
+                            <h3>Home Selling</h3>
+                            <p class="service-front-desc">Strategic marketing that sells your home for its full value — serving your family's next chapter with excellence.</p>
+                            <span class="service-hint">Hover to learn more →</span>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>💰 Home Selling</h3>
+                            <p>Strategic marketing that sells your home for its full value — serving your family's next chapter with excellence.</p>
+                            <span class="back-cta">Read the Seller's Guide →</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- Community Roots -->
+                <a href="/about" class="service-card reveal">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">🌱</div>
+                            <h3>Community Roots</h3>
+                            <p class="service-front-desc">Beyond finding a house — helping you settle where family and community take root and flourish.</p>
+                            <span class="service-hint">Hover to learn more →</span>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>🌱 Community Roots</h3>
+                            <p>Beyond finding a house — helping you settle where family and community take root and flourish.</p>
+                            <span class="back-cta">Meet {{AGENT_FIRST_NAME}} →</span>
+                        </div>
+                    </div>
+                </a>
+                <!-- First-Time Buyers -->
+                <a href="/buyers-guide" class="service-card reveal">
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">🤲</div>
+                            <h3>First-Time Buyers</h3>
+                            <p class="service-front-desc">Walking alongside you with patience and clarity through every step. No question is too small.</p>
+                            <span class="service-hint">Hover to learn more →</span>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>🤲 First-Time Buyers</h3>
+                            <p>Walking alongside you with patience and clarity through every step. No question is too small, no concern too minor.</p>
+                            <span class="back-cta">Read the Buyer's Guide →</span>
+                        </div>
+                    </div>
+                </a>
+            </div>            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="section testimonials" style="padding:80px 24px;">
+        <div class="section-inner">
+            <span class="section-label">Client Reviews</span>
+            <h2 class="section-title">What My Clients Say</h2>
+            <p class="section-subtitle">Consistently rated 5 stars — here's why clients trust {{AGENT_FIRST_NAME}}.</p>
+
+            <div class="testimonials-grid" style="grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); max-width: 1100px; margin-left: auto; margin-right: auto;">
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "{{AGENT_FIRST_NAME}}'s marketing background is a game-changer. Our home sold in just 4 days at asking price.
+                        His digital strategy made all the difference. Best realtor in {{CITY}}, hands down."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar ta-1" style="background: linear-gradient(135deg, #c9a84c, #a8892e); font-size: 1.4rem;">★</div>
+                        <div>
+                            <div class="testimonial-name">Michael & Teresa</div>
+                            <div class="testimonial-role">Sold home in Millstone</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "We relocated from California and {{AGENT_FIRST_NAME}} made the entire process seamless. He found us the
+                        perfect home in {{CITY}}. His patience and honesty stood out from every other agent we met."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar ta-2" style="background: linear-gradient(135deg, #c9a84c, #a8892e); font-size: 1.4rem;">★</div>
+                        <div>
+                            <div class="testimonial-name">Robert & Karen</div>
+                            <div class="testimonial-role">Relocated from CA</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card reveal">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "As a first-time homebuyer, I was nervous. {{AGENT_FIRST_NAME}} walked me through everything, answered
+                        every question, and negotiated below asking. He's patient, honest, and truly cares."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar ta-3" style="background: linear-gradient(135deg, #c9a84c, #a8892e); font-size: 1.4rem;">★</div>
+                        <div>
+                            <div class="testimonial-name">Ashley S.</div>
+                            <div class="testimonial-role">First-time homebuyer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:28px;">
+                <a href="https://www.zillow.com/profile/{{AGENT_FIRST_NAME}}smith4u" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:0.9rem;">
+                    ⭐ Read All Reviews on Zillow →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA BANNER ========== -->
+    <section class="cta-banner">
+        <div class="cta-banner-inner">
+            <h2>Let's Find Your Home — Together</h2>
+            <p>Whether buying, selling, or just exploring — {{AGENT_FIRST_NAME}} would be honored to walk alongside you. Reach out anytime.</p>
+            <a href="/contact" class="btn btn-navy">📞 Start the Conversation</a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo">
+                    <div class="nav-logo-icon">{{INITIALS}}</div>
+                    <span class="nav-logo-text">{{AGENT_FULL_NAME}}</span>
+                </a>
+                <p>Licensed REALTOR® with {{BROKERAGE_FULL}}. MBA-educated with {{MARKETING_YEARS}} years of marketing expertise. Proudly serving families across {{CITY}}, {{NEARBY_CITY}} & {{REGION}}.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/about">About {{AGENT_FIRST_NAME}}</a></li>
+                    <li><a href="/listings">Featured Listings</a></li>
+                    <li><a href="/neighborhoods">Neighborhoods</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                    <li><a href="/home-valuation">Home Valuation</a></li>
+                    <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Stay Connected</h4>
+                <p style="color:rgba(255,255,255,0.5);font-size:0.85rem;margin-bottom:12px;line-height:1.6;">Get new listings, market updates, and home tips delivered to your inbox.</p>
+                <form class="footer-newsletter" onsubmit="handleNewsletterSignup(event)">
+                    <input type="email" placeholder="Your email address" required style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-size:0.85rem;font-family:'Inter',sans-serif;outline:none;margin-bottom:8px;">
+                    <button type="submit" style="width:100%;padding:10px;border-radius:50px;border:none;background:var(--gold);color:var(--navy);font-weight:600;font-size:0.85rem;cursor:pointer;font-family:'Inter',sans-serif;transition:var(--transition);">Subscribe</button>
+                </form>
+                <p id="newsletterMsg" style="font-size:0.75rem;margin-top:8px;display:none;"></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 {{AGENT_FULL_NAME}} | REALTOR® at {{BROKERAGE_FULL}}. All rights reserved.</div>
+            <div class="footer-realtor">⚖️ Equal Housing Opportunity</div>
+        </div>
+        <div style="max-width:1280px;margin:12px auto 0;font-size:0.72rem;color:rgba(255,255,255,0.3);line-height:1.6;text-align:center;">
+            {{STATE_FULL}} Real Estate Commission Licensed Firm. Each {{BROKERAGE_SHORT}} office is independently owned and operated. All listing data is sourced from RealTracs MLS and is deemed reliable but not guaranteed. REALTOR® is a registered trademark of the National Association of REALTORS®. <a href="/privacy" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <!-- ========== STICKY MOBILE CTA ========== -->
+    <div class="mobile-sticky-cta" id="mobileStickyCta">
+        <a href="tel:{{PHONE_LINK}}" class="mobile-sticky-btn call">📞 Call {{AGENT_FIRST_NAME}}</a>
+        <a href="/contact" class="mobile-sticky-btn text">💬 Send Message</a>
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script>
+        console.log('🏡 {{AGENT_FULL_NAME}} | REALTOR® | {{BROKERAGE_FULL}}');
+        // Newsletter signup handler
+        function handleNewsletterSignup(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            const msg = document.getElementById('newsletterMsg');
+            // Track in analytics
+            if (window.{{INITIALS}}Analytics) {
+                window.{{INITIALS}}Analytics.addManualLead('Newsletter Subscriber', email, '', 'Newsletter Signup', 'Subscribed via footer');
+            }
+            // Send to FormSubmit
+            const fd = new FormData();
+            fd.append('email', email);
+            fd.append('_subject', 'Newsletter Signup — {{AGENT_FULL_NAME}} Realtor');
+            fd.append('_captcha', 'false');
+            fd.append('_template', 'table');
+            fetch('https://formsubmit.co/ajax/{{FORM_EMAIL}}', { method:'POST', body:fd, headers:{'Accept':'application/json'} }).then(()=>{}).catch(()=>{});
+            msg.style.display = 'block';
+            msg.style.color = '#10b981';
+            msg.textContent = '✅ Welcome! You\'ll hear from {{AGENT_FIRST_NAME}} soon.';
+            e.target.reset();
+            setTimeout(() => { msg.style.display = 'none'; }, 5000);
+        }
+
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/idx.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

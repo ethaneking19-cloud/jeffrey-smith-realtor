@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free mortgage calculator - estimate your monthly payments. Jeffrey Smith, Christian REALTOR® at Benchmark Realty, Hendersonville TN.">
+    <meta property="og:title" content="Mortgage Calculator | Jeffrey Smith | Christian REALTOR®">
+    <meta property="og:description" content="Calculate your estimated monthly mortgage payment. Free tool from Jeffrey Smith, Hendersonville TN REALTOR®.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>JS</text></svg>">
+    <title>Mortgage Calculator | Jeffrey Smith | Christian REALTOR®</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        .calc-page { background: var(--bg-primary); }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 40px;
+            align-items: start;
+        }
+
+        .calc-form {
+            background: var(--bg-secondary);
+            padding: 36px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .calc-form .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .calc-input-group { margin-bottom: 22px; }
+
+        .calc-input-group label {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .calc-input-group label .range-val {
+            color: var(--gold-dark);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .calc-input-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            background: var(--border-color);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .calc-input-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            border: 3px solid var(--navy);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .calc-input-group input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .calc-input-group input[type="number"]:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+        }
+
+        /* Results Panel */
+        .calc-results {
+            position: sticky;
+            top: 100px;
+        }
+
+        .calc-result-card {
+            background: var(--navy);
+            border-radius: var(--radius-xl);
+            padding: 40px 32px;
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+
+        .calc-result-card .monthly-label {
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .calc-result-card .monthly-payment {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .calc-breakdown {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-breakdown h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .calc-breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .calc-breakdown-row:last-child { border-bottom: none; }
+        .calc-breakdown-row .lbl { color: var(--text-muted); }
+        .calc-breakdown-row .val { color: var(--text-primary); font-weight: 600; }
+
+        /* Chart */ 
+        .calc-chart {
+            margin-top: 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-chart h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .chart-bar-wrap { margin-bottom: 12px; }
+        .chart-bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .chart-bar {
+            height: 16px;
+            border-radius: 8px;
+            background: var(--border-color);
+            overflow: hidden;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 0.5s ease;
+        }
+
+        .chart-bar-fill.principal { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+        .chart-bar-fill.interest { background: linear-gradient(90deg, var(--navy), var(--navy-light)); }
+        .chart-bar-fill.tax { background: #64748b; }
+
+        .calc-cta {
+            margin-top: 24px;
+            text-align: center;
+            padding: 24px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-cta p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .amortization-table {
+            margin-top: 48px;
+            overflow-x: auto;
+        }
+
+        .amortization-table h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+
+        .amortization-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .amortization-table th {
+            background: var(--navy);
+            color: var(--white);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .amortization-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .amortization-table tr:nth-child(even) td { background: var(--bg-secondary); }
+
+        @media (max-width: 1024px) { .calc-grid { grid-template-columns: 1fr; } .calc-results { position: static; } }
+        @media (max-width: 768px) { 
+            .calc-result-card .monthly-payment { font-size: 2.4rem; }
+        }
+    </style>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTQ2H7W78"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-GNTQ2H7W78");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Jeffrey Smith | Christian REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jeffrey Smith | Christian REALTOR | Hendersonville TN">
+    <meta name="twitter:description" content="Faith-driven real estate in Hendersonville, TN. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+<link rel="canonical" href="https://jeffrey-smith-realtor.pages.dev/mortgage-calculator">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">JS</div>
+                <span class="nav-logo-text">Jeffrey Smith</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/listings">Listings</a></li>
+                <li><a href="/neighborhoods">Neighborhoods</a></li>
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-dropdown-toggle" onclick="return false">Resources ▾</a>
+                    <ul class="nav-dropdown-menu">                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                        <li><a href="/home-valuation">Home Valuation</a></li>
+                        <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                        <li><a href="/sellers-guide">Seller's Guide</a></li>
+                        <li><a href="/communities">Communities</a></li>
+                        <li><a href="/testimonials">Reviews</a></li>
+                    </ul>
+                </li>
+                <li><a href="/favorites">❤️ Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.7rem;font-weight:700;margin-left:2px;display:none;">0</span></a></li>
+                <li><a href="/contact" class="nav-cta">Contact Jeff</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/listings">Listings</a>
+        <a href="/neighborhoods">Neighborhoods</a>
+        <button class="mobile-dropdown-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▸')?'Resources ▾':'Resources ▸'">Resources ▸</button>
+        <div class="mobile-submenu">
+                        <a href="/blog">📝 Blog</a>
+<a href="/mortgage-calculator">📊 Mortgage Calculator</a>
+            <a href="/home-valuation">🏠 Home Valuation</a>
+            <a href="/buyers-guide">📘 Buyer's Guide</a>
+            <a href="/sellers-guide">📗 Seller's Guide</a>
+            <a href="/communities">📍 Communities</a>
+            <a href="/testimonials">⭐ Reviews</a>
+        </div>
+        <a href="/favorites">❤️ My Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.75rem;font-weight:700;display:none;">0</span></a>
+        <a href="/contact" class="mobile-cta">Contact Jeff</a>
+    </div>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb">
+                <a href="/">Home</a> <span>›</span> Mortgage Calculator
+            </div>
+            <h1 class="section-title">Mortgage Calculator</h1>
+            <p class="section-subtitle">Estimate your monthly payments and see a full amortization breakdown.</p>
+        </div>
+    </section>
+
+    <section class="section calc-page">
+        <div class="section-inner">
+            <div class="calc-grid">
+                <div class="calc-form reveal">
+                    <h3>Adjust Your Numbers</h3>
+                    <p class="subtitle">Slide to adjust, or type exact values.</p>
+
+                    <div class="calc-input-group">
+                        <label>Home Price <span class="range-val" id="priceVal">$400,000</span></label>
+                        <input type="range" id="priceRange" min="100000" max="2000000" step="5000" value="400000">
+                        <input type="number" id="priceNum" value="400000" min="100000" max="10000000" step="1000">
+                    </div>
+
+                    <div class="calc-input-group">
+                        <label>Down Payment <span class="range-val" id="downVal">$80,000 (20%)</span></label>
+                        <input type="range" id="downRange" min="0" max="50" step="1" value="20">
+                        <input type="number" id="downNum" value="20" min="0" max="100" step="1" placeholder="Down payment %">
+                    </div>
+
+                    <div class="calc-input-group">
+                        <label>Interest Rate <span class="range-val" id="rateVal">6.5%</span></label>
+                        <input type="range" id="rateRange" min="1" max="12" step="0.1" value="6.5">
+                        <input type="number" id="rateNum" value="6.5" min="1" max="20" step="0.1">
+                    </div>
+
+                    <div class="calc-input-group">
+                        <label>Loan Term <span class="range-val" id="termVal">30 Years</span></label>
+                        <input type="range" id="termRange" min="10" max="30" step="5" value="30">
+                        <input type="number" id="termNum" value="30" min="5" max="40" step="5">
+                    </div>
+
+                    <div class="calc-input-group">
+                        <label>Annual Property Tax <span class="range-val" id="taxVal">1.0%</span></label>
+                        <input type="range" id="taxRange" min="0.1" max="3" step="0.1" value="1">
+                        <input type="number" id="taxNum" value="1" min="0" max="5" step="0.1">
+                    </div>
+
+                    <div class="calc-input-group">
+                        <label>Annual Insurance <span class="range-val" id="insVal">$1,200</span></label>
+                        <input type="range" id="insRange" min="300" max="5000" step="100" value="1200">
+                        <input type="number" id="insNum" value="1200" min="0" max="20000" step="100">
+                    </div>
+                </div>
+
+                <div class="calc-results reveal">
+                    <div class="calc-result-card">
+                        <div class="monthly-label">Estimated Monthly Payment</div>
+                        <div class="monthly-payment" id="monthlyPayment">$2,147</div>
+                        <div style="font-size:0.85rem;color:rgba(255,255,255,0.6)">Principal &amp; Interest</div>
+                    </div>
+
+                    <div class="calc-breakdown">
+                        <h4>Payment Breakdown</h4>
+                        <div class="calc-breakdown-row">
+                            <span class="lbl">Principal &amp; Interest</span>
+                            <span class="val" id="breakdownPI">$2,147</span>
+                        </div>
+                        <div class="calc-breakdown-row">
+                            <span class="lbl">Property Tax</span>
+                            <span class="val" id="breakdownTax">$333</span>
+                        </div>
+                        <div class="calc-breakdown-row">
+                            <span class="lbl">Home Insurance</span>
+                            <span class="val" id="breakdownIns">$100</span>
+                        </div>
+                        <div class="calc-breakdown-row" style="border-top:2px solid var(--border-color);padding-top:14px;margin-top:4px;font-weight:700;">
+                            <span class="lbl" style="color:var(--text-primary);font-size:1rem;">Total Monthly</span>
+                            <span class="val" style="color:var(--gold-dark);font-size:1rem;" id="breakdownTotal">$2,580</span>
+                        </div>
+                    </div>
+
+                    <div class="calc-chart">
+                        <h4>Where Your Payment Goes</h4>
+                        <div class="chart-bar-wrap">
+                            <div class="chart-bar-label"><span>Principal</span><span id="chartPrincipalPct">55%</span></div>
+                            <div class="chart-bar"><div class="chart-bar-fill principal" id="chartPrincipal" style="width:55%"></div></div>
+                        </div>
+                        <div class="chart-bar-wrap">
+                            <div class="chart-bar-label"><span>Interest</span><span id="chartInterestPct">28%</span></div>
+                            <div class="chart-bar"><div class="chart-bar-fill interest" id="chartInterest" style="width:28%"></div></div>
+                        </div>
+                        <div class="chart-bar-wrap">
+                            <div class="chart-bar-label"><span>Tax &amp; Insurance</span><span id="chartTaxInsPct">17%</span></div>
+                            <div class="chart-bar"><div class="chart-bar-fill tax" id="chartTaxIns" style="width:17%"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="calc-cta">
+                        <p>Ready to find your dream home in Hendersonville?</p>
+                        <a href="/contact" class="btn btn-primary">Get Pre-Approved →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="amortization-table reveal" id="amortSection">
+                <h4>📋 Amortization Schedule (First 12 Months)</h4>
+                <table>
+                    <thead>
+                        <tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr>
+                    </thead>
+                    <tbody id="amortBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="cta-banner-inner">
+            <h2>Need Help With Financing?</h2>
+            <p>Jeff can connect you with trusted local lenders for the best rates and terms.</p>
+            <a href="/contact" class="btn btn-navy">Talk to Jeff</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo">
+                    <div class="nav-logo-icon">JS</div>
+                    <span class="nav-logo-text">Jeffrey Smith</span>
+                </a>
+                <p>Licensed REALTOR® with Benchmark Realty, LLC. MBA-educated with 16+ years of marketing expertise.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/about">About Jeff</a></li>
+                    <li><a href="/listings">Featured Listings</a></li>
+                    <li><a href="/neighborhoods">Neighborhoods</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                    <li><a href="/home-valuation">Home Valuation</a></li>
+                    <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                    <li><a href="/sellers-guide">Seller's Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 Jeffrey Smith | Christian REALTOR® at Benchmark Realty, LLC. All rights reserved.</div>
+            <div class="footer-realtor">⚖️ Equal Housing Opportunity</div>
+        </div>
+        <div style="max-width:1280px;margin:12px auto 0;font-size:0.72rem;color:rgba(255,255,255,0.3);line-height:1.6;text-align:center;">
+            Tennessee Real Estate Commission Licensed Firm. Each Benchmark Realty office is independently owned and operated. All listing data is sourced from RealTracs MLS and is deemed reliable but not guaranteed. REALTOR® is a registered trademark of the National Association of REALTORS®. <a href="/privacy" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Mortgage Calculator Logic
+        const formatCur = (n) => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+        function calc() {
+            const price = +document.getElementById('priceNum').value || 400000;
+            const downPct = +document.getElementById('downNum').value || 20;
+            const rate = (+document.getElementById('rateNum').value || 6.5) / 100;
+            const term = +document.getElementById('termNum').value || 30;
+            const taxPct = (+document.getElementById('taxNum').value || 1) / 100;
+            const insurance = +document.getElementById('insNum').value || 1200;
+
+            const downAmt = price * (downPct / 100);
+            const loanAmt = price - downAmt;
+            const monthlyRate = rate / 12;
+            const numPayments = term * 12;
+
+            // Monthly PI
+            let monthlyPI = 0;
+            if (monthlyRate > 0) {
+                monthlyPI = loanAmt * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
+            } else {
+                monthlyPI = loanAmt / numPayments;
+            }
+
+            const monthlyTax = (price * taxPct) / 12;
+            const monthlyIns = insurance / 12;
+            const totalMonthly = monthlyPI + monthlyTax + monthlyIns;
+
+            document.getElementById('monthlyPayment').textContent = formatCur(monthlyPI);
+            document.getElementById('breakdownPI').textContent = formatCur(monthlyPI);
+            document.getElementById('breakdownTax').textContent = formatCur(monthlyTax);
+            document.getElementById('breakdownIns').textContent = formatCur(monthlyIns);
+            document.getElementById('breakdownTotal').textContent = formatCur(totalMonthly);
+
+            // Chart percentages
+            const piPct = (monthlyPI / totalMonthly) * 100;
+            const taxPct2 = (monthlyTax / totalMonthly) * 100;
+            const insPct = (monthlyIns / totalMonthly) * 100;
+            // Split PI into principal and interest (first month)
+            const firstMonthInterest = loanAmt * monthlyRate;
+            const firstMonthPrincipal = monthlyPI - firstMonthInterest;
+            const principalPct = (firstMonthPrincipal / totalMonthly) * 100;
+            const interestPct = (firstMonthInterest / totalMonthly) * 100;
+
+            document.getElementById('chartPrincipal').style.width = principalPct + '%';
+            document.getElementById('chartPrincipalPct').textContent = Math.round(principalPct) + '%';
+            document.getElementById('chartInterest').style.width = interestPct + '%';
+            document.getElementById('chartInterestPct').textContent = Math.round(interestPct) + '%';
+            document.getElementById('chartTaxIns').style.width = (taxPct2 + insPct) + '%';
+            document.getElementById('chartTaxInsPct').textContent = Math.round(taxPct2 + insPct) + '%';
+
+            // Amortization table (first 12 months)
+            const tbody = document.getElementById('amortBody');
+            let balance = loanAmt;
+            let html = '';
+            for (let m = 1; m <= 12; m++) {
+                const interest = balance * monthlyRate;
+                const principal = monthlyPI - interest;
+                balance -= principal;
+                html += `<tr>
+                    <td>${m}</td>
+                    <td>${formatCur(monthlyPI)}</td>
+                    <td>${formatCur(principal)}</td>
+                    <td>${formatCur(interest)}</td>
+                    <td>${formatCur(Math.max(0, balance))}</td>
+                </tr>`;
+            }
+            tbody.innerHTML = html;
+        }
+
+        // Sync sliders and number inputs
+        function sync(id, rangeId, numId, format) {
+            const range = document.getElementById(rangeId);
+            const num = document.getElementById(numId);
+            range.addEventListener('input', () => {
+                num.value = range.value;
+                updateLabels();
+                calc();
+            });
+            num.addEventListener('input', () => {
+                range.value = num.value;
+                updateLabels();
+                calc();
+            });
+        }
+
+        function updateLabels() {
+            const price = +document.getElementById('priceNum').value || 400000;
+            const downPct = +document.getElementById('downNum').value || 20;
+            const downAmt = price * (downPct / 100);
+            document.getElementById('priceVal').textContent = formatCur(price);
+            document.getElementById('downVal').textContent = formatCur(downAmt) + ' (' + downPct + '%)';
+            document.getElementById('rateVal').textContent = (+document.getElementById('rateNum').value || 6.5) + '%';
+            document.getElementById('termVal').textContent = (+document.getElementById('termNum').value || 30) + ' Years';
+            document.getElementById('taxVal').textContent = (+document.getElementById('taxNum').value || 1) + '%';
+            document.getElementById('insVal').textContent = formatCur(+document.getElementById('insNum').value || 1200) + '/yr';
+        }
+
+        sync('price', 'priceRange', 'priceNum', formatCur);
+        sync('down', 'downRange', 'downNum');
+        sync('rate', 'rateRange', 'rateNum');
+        sync('term', 'termRange', 'termNum');
+        sync('tax', 'taxRange', 'taxNum');
+        sync('ins', 'insRange', 'insNum');
+
+        calc();
+    </script>
+    <script src="js/favorites.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

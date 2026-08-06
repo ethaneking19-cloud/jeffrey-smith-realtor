@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Communities served by Jeffrey Smith, Christian REALTOR® at Benchmark Realty, LLC. Hendersonville, Gallatin, Goodlettsville, Nashville, and more Middle Tennessee cities.">
+    <meta property="og:title" content="Communities We Serve | Jeffrey Smith | Christian REALTOR® | Middle TN">
+    <meta property="og:description" content="Explore the communities Jeffrey Smith serves across Middle Tennessee — Hendersonville, Gallatin, Nashville, and more.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a2744'/><text x='50' y='68' font-family='serif' font-size='52' font-weight='bold' fill='%23c9a84c' text-anchor='middle'>JS</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <title>Communities We Serve | Jeffrey Smith | Christian REALTOR® | Middle Tennessee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .communities-page { background: var(--bg-primary); }
+
+        .communities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 28px;
+            margin-top: 48px;
+        }
+
+        .community-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .community-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--gold);
+        }
+
+        .community-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .community-image-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 40px 20px 16px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+
+        .community-image-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .community-image-overlay .subtitle {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+        }
+
+        .community-body {
+            padding: 24px;
+        }
+
+        .community-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .community-stat {
+            text-align: center;
+            background: var(--bg-primary);
+            border-radius: var(--radius-sm);
+            padding: 12px 8px;
+        }
+
+        .community-stat .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold-dark);
+            line-height: 1;
+        }
+
+        .community-stat .lbl {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        .community-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .community-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .community-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 50px;
+            background: rgba(201,168,76,0.12);
+            color: var(--gold-dark);
+            letter-spacing: 0.03em;
+        }
+
+        .community-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gold-dark);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .community-cta:hover {
+            color: var(--navy);
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .communities-grid { grid-template-columns: 1fr; }
+            .community-stats { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNTQ2H7W78"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag("js", new Date());
+        gtag("config", "G-GNTQ2H7W78");
+    </script>
+
+    <!-- Open Graph Image (social sharing preview) -->
+    <meta property="og:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Jeffrey Smith | Christian REALTOR">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jeffrey Smith | Christian REALTOR | Hendersonville TN">
+    <meta name="twitter:description" content="Faith-driven real estate in Hendersonville, TN. Bringing you home to what matters most.">
+    <meta name="twitter:image" content="https://jeffrey-smith-realtor.pages.dev/og-image.jpg">
+<link rel="canonical" href="https://jeffrey-smith-realtor.pages.dev/communities">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">JS</div>
+                <span class="nav-logo-text">Jeffrey Smith</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/listings">Listings</a></li>
+                <li><a href="/neighborhoods">Neighborhoods</a></li>
+                <li class="nav-dropdown">
+                    <a href="javascript:void(0)" class="nav-dropdown-toggle" onclick="return false">Resources ▾</a>
+                    <ul class="nav-dropdown-menu">                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                        <li><a href="/home-valuation">Home Valuation</a></li>
+                        <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                        <li><a href="/sellers-guide">Seller's Guide</a></li>
+                        <li><a href="/communities">Communities</a></li>
+                        <li><a href="/testimonials">Reviews</a></li>
+                    </ul>
+                </li>
+                <li><a href="/favorites">❤️ Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.7rem;font-weight:700;margin-left:2px;display:none;">0</span></a></li>
+                <li><a href="/contact" class="nav-cta">Contact Jeff</a></li>
+            </ul>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/listings">Listings</a>
+        <a href="/neighborhoods">Neighborhoods</a>
+        <button class="mobile-dropdown-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('▸')?'Resources ▾':'Resources ▸'">Resources ▸</button>
+        <div class="mobile-submenu">
+                        <a href="/blog">📝 Blog</a>
+<a href="/mortgage-calculator">📊 Mortgage Calculator</a>
+            <a href="/home-valuation">🏠 Home Valuation</a>
+            <a href="/buyers-guide">📘 Buyer's Guide</a>
+            <a href="/sellers-guide">📗 Seller's Guide</a>
+            <a href="/communities">📍 Communities</a>
+            <a href="/testimonials">⭐ Reviews</a>
+        </div>
+        <a href="/favorites">❤️ My Favorites <span class="fav-count" style="background:var(--gold);color:var(--navy);border-radius:10px;padding:0 6px;font-size:0.75rem;font-weight:700;display:none;">0</span></a>
+        <a href="/contact" class="mobile-cta">Contact Jeff</a>
+    </div>
+
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="breadcrumb"><a href="/">Home</a> <span>›</span> Communities</div>
+            <h1 class="section-title">Communities We Serve</h1>
+            <p class="section-subtitle">From lakefront living in Hendersonville to urban convenience in Nashville — explore every community Jeff serves across Middle Tennessee.</p>
+        </div>
+    </section>
+
+    <section class="section communities-page">
+        <div class="section-inner">
+            <div class="communities-grid">
+                <!-- Hendersonville -->
+                <div class="community-card reveal">
+                    <div class="community-image" style="background-image:url('https://images.unsplash.com/photo-1505159940484-4f46d6db00d8?auto=format&fit=crop&w=800&q=80')">
+                        <div class="community-image-overlay">
+                            <h3>Hendersonville</h3>
+                            <span class="subtitle">The City by the Lake</span>
+                        </div>
+                    </div>
+                    <div class="community-body">
+                        <div class="community-stats">
+                            <div class="community-stat"><div class="num">$575K</div><div class="lbl">Median Price</div></div>
+                            <div class="community-stat"><div class="num">A</div><div class="lbl">Schools</div></div>
+                            <div class="community-stat"><div class="num">62K</div><div class="lbl">Population</div></div>
+                        </div>
+                        <p class="community-desc">Hendersonville offers the best of both worlds — stunning Old Hickory Lake waterfront living with a 25-minute commute to downtown Nashville. Top-rated Sumner County schools make it a premier choice for families.</p>
+                        <div class="community-highlights">
+                            <span class="community-tag">Lakefront</span>
+                            <span class="community-tag">Top Schools</span>
+                            <span class="community-tag">Family-Friendly</span>
+                            <span class="community-tag">Shopping</span>
+                        </div>
+                        <a href="/contact" class="community-cta">View Hendersonville Homes →</a>
+                    </div>
+                </div>
+
+                <!-- Gallatin -->
+                <div class="community-card reveal">
+                    <div class="community-image" style="background-image:url('https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=800&q=80')">
+                        <div class="community-image-overlay">
+                            <h3>Gallatin</h3>
+                            <span class="subtitle">Historic Charm, Modern Growth</span>
+                        </div>
+                    </div>
+                    <div class="community-body">
+                        <div class="community-stats">
+                            <div class="community-stat"><div class="num">$425K</div><div class="lbl">Median Price</div></div>
+                            <div class="community-stat"><div class="num">B+</div><div class="lbl">Schools</div></div>
+                            <div class="community-stat"><div class="num">46K</div><div class="lbl">Population</div></div>
+                        </div>
+                        <p class="community-desc">Gallatin pairs a historic downtown square with rapid new development. More affordable than Hendersonville with excellent access to the lake and a growing restaurant scene centered around the Square.</p>
+                        <div class="community-highlights">
+                            <span class="community-tag">Historic Downtown</span>
+                            <span class="community-tag">Growing Fast</span>
+                            <span class="community-tag">Lake Access</span>
+                            <span class="community-tag">Value</span>
+                        </div>
+                        <a href="/contact" class="community-cta">View Gallatin Homes →</a>
+                    </div>
+                </div>
+
+                <!-- Goodlettsville -->
+                <div class="community-card reveal">
+                    <div class="community-image" style="background-image:url('https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=800&q=80')">
+                        <div class="community-image-overlay">
+                            <h3>Goodlettsville</h3>
+                            <span class="subtitle">Convenient & Connected</span>
+                        </div>
+                    </div>
+                    <div class="community-body">
+                        <div class="community-stats">
+                            <div class="community-stat"><div class="num">$390K</div><div class="lbl">Median Price</div></div>
+                            <div class="community-stat"><div class="num">B</div><div class="lbl">Schools</div></div>
+                            <div class="community-stat"><div class="num">18K</div><div class="lbl">Population</div></div>
+                        </div>
+                        <p class="community-desc">Straddling Davidson and Sumner counties, Goodlettsville gives you small-town community feel with quick access to both Hendersonville and Nashville. Antique shopping and Moss-Wright Park are local favorites.</p>
+                        <div class="community-highlights">
+                            <span class="community-tag">Small Town</span>
+                            <span class="community-tag">Commuter Hub</span>
+                            <span class="community-tag">Parks</span>
+                            <span class="community-tag">Antiques</span>
+                        </div>
+                        <a href="/contact" class="community-cta">View Goodlettsville Homes →</a>
+                    </div>
+                </div>
+
+                <!-- Mt. Juliet -->
+                <div class="community-card reveal">
+                    <div class="community-image" style="background-image:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80')">
+                        <div class="community-image-overlay">
+                            <h3>Mt. Juliet</h3>
+                            <span class="subtitle">Wilson County's Crown Jewel</span>
+                        </div>
+                    </div>
+                    <div class="community-body">
+                        <div class="community-stats">
+                            <div class="community-stat"><div class="num">$510K</div><div class="lbl">Median Price</div></div>
+                            <div class="community-stat"><div class="num">A</div><div class="lbl">Schools</div></div>
+                            <div class="community-stat"><div class="num">40K</div><div class="lbl">Population</div></div>
+                        </div>
+                        <p class="community-desc">One of Tennessee's fastest-growing cities, Mt. Juliet offers top-rated Wilson County schools, Providence Marketplace shopping, and easy I-40 access to Nashville. New construction communities are booming.</p>
+                        <div class="community-highlights">
+                            <span class="community-tag">Top Schools</span>
+                            <span class="community-tag">New Construction</span>
+                            <span class="community-tag">Providence Marketplace</span>
+                            <span class="community-tag">Commuter Rail</span>
+                        </div>
+                        <a href="/contact" class="community-cta">View Mt. Juliet Homes →</a>
+                    </div>
+                </div>
+
+                <!-- Lebanon -->
+                <div class="community-card reveal">
+                    <div class="community-image" style="background-image:url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=80')">
+                        <div class="community-image-overlay">
+                            <h3>Lebanon</h3>
+                            <span class="subtitle">Historic & Affordable</span>
+                        </div>
+                    </div>
+                    <div class="community-body">
+                        <div class="community-stats">
+                            <div class="community-stat"><div class="num">$385K</div><div class="lbl">Median Price</div></div>
+                            <div class="community-stat"><div class="num">B+</div><div class="lbl">Schools</div></div>
+                            <div class="community-stat"><div class="num">42K</div><div class="lbl">Population</div></div>
+                        </div>
+                        <p class="community-desc">Lebanon combines historic charm with surprising affordability. Home to Cumberland University, a revitalized town square, and the Music City Star commuter rail. Great value for buyers priced out of Nashville.</p>
+                        <div class="community-highlights">
+                            <span class="community-tag">Affordable</span>
+                            <span class="community-tag">Historic Square</span>
+                            <span class="community-tag">Commuter Rail</span>
+                            <span class="community-tag">College Town</span>
+                        </div>
+                        <a href="/contact" class="community-cta">View Lebanon Homes →</a>
+                    </div>
+                </div>
+
+                <!-- White House -->
+                <div class="community-card reveal">
+                    <div class="community-image" style="background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80')">
+                        <div class="community-image-overlay">
+                            <h3>White House</h3>
+                            <span class="subtitle">Small Town, Big Value</span>
+                        </div>
+                    </div>
+                    <div class="community-body">
+                        <div class="community-stats">
+                            <div class="community-stat"><div class="num">$365K</div><div class="lbl">Median Price</div></div>
+                            <div class="community-stat"><div class="num">B</div><div class="lbl">Schools</div></div>
+                            <div class="community-stat"><div class="num">14K</div><div class="lbl">Population</div></div>
+                        </div>
+                        <p class="community-desc">White House offers some of the best value in Sumner County. New developments, larger lot sizes, and a peaceful suburban feel — all within 30 minutes of Nashville via I-65.</p>
+                        <div class="community-highlights">
+                            <span class="community-tag">Best Value</span>
+                            <span class="community-tag">New Homes</span>
+                            <span class="community-tag">Large Lots</span>
+                            <span class="community-tag">I-65 Access</span>
+                        </div>
+                        <a href="/contact" class="community-cta">View White House Homes →</a>
+                    </div>
+                </div>
+
+                <!-- Nashville -->
+                <div class="community-card reveal">
+                    <div class="community-image" style="background-image:url('https://images.unsplash.com/photo-1545426420-f65b4d0c88dd?auto=format&fit=crop&w=800&q=80')">
+                        <div class="community-image-overlay">
+                            <h3>Nashville</h3>
+                            <span class="subtitle">Music City Living</span>
+                        </div>
+                    </div>
+                    <div class="community-body">
+                        <div class="community-stats">
+                            <div class="community-stat"><div class="num">$480K</div><div class="lbl">Median Price</div></div>
+                            <div class="community-stat"><div class="num">Varies</div><div class="lbl">Schools</div></div>
+                            <div class="community-stat"><div class="num">690K</div><div class="lbl">Population</div></div>
+                        </div>
+                        <p class="community-desc">From East Nashville's creative energy to Green Hills' upscale charm, Nashville offers diverse neighborhoods for every lifestyle. World-class dining, entertainment, and a booming job market in healthcare and tech.</p>
+                        <div class="community-highlights">
+                            <span class="community-tag">Urban Living</span>
+                            <span class="community-tag">Dining & Music</span>
+                            <span class="community-tag">Job Market</span>
+                            <span class="community-tag">Diverse</span>
+                        </div>
+                        <a href="/contact" class="community-cta">View Nashville Homes →</a>
+                    </div>
+                </div>
+
+                <!-- Madison -->
+                <div class="community-card reveal">
+                    <div class="community-image" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80')">
+                        <div class="community-image-overlay">
+                            <h3>Madison</h3>
+                            <span class="subtitle">Nashville's Next Hot Spot</span>
+                        </div>
+                    </div>
+                    <div class="community-body">
+                        <div class="community-stats">
+                            <div class="community-stat"><div class="num">$350K</div><div class="lbl">Median Price</div></div>
+                            <div class="community-stat"><div class="num">B-</div><div class="lbl">Schools</div></div>
+                            <div class="community-stat"><div class="num">36K</div><div class="lbl">Population</div></div>
+                        </div>
+                        <p class="community-desc">Madison is undergoing a major revitalization — new restaurants, breweries, and infill development are transforming this once-overlooked neighborhood. Close to East Nashville at a fraction of the price.</p>
+                        <div class="community-highlights">
+                            <span class="community-tag">Up & Coming</span>
+                            <span class="community-tag">Affordable</span>
+                            <span class="community-tag">Revitalization</span>
+                            <span class="community-tag">Near East Nash</span>
+                        </div>
+                        <a href="/contact" class="community-cta">View Madison Homes →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="cta-banner-inner">
+            <h2>Not Sure Which Community Is Right For You?</h2>
+            <p>Jeff knows every corner of Middle Tennessee. Let him help you find the perfect fit for your lifestyle and budget.</p>
+            <a href="/contact" class="btn btn-navy">Talk to Jeff About Your Move</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="/" class="nav-logo">
+                    <div class="nav-logo-icon">JS</div>
+                    <span class="nav-logo-text">Jeffrey Smith</span>
+                </a>
+                <p>Licensed REALTOR® with Benchmark Realty, LLC. MBA-educated with 16+ years of marketing expertise.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/about">About Jeff</a></li>
+                    <li><a href="/listings">Featured Listings</a></li>
+                    <li><a href="/neighborhoods">Neighborhoods</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="/mortgage-calculator">Mortgage Calculator</a></li>
+                    <li><a href="/home-valuation">Home Valuation</a></li>
+                    <li><a href="/buyers-guide">Buyer's Guide</a></li>
+                    <li><a href="/sellers-guide">Seller's Guide</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 Jeffrey Smith | Christian REALTOR® at Benchmark Realty, LLC. All rights reserved.</div>
+            <div class="footer-realtor">⚖️ Equal Housing Opportunity</div>
+        </div>
+        <div style="max-width:1280px;margin:12px auto 0;font-size:0.72rem;color:rgba(255,255,255,0.3);line-height:1.6;text-align:center;">
+            Tennessee Real Estate Commission Licensed Firm. Each Benchmark Realty office is independently owned and operated. All listing data is sourced from RealTracs MLS and is deemed reliable but not guaranteed. REALTOR® is a registered trademark of the National Association of REALTORS®. <a href="/privacy" style="color:rgba(255,255,255,0.3);text-decoration:underline;">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="js/main.js"></script>
+    <script src="js/favorites.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
