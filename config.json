@@ -1,231 +1,286 @@
 {
-  "_comment": "============================================================\n  REALTOR WEBSITE CONFIG — Fill this out for each new client.\n  Then run: node build.js\n  Output appears in dist/ — deploy that folder.\n  ============================================================",
+  "_comment": "Jackson, TN Demo — Portfolio site for AgentSites",
 
   "agent": {
-    "fullName": "Jeffrey Smith",
-    "firstName": "Jeff",
-    "initials": "JS",
+    "fullName": "Marcus Webb",
+    "firstName": "Marcus",
+    "initials": "MW",
     "designation": "REALTOR®",
-    "email": "jeffsellsnash@gmail.com",
+    "email": "marcus.webb@hubcityrealty.com",
     "phone": {
-      "display": "(615) 945-0279",
-      "link": "+16159450279",
-      "international": "+1-615-945-0279"
+      "display": "(731) 555-0189",
+      "link": "+17315550189",
+      "international": "+1-731-555-0189"
     },
-    "headshot": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
-    "bio": "MBA-educated real estate professional with a background in digital marketing. Having called Tennessee home for over 18 years, Jeff knows Hendersonville, Gallatin, and Nashville inside and out. His 16+ years as a marketing director give his clients an edge — listings get seen by more buyers, and buyers get strategic representation backed by data. Whether you're buying your first home, selling a waterfront estate on Old Hickory Lake, or relocating from across the country, Jeff brings analytical rigor, genuine care, and relentless advocacy to every transaction. Married 25 years with two grown sons, Jeff loves boating, college football, and exploring Hendersonville's restaurant scene."
+    "headshot": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    "bio": "Madison County native with over a decade of real estate experience across Jackson, Three Way, Medina, and the broader West Tennessee market. After earning his business degree from Union University, Marcus built his career helping families put down roots in West Tennessee — from first-time buyers to relocating professionals and downsizing retirees. He combines deep local knowledge — from school zoning nuances to rural acreage considerations — with a genuine commitment to making every transaction smooth and stress-free. When he's not working with clients, Marcus coaches youth basketball at the Jackson YMCA and supports local businesses around downtown. Married 12 years with two kids, he understands what it means to find the right home in the right community."
   },
 
   "brokerage": {
-    "fullName": "Benchmark Realty, LLC",
-    "shortName": "Benchmark Realty"
+    "fullName": "Hub City Realty Group",
+    "shortName": "Hub City Realty"
   },
 
   "location": {
-    "city": "Hendersonville",
+    "city": "Jackson",
     "state": "TN",
     "stateFull": "Tennessee",
-    "zip": "37075",
-    "county": "Sumner County",
-    "region": "Middle Tennessee",
-    "nearbyCity": "Nashville",
-    "nearbyCity2": "Gallatin",
-    "lakeName": "Old Hickory Lake",
-    "lakeAcres": "22,500-acre"
+    "zip": "38301",
+    "county": "Madison County",
+    "region": "West Tennessee",
+    "nearbyCity": "Memphis",
+    "nearbyCity2": "Medina",
+    "lakeName": "Beech Lake",
+    "lakeAcres": "1,200-acre"
   },
 
   "office": {
-    "address": "131 Saundersville Road, Suite 130",
-    "cityStateZip": "Hendersonville, TN 37075",
-    "googleMapsEmbed": "https://www.google.com/maps?q=131+Saundersville+Road+Suite+130,+Hendersonville,+TN+37075&output=embed"
+    "address": "314 E Main Street, Suite 200",
+    "cityStateZip": "Jackson, TN 38301",
+    "googleMapsEmbed": "https://www.google.com/maps?q=314+E+Main+Street,+Jackson,+TN+38301&output=embed"
   },
 
   "forms": {
-    "submitEmail": "Ethan.e.king19@gmail.com",
-    "_note": "Change this to the agent's real email before going live. FormSubmit.co will forward submissions here."
+    "submitEmail": "Ethan.e.king19@gmail.com"
   },
 
   "marketing": {
-    "yearsExperience": "16+",
-    "yearsInArea": "18",
-    "yearsMarketing": "16+",
-    "education": "MBA-educated",
-    "specialMove": "16+ years of digital marketing to maximize your home's online exposure"
+    "yearsExperience": "12+",
+    "yearsInArea": "35",
+    "yearsMarketing": "12+",
+    "education": "Union University-educated",
+    "specialMove": "12+ years of Madison County market expertise to price and position your home with precision"
   },
 
   "site": {
-    "projectSlug": "jeffrey-smith-realtor",
-    "domain": "jeffrey-smith-realtor.pages.dev",
-    "storagePrefix": "jsmith",
-    "gaId": "G-GNTQ2H7W78",
+    "projectSlug": "jackson-realtor-demo",
+    "domain": "jackson-realtor-demo.pages.dev",
+    "storagePrefix": "mwebb",
+    "gaId": "G-XXXXXXXXXX",
     "fbPixelId": "YOUR_PIXEL_ID"
   },
 
   "seo": {
-    "defaultDescription": "REALTOR® at Benchmark Realty, LLC. Expert real estate agent serving Hendersonville, TN and Middle Tennessee.",
+    "defaultDescription": "REALTOR® at Hub City Realty Group. Expert real estate agent serving Jackson, Three Way, Medina, and Madison County, TN.",
     "defaultOgImage": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80",
-    "tagline": "Expert real estate services in Hendersonville, TN. 5-star rated agent."
+    "tagline": "Trusted real estate in Jackson and West Tennessee. 5-star rated agent."
   },
 
   "listings": [
     {
       "id": 1,
-      "address": "711 Canter Lane",
-      "city": "Hendersonville, TN 37075",
-      "price": 635000,
-      "beds": 4, "baths": 3, "sqft": 2815,
-      "lotSize": "0.35 acres",
+      "address": "1241 Spring Creek Road",
+      "city": "Jackson, TN 38301",
+      "price": 419000,
+      "beds": 4,
+      "baths": 3,
+      "sqft": 2800,
+      "lotSize": "0.42 acres",
       "yearBuilt": 2019,
       "type": "Single Family",
-      "style": "Raised Ranch",
-      "subdivision": "Millstone",
+      "style": "Traditional",
+      "subdivision": "Spring Creek Estates",
       "badge": "new",
       "badgeText": "New Listing",
-      "description": "Stunning 4-bedroom raised ranch in the sought-after Millstone subdivision. This beautifully maintained home features an open-concept floor plan with soaring ceilings, a gourmet kitchen with quartz countertops and stainless steel appliances, and a luxurious primary suite with spa-like ensuite. The spacious backyard is perfect for entertaining with a covered patio and professionally landscaped grounds.",
-      "features": ["Open Floor Plan", "Gourmet Kitchen", "Quartz Countertops", "Stainless Steel Appliances", "Primary Suite with Ensuite", "Covered Patio", "2-Car Garage", "Hardwood Floors"],
+      "description": "Beautiful traditional home in desirable North Jackson. Open-concept main level with gourmet kitchen, granite countertops, and hardwood floors throughout. Covered back patio overlooks a spacious fenced yard. Zoned for Jackson-Madison County schools with easy access to the medical district.",
+      "features": [
+        "North Jackson Location",
+        "Gourmet Kitchen",
+        "Granite Countertops",
+        "Hardwood Floors",
+        "Covered Patio",
+        "Fenced Yard",
+        "2-Car Garage",
+        "New HVAC (2024)"
+      ],
       "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
       "gallery": [
         "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80",
-        "https://images.pexels.com/photos/16869705/pexels-photo-16869705.jpeg?auto=format&fit=crop&w=1200&q=80"
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
       ]
     },
     {
       "id": 2,
-      "address": "112 Dayflower Drive",
-      "city": "Hendersonville, TN 37075",
-      "price": 489900,
-      "beds": 3, "baths": 2, "sqft": 2100,
-      "lotSize": "0.28 acres",
-      "yearBuilt": 2015,
-      "type": "Single Family",
-      "style": "Craftsman",
-      "subdivision": "Dayflower Estates",
-      "badge": "hot",
-      "badgeText": "Hot",
-      "description": "Charming craftsman-style home in a quiet cul-de-sac. This move-in ready 3-bedroom features a welcoming front porch, vaulted ceilings in the living room, a cozy fireplace, and a modern kitchen with granite countertops. The fenced backyard offers privacy and space for pets or play. Located minutes from shops, dining, and Old Hickory Lake.",
-      "features": ["Vaulted Ceilings", "Fireplace", "Granite Countertops", "Fenced Backyard", "Front Porch", "Cul-de-Sac Location", "Walk-in Closets", "Energy Efficient"],
-      "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
-        "https://images.pexels.com/photos/7214467/pexels-photo-7214467.jpeg?auto=format&fit=crop&w=1200&q=80"
-      ]
-    },
-    {
-      "id": 3,
-      "address": "Cherry Grove Drive",
-      "city": "Hendersonville, TN 37075",
-      "price": 725000,
-      "beds": 5, "baths": 3.5, "sqft": 3400,
-      "lotSize": "0.45 acres",
-      "yearBuilt": 2021,
+      "address": "305 Windy City Road",
+      "city": "Three Way, TN 38343",
+      "price": 465000,
+      "beds": 4,
+      "baths": 3.5,
+      "sqft": 3200,
+      "lotSize": "0.5 acres",
+      "yearBuilt": 2022,
       "type": "Single Family",
       "style": "Modern Farmhouse",
-      "subdivision": "Cherry Grove",
-      "badge": "",
-      "badgeText": "For Sale",
-      "description": "Spectacular modern farmhouse with 5 bedrooms and 3.5 baths. This nearly-new construction boasts a chef's kitchen with double islands, a butler's pantry, and premium finishes throughout. The main-level primary suite is a true retreat with a soaking tub and walk-in shower. Upstairs features a bonus room, media room, and three additional bedrooms.",
-      "features": ["Chef's Kitchen", "Double Islands", "Butler's Pantry", "Main-Level Primary Suite", "Bonus Room", "Media Room", "3-Car Garage", "Smart Home Technology"],
+      "subdivision": "Three Way Crossing",
+      "badge": "hot",
+      "badgeText": "Hot",
+      "description": "Nearly-new modern farmhouse in booming Three Way. Soaring ceilings in the great room, a chef's kitchen with center island, and a main-level primary suite with spa bath. Large lot with mature trees — 10 minutes to Jackson's shopping corridor.",
+      "features": [
+        "Modern Farmhouse",
+        "Chef's Kitchen",
+        "Center Island",
+        "Main-Level Primary",
+        "Spa Bath",
+        "Large Lot",
+        "10 Min to Shopping",
+        "Mature Trees"
+      ],
       "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80",
       "gallery": [
         "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600585153490-76fb20a32601?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600566753086-00f18f6b0050?auto=format&fit=crop&w=1200&q=80"
-      ]
-    },
-    {
-      "id": 4,
-      "address": "Winding Way Drive",
-      "city": "Hendersonville, TN 37075",
-      "price": 399900,
-      "beds": 3, "baths": 2, "sqft": 1850,
-      "lotSize": "0.22 acres",
-      "yearBuilt": 2010,
-      "type": "Single Family",
-      "style": "Traditional",
-      "subdivision": "Winding Way",
-      "badge": "",
-      "badgeText": "For Sale",
-      "description": "Well-maintained traditional home perfect for first-time buyers or downsizers. This 3-bedroom gem features an updated kitchen with subway tile backsplash, a bright and airy living room, and a serene backyard with mature trees. Recent upgrades include a new HVAC system (2024), fresh paint throughout, and updated bathrooms.",
-      "features": ["Updated Kitchen", "Subway Tile Backsplash", "New HVAC (2024)", "Fresh Paint", "Updated Bathrooms", "Mature Trees", "Attached Garage", "Large Deck"],
-      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80"
-      ]
-    },
-    {
-      "id": 5,
-      "address": "Millstone Subdivision",
-      "city": "Hendersonville, TN 37075",
-      "price": 559000,
-      "beds": 4, "baths": 3, "sqft": 2600,
-      "lotSize": "0.32 acres",
-      "yearBuilt": 2018,
-      "type": "Single Family",
-      "style": "Colonial",
-      "subdivision": "Millstone",
-      "badge": "new",
-      "badgeText": "New Listing",
-      "description": "Beautiful colonial home in the prestigious Millstone community. This 4-bedroom residence offers elegant formal living and dining rooms, a gourmet kitchen opening to a family room with fireplace, and a luxurious primary suite. The finished basement adds valuable living space with a home theater and exercise room.",
-      "features": ["Formal Living & Dining", "Family Room Fireplace", "Finished Basement", "Home Theater", "Exercise Room", "Gourmet Kitchen", "Crown Molding", "Landscaped Yard"],
-      "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-      "gallery": [
-        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
         "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80"
       ]
     },
     {
-      "id": 6,
-      "address": "Saundersville Area",
-      "city": "Hendersonville, TN 37075",
-      "price": 449000,
-      "beds": 3, "baths": 2.5, "sqft": 2200,
-      "lotSize": "0.25 acres",
-      "yearBuilt": 2013,
+      "id": 3,
+      "address": "48 Fox Den Drive",
+      "city": "Medina, TN 38355",
+      "price": 385000,
+      "beds": 3,
+      "baths": 2,
+      "sqft": 2100,
+      "lotSize": "0.28 acres",
+      "yearBuilt": 2017,
       "type": "Single Family",
-      "style": "Contemporary",
-      "subdivision": "Saundersville",
+      "style": "Craftsman",
+      "subdivision": "Fox Den Estates",
       "badge": "reduced",
       "badgeText": "Price Reduced",
-      "description": "Contemporary 3-bedroom home with recent price improvement! This stylish property features an open floor plan with abundant natural light, a gourmet kitchen with island seating, and a luxurious primary suite with dual vanities. Located in a established neighborhood with community pool and playground, just minutes from Hendersonville's best shopping and dining.",
-      "features": ["Open Floor Plan", "Abundant Natural Light", "Island Seating", "Dual Vanities", "Community Pool", "Playground", "Recent Price Improvement", "Great Location"],
+      "description": "Charming craftsman in fast-growing Medina — recently reduced! Updated kitchen with quartz countertops, stainless appliances, and a large deck overlooking a private backyard. Medina's award-winning schools make this a top pick for families.",
+      "features": [
+        "Quartz Counters",
+        "Stainless Appliances",
+        "Medina Schools",
+        "Large Deck",
+        "Private Backyard",
+        "Fresh Paint",
+        "Craftsman Detail"
+      ],
+      "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80"
+      ]
+    },
+    {
+      "id": 4,
+      "address": "812 Hollywood Drive",
+      "city": "Jackson, TN 38305",
+      "price": 289000,
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1900,
+      "lotSize": "0.25 acres",
+      "yearBuilt": 2008,
+      "type": "Single Family",
+      "style": "Ranch",
+      "subdivision": "Hollywood Hills",
+      "badge": "",
+      "badgeText": "For Sale",
+      "description": "Solid all-brick ranch in established South Jackson. Split floor plan, spacious great room with gas fireplace, and a covered back porch. Quiet street with easy access to Hwy 45 and I-40. Great value in a proven neighborhood.",
+      "features": [
+        "All-Brick Exterior",
+        "Split Floor Plan",
+        "Gas Fireplace",
+        "Covered Porch",
+        "Quiet Street",
+        "Hwy 45 Access",
+        "Established Area"
+      ],
       "image": "https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=1200&q=80",
       "gallery": [
-        "https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80"
+        "https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=1200&q=80"
+      ]
+    },
+    {
+      "id": 5,
+      "address": "1520 Country Club Lane",
+      "city": "Jackson, TN 38305",
+      "price": 575000,
+      "beds": 5,
+      "baths": 4,
+      "sqft": 3900,
+      "lotSize": "0.6 acres",
+      "yearBuilt": 2020,
+      "type": "Single Family",
+      "style": "Colonial Revival",
+      "subdivision": "Country Club Estates",
+      "badge": "",
+      "badgeText": "For Sale",
+      "description": "Stately colonial overlooking Jackson Country Club. Grand two-story foyer, formal dining room, gourmet kitchen with double ovens, and a finished bonus room. Large lot with mature landscaping and a 3-car garage. One of South Jackson's finest addresses.",
+      "features": [
+        "Two-Story Foyer",
+        "Formal Dining",
+        "Double Ovens",
+        "Finished Bonus Room",
+        "3-Car Garage",
+        "Golf Course Views",
+        "Mature Landscaping"
+      ],
+      "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+      ]
+    },
+    {
+      "id": 6,
+      "address": "77 Old Bemis Road",
+      "city": "Jackson, TN 38301",
+      "price": 235000,
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1700,
+      "lotSize": "0.3 acres",
+      "yearBuilt": 2012,
+      "type": "Single Family",
+      "style": "Traditional",
+      "subdivision": "Bemis",
+      "badge": "new",
+      "badgeText": "New Listing",
+      "description": "Move-in ready traditional in historic Bemis — a first-time buyer's dream. Updated kitchen, fresh paint, and a large backyard. Minutes from downtown Jackson and I-40. Priced to sell in today's market.",
+      "features": [
+        "Move-In Ready",
+        "Updated Kitchen",
+        "Fresh Paint",
+        "Large Backyard",
+        "Minutes to Downtown",
+        "I-40 Access",
+        "Great Value"
+      ],
+      "image": "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80"
       ]
     }
   ],
 
   "testimonials": [
     {
-      "quote": "Jeff's marketing background is a game-changer. Our home sold in just 4 days at asking price. His digital strategy made all the difference.",
-      "author": "Michael & Sarah T.",
-      "role": "Sold home in Durham Farms",
+      "quote": "Marcus helped us find the perfect home in Medina school district. His knowledge of West Tennessee is incredible — he knew which neighborhoods had the best resale value and which builders to trust.",
+      "author": "Ryan & Amanda P.",
+      "role": "Bought in Medina",
       "year": "2025",
       "stars": 5
     },
     {
-      "quote": "As first-time buyers, we had a million questions. Jeff was patient, knowledgeable, and never made us feel rushed. We found our perfect home in Hendersonville.",
-      "author": "David & Lisa M.",
-      "role": "First-time homebuyers",
+      "quote": "We relocated from Memphis and Marcus made it painless. He did video walkthroughs, connected us with a local lender, and knew every shortcut in Madison County. True local expert.",
+      "author": "The Parkers",
+      "role": "Relocated from Memphis",
       "year": "2025",
       "stars": 5
     },
     {
-      "quote": "His digital strategy made all the difference. Best realtor in Hendersonville, hands down. Our home had over 2,000 online views in the first 48 hours.",
-      "author": "Jennifer R.",
-      "role": "Sold & bought with Jeff",
+      "quote": "Marcus listed our Three Way home and had it under contract in 9 days — at asking price. His staging suggestions and market analysis were spot-on.",
+      "author": "Kevin & Sharon D.",
+      "role": "Sold in Three Way",
       "year": "2024",
       "stars": 5
     },
     {
-      "quote": "Jeff's market analysis was spot-on. We listed at his recommended price and had three offers within the first weekend — all above asking. His knowledge of the Hendersonville market is incredible.",
-      "author": "David & Lisa M.",
-      "role": "Sold in Durham Farms",
+      "quote": "As first-time buyers, we were nervous. Marcus walked us through every step — from pre-approval to closing day. He genuinely cared about finding the right home for our family.",
+      "author": "Marcus & Taylor J.",
+      "role": "First-time homebuyers",
       "year": "2025",
       "stars": 5
     }
@@ -233,193 +288,212 @@
 
   "neighborhoods": [
     {
-      "id": "indian-lake",
-      "name": "Indian Lake Peninsula",
-      "priceRange": "$480K – $1.85M+",
-      "lotSizes": "0.25 – 2+ acres",
-      "commute": "25 min to Nashville",
-      "schools": "Indian Lake Elementary (Top Rated), Hendersonville High",
-      "era": "1990s–2020s, custom & production",
-      "description": "<p>One of Hendersonville's most prestigious addresses featuring custom waterfront estates, luxury homes, and upscale communities. Minutes from Old Hickory Lake with private boat docks and stunning lake views. Adjacent to The Streets of Indian Lake shopping and dining.</p><p>The Peninsula attracts executives, entrepreneurs, and families who want the best of lake life without sacrificing convenience. Streets are quiet and tree-lined, lots are generous, and the community takes pride in well-maintained properties.</p>",
-      "whoLivesHere": "Executives, medical professionals, entrepreneurs, and established families seeking lake proximity with upscale amenities.",
-      "whatToKnow": "Homes on the water side command a significant premium. Even interior homes benefit from community lake access and the prestige of the Peninsula address. The Streets of Indian Lake provides walkable shopping, dining, and a Regal Cinema.",
-      "schoolsDetail": [{"name": "Indian Lake Elementary", "rating": "9/10"}, {"name": "Hendersonville High", "rating": "8/10"}],
-      "jeffsTake": "If you want the Hendersonville lifestyle at its finest — lake views, top schools, and proximity to the best shopping in Sumner County — this is it. I've helped several families find their dream home here, and the appreciation has been phenomenal.",
-      "heroImage": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      "stats": [
-        {"label": "Median Price", "value": "$720K"},
-        {"label": "Price / Sq Ft", "value": "$245"},
-        {"label": "Avg DOM", "value": "18 days"},
-        {"label": "Waterfront", "value": "Yes"}
-      ]
-    },
-    {
-      "id": "durham-farms",
-      "name": "Durham Farms",
-      "priceRange": "$375K – $1.2M",
-      "lotSizes": "0.15 – 0.4 acres",
-      "commute": "28 min to Nashville",
-      "schools": "Station Camp Elementary, Station Camp High",
-      "era": "2016–present, master-planned",
-      "description": "<p>Hendersonville's flagship master-planned community with resort-style amenities. Features townhomes, villas, and luxury single-family homes by premier builders (Lennar, David Weekley, Pulte). The Farmhouse clubhouse, pool, fitness center, and miles of walking trails make this a top choice for families.</p><p>Durham Farms has its own events calendar — food truck Fridays, holiday celebrations, and community yoga. It feels like a small town within Hendersonville, and the builders are still adding new phases.</p>",
-      "whoLivesHere": "Young families, relocating professionals, and downsizers who want low-maintenance living with high-end amenities.",
-      "whatToKnow": "HOA dues cover the amenities and common area maintenance. New construction allows for customization, while resales offer established landscaping. The community is still growing with new phases and commercial development planned nearby.",
-      "schoolsDetail": [{"name": "Station Camp Elementary", "rating": "8/10"}, {"name": "Station Camp High", "rating": "8/10"}],
-      "jeffsTake": "Durham Farms is the total package for families — new construction, resort amenities, and a real sense of community. The appreciation here has been strong, and with more phases coming, it's only getting better. I've sold multiple homes here and the feedback is always the same: people love living here.",
+      "id": "three-way",
+      "name": "Three Way",
+      "priceRange": "$350K – $700K",
+      "lotSizes": "0.25 – 1 acre",
+      "commute": "10 min to Jackson, 75 min to Memphis",
+      "schools": "Three Way School, North Side High",
+      "era": "2005–present, production & custom",
+      "description": "<p>Madison County's fastest-growing corridor, straddling the Jackson line along Highway 45. Three Way offers a mix of established subdivisions and brand-new construction with larger lots than you'll find in town. Wide streets, sidewalks, and easy access to Jackson's shopping, dining, and medical district.</p><p>The area has exploded in the last decade as families seek space without leaving the convenience of Jackson. Despite the growth, it keeps a small-town feel with active neighborhood groups and community events.</p>",
+      "whoLivesHere": "Young families, medical professionals working at Jackson-Madison County General, first responders, and buyers who want new construction on a bigger lot.",
+      "whatToKnow": "Three Way's location on Highway 45 means a straight shot into Jackson's everything. Homes here appreciate steadily and new phases keep releasing. Larger lots are the big draw compared to in-town subdivisions.",
+      "schoolsDetail": [
+        { "name": "Three Way School", "rating": "8/10" },
+        { "name": "North Side High", "rating": "7/10" }
+      ],
+      "jeffsTake": "Three Way is where I start most family searches. You get the new construction and the bigger yard without leaving Jackson's orbit. I've watched this corridor go from farmland to the hottest address in Madison County, and the appreciation is just getting started.",
       "heroImage": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80",
       "stats": [
-        {"label": "Median Price", "value": "$580K"},
-        {"label": "Price / Sq Ft", "value": "$220"},
-        {"label": "Avg DOM", "value": "12 days"},
-        {"label": "New Constr.", "value": "Yes"}
+        { "label": "Median Price", "value": "$455K" },
+        { "label": "Price / Sq Ft", "value": "$195" },
+        { "label": "Avg DOM", "value": "18 days" },
+        { "label": "New Constr.", "value": "Yes" }
       ]
     },
     {
-      "id": "millstone",
-      "name": "Millstone",
-      "priceRange": "$350K – $1.2M",
-      "lotSizes": "0.2 – 0.5 acres",
-      "commute": "25 min to Nashville",
-      "schools": "Station Camp Elementary, Station Camp High",
-      "era": "2014–present, production & semi-custom",
-      "description": "<p>Family-focused community with a zero-entry pool, playground, and walking trails. Townhomes to executive homes from builders like Lennar and Pulte. The Station Camp school zone is a major draw for families relocating to Sumner County.</p><p>Millstone strikes a sweet spot — more established than Durham Farms but newer than the Peninsula, with strong community engagement and homes that hold their value well.</p>",
-      "whoLivesHere": "Families with school-age children, young professionals, and move-up buyers seeking the Station Camp school zone.",
-      "whatToKnow": "The pool and playground are the social hubs. Homes range from entry-level townhomes to executive properties with premium finishes. Resales move quickly — this is consistently one of Hendersonville's most in-demand neighborhoods.",
-      "schoolsDetail": [{"name": "Station Camp Elementary", "rating": "8/10"}, {"name": "Station Camp High", "rating": "8/10"}],
-      "jeffsTake": "Millstone is where I see the most bidding wars — and for good reason. Great schools, great amenities, and homes that appeal to a wide range of buyers. If you're thinking of selling here, the market is very favorable right now.",
+      "id": "medina",
+      "name": "Medina",
+      "priceRange": "$300K – $600K",
+      "lotSizes": "0.2 – 0.6 acres",
+      "commute": "15 min to Jackson",
+      "schools": "Medina Elementary, Medina Middle, South Gibson High",
+      "era": "2000–present, master-planned",
+      "description": "<p>West Tennessee's premier family community and a perennial favorite for buyers who want top schools with a hometown feel. Medina consistently ranks among the best school districts in the region, and the town's growth shows it — new parks, new retail, and a genuine community calendar.</p><p>Homes range from entry-level family homes to custom builds on larger lots. The town square hosts year-round events, and the community pool and sports complex are the social hubs.</p>",
+      "whoLivesHere": "School-focused families, medical and manufacturing professionals, and buyers who want the best schools in West Tennessee without the Memphis or Nashville commute.",
+      "whatToKnow": "Medina's schools are the draw — they're among the highest-rated in West Tennessee. The community is still growing with new phases, so there's room to buy new or established. Expect steady appreciation as more families discover it.",
+      "schoolsDetail": [
+        { "name": "Medina Elementary", "rating": "9/10" },
+        { "name": "Medina Middle", "rating": "8/10" },
+        { "name": "South Gibson High", "rating": "8/10" }
+      ],
+      "jeffsTake": "If schools are the priority, Medina is where I point every family. It's the West Tennessee equivalent of the suburbs people drive an hour for near Nashville — except here it's 15 minutes to Jackson. The schools, the parks, the community feel — it's the total package.",
       "heroImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
       "stats": [
-        {"label": "Median Price", "value": "$545K"},
-        {"label": "Price / Sq Ft", "value": "$215"},
-        {"label": "Avg DOM", "value": "10 days"},
-        {"label": "HOA", "value": "$85/mo"}
+        { "label": "Median Price", "value": "$395K" },
+        { "label": "Price / Sq Ft", "value": "$185" },
+        { "label": "Avg DOM", "value": "14 days" },
+        { "label": "Top Schools", "value": "Yes" }
       ]
     },
     {
-      "id": "saundersville-station",
-      "name": "Saundersville Station",
-      "priceRange": "$415K – $750K",
-      "lotSizes": "0.2 – 0.35 acres",
-      "commute": "22 min to Nashville",
-      "schools": "Gene Brown Elementary, Hendersonville High",
-      "era": "2005–2020, all-brick traditionals",
-      "description": "<p>Stable, family-oriented mid-market community with all-brick homes and gated townhome sections. Mature tree canopies in established phases with new construction still available. Close to Drakes Creek parks, athletic complexes, and Indian Lake shopping.</p><p>This is the kind of neighborhood where kids still ride bikes to each other's houses and neighbors know each other by name. Quiet streets, well-kept lawns, and a genuine sense of community.</p>",
-      "whoLivesHere": "Established families, teachers, first responders, and military families (close to the VA and veteran community).",
-      "whatToKnow": "All-brick exteriors mean lower maintenance. The location is incredibly convenient — 5 minutes to Hendersonville's main commercial corridor, 22 minutes to downtown Nashville. Great value for the price point.",
-      "schoolsDetail": [{"name": "Gene Brown Elementary", "rating": "7/10"}, {"name": "Hendersonville High", "rating": "8/10"}],
-      "jeffsTake": "Saundersville Station is one of the best values in Hendersonville right now. Solid all-brick construction, mature landscaping, and a location that's hard to beat. I've had several clients choose this neighborhood after comparing it to more expensive nearby communities — they got more house for their money without sacrificing quality.",
-      "heroImage": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
+      "id": "north-jackson",
+      "name": "North Jackson",
+      "priceRange": "$250K – $550K",
+      "lotSizes": "0.2 – 0.5 acres",
+      "commute": "5 min to medical district",
+      "schools": "Jackson Central-Merry, North Side High, Madison Academic Magnet",
+      "era": "1960s–present, established & infill",
+      "description": "<p>The established heart of Jackson, anchored by Union University and the West Tennessee Healthcare medical district. Mature trees, established neighborhoods, and the convenience of being minutes from everything — including the region's largest hospital system.</p><p>North Jackson offers a range from mid-century brick homes to newer infill construction. It's where Jackson's professionals, professors, and medical staff have put down roots for decades.</p>",
+      "whoLivesHere": "Medical professionals, Union University faculty, hospital staff, and longtime Jackson families who value established neighborhoods and a short commute.",
+      "whatToKnow": "Proximity to the medical district and Union University keeps demand steady. Established homes offer more character and bigger lots than newer suburbs. Some areas are in the Madison Academic Magnet zone — consistently the top-ranked public high school in West Tennessee.",
+      "schoolsDetail": [
+        { "name": "Jackson Central-Merry", "rating": "7/10" },
+        { "name": "Madison Academic Magnet", "rating": "9/10" }
+      ],
+      "jeffsTake": "North Jackson is the sleeper for buyers who want convenience and character. The medical district means a built-in buyer pool when it's time to sell, and Madison Academic is one of the best high schools in the region. You get established charm without suburb sprawl.",
+      "heroImage": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
       "stats": [
-        {"label": "Median Price", "value": "$510K"},
-        {"label": "Price / Sq Ft", "value": "$200"},
-        {"label": "Avg DOM", "value": "22 days"},
-        {"label": "All-Brick", "value": "Yes"}
+        { "label": "Median Price", "value": "$340K" },
+        { "label": "Price / Sq Ft", "value": "$150" },
+        { "label": "Avg DOM", "value": "22 days" },
+        { "label": "Top Magnet", "value": "Yes" }
       ]
     },
     {
-      "id": "old-hickory-lake",
-      "name": "Old Hickory Lake Communities",
-      "priceRange": "$550K – $5M+",
-      "lotSizes": "0.3 – 5+ acres",
-      "commute": "25–40 min to Nashville",
-      "schools": "Varies by zone — Beech, Hendersonville, or Station Camp",
-      "era": "1960s–2020s, custom waterfront",
-      "description": "<p>Hendersonville's scenic waterfront neighborhoods including Cherokee Woods and Windstar Bay. Direct water access, private docks, and breathtaking lake views. Interior homes start in the mid-$500s while true lakefront estates range well into the millions.</p><p>Old Hickory Lake is a 22,500-acre reservoir with 440 miles of shoreline. Residents enjoy boating, fishing, kayaking, and sunset views that never get old. Each waterfront community has its own character — from quiet, wooded coves to active boating enclaves.</p>",
-      "whoLivesHere": "Lake enthusiasts, boating families, retirees seeking waterfront living, and luxury buyers looking for estate properties.",
-      "whatToKnow": "Waterfront homes require understanding of TVA regulations, dock permits, and flood insurance considerations. Jeff has extensive experience with lakefront transactions and can guide you through the specifics.",
-      "schoolsDetail": [{"name": "Beech High", "rating": "8/10"}, {"name": "Hendersonville High", "rating": "8/10"}],
-      "jeffsTake": "There's nothing like waking up to a sunrise over Old Hickory Lake. I've helped clients find everything from cozy lake cabins to multimillion-dollar estates. The key is knowing which coves are quiet, which have deep water for bigger boats, and which offer the best sunset views. That's knowledge you only get from years of working this market.",
-      "heroImage": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80",
-      "stats": [
-        {"label": "Median Price", "value": "$850K"},
-        {"label": "Price / Sq Ft", "value": "$310"},
-        {"label": "Avg DOM", "value": "35 days"},
-        {"label": "Lake Access", "value": "Yes"}
-      ]
-    },
-    {
-      "id": "cherry-grove",
-      "name": "Cherry Grove & Winding Way",
-      "priceRange": "$400K – $725K",
-      "lotSizes": "0.22 – 0.5 acres",
-      "commute": "25 min to Nashville",
-      "schools": "Beech Elementary, Beech High",
-      "era": "1990s–2020s, mixed styles",
-      "description": "<p>Established neighborhoods with mature landscaping and larger lots. These areas offer a mix of traditional and modern farmhouse styles at attractive mid-to-upper price points. Quiet streets with easy access to Hendersonville's best amenities and schools.</p><p>Cherry Grove and Winding Way represent some of Hendersonville's best-kept secrets — neighborhoods where you get more land, more privacy, and more house for your money compared to newer developments.</p>",
-      "whoLivesHere": "Longtime Hendersonville residents, families wanting larger lots, and buyers seeking established neighborhoods with character.",
-      "whatToKnow": "Mature trees mean shade and privacy. Larger lots offer room for pools, gardens, and outdoor living. These neighborhoods don't turn over as often as newer developments — when a home comes on the market here, it's worth paying attention.",
-      "schoolsDetail": [{"name": "Beech Elementary", "rating": "8/10"}, {"name": "Beech High", "rating": "8/10"}],
-      "jeffsTake": "If you want more space and don't need brand-new construction, Cherry Grove and Winding Way are where I'd start looking. The lot sizes are generous, the trees are mature, and you're still just minutes from everything. I've had several clients who were set on new construction until they saw what they could get here — and they never looked back.",
+      "id": "hollywood-hills",
+      "name": "Hollywood Hills & South Jackson",
+      "priceRange": "$220K – $450K",
+      "lotSizes": "0.2 – 0.4 acres",
+      "commute": "5 min to I-40, 70 min to Memphis",
+      "schools": "South Side High, Liberty Tech Magnet",
+      "era": "1970s–present, established",
+      "description": "<p>South Jackson's established residential base — all-brick homes, mature neighborhoods, and the best value per square foot in Madison County. Convenient to I-40 and Highway 45, with easy access to Jackson Country Club and the shopping corridor along Vann Drive.</p><p>This is where first-time buyers and move-up families get the most house for their money, with proven schools and a location that's hard to beat.</p>",
+      "whoLivesHere": "First-time buyers, manufacturing and logistics workers, families who want an established neighborhood, and buyers who value proximity to I-40.",
+      "whatToKnow": "All-brick exteriors mean low maintenance. The I-40 access makes it popular with commuters to Memphis and the industrial corridor. Homes here are among the most affordable in the Jackson metro — great entry point for first-time buyers.",
+      "schoolsDetail": [
+        { "name": "South Side High", "rating": "7/10" },
+        { "name": "Liberty Tech Magnet", "rating": "8/10" }
+      ],
+      "jeffsTake": "Hollywood Hills and South Jackson are where I send first-time buyers who want a solid all-brick home without stretching the budget. The I-40 access is a huge selling point, and the value here is the best in the county. You get a lot of house for the money.",
       "heroImage": "https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=1200&q=80",
       "stats": [
-        {"label": "Median Price", "value": "$490K"},
-        {"label": "Price / Sq Ft", "value": "$195"},
-        {"label": "Avg DOM", "value": "15 days"},
-        {"label": "Lot Sizes", "value": "0.25–0.5 acre"}
+        { "label": "Median Price", "value": "$275K" },
+        { "label": "Price / Sq Ft", "value": "$140" },
+        { "label": "Avg DOM", "value": "25 days" },
+        { "label": "Best Value", "value": "Yes" }
+      ]
+    },
+    {
+      "id": "bemis",
+      "name": "Bemis & Historic Mill Village",
+      "priceRange": "$150K – $350K",
+      "lotSizes": "0.15 – 0.35 acres",
+      "commute": "8 min to downtown Jackson",
+      "schools": "Bemis Elementary, South Side High",
+      "era": "1900s–present, historic & revitalized",
+      "description": "<p>Bemis is one of West Tennessee's most storied communities — a historic mill village on the National Register of Historic Places, now revitalizing with young families and investors. Original mill houses with character sit alongside newer construction, minutes from downtown Jackson.</p><p>The Bemis community center, park, and active neighborhood association give it a tight-knit feel you don't find in cookie-cutter subdivisions. It's the definition of character and value.</p>",
+      "whoLivesHere": "First-time buyers, investors, young families drawn by affordability, and residents who love the historic character and community events.",
+      "whatToKnow": "Historic homes need more maintenance but offer unmatched character and price. The revitalization is attracting new investment. Some homes qualify for historic tax credits on renovations.",
+      "schoolsDetail": [
+        { "name": "Bemis Elementary", "rating": "6/10" },
+        { "name": "South Side High", "rating": "7/10" }
+      ],
+      "jeffsTake": "Bemis is West Tennessee's best-kept secret for affordability with character. The historic mill village is being rediscovered, and I've helped several first-time buyers get into a home here for half what they'd pay elsewhere. The community spirit is real — this is a neighborhood, not just a subdivision.",
+      "heroImage": "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80",
+      "stats": [
+        { "label": "Median Price", "value": "$215K" },
+        { "label": "Price / Sq Ft", "value": "$120" },
+        { "label": "Avg DOM", "value": "30 days" },
+        { "label": "Historic", "value": "NRHP" }
+      ]
+    },
+    {
+      "id": "beech-bluff",
+      "name": "Beech Bluff & Rural Estates",
+      "priceRange": "$280K – $1.5M+",
+      "lotSizes": "1 – 30+ acres",
+      "commute": "15–25 min to Jackson",
+      "schools": "South Elementary, South Side High",
+      "era": "1970s–present, custom estates & farmettes",
+      "description": "<p>For buyers who want acreage, privacy, and sky — Beech Bluff and the rural areas east of Jackson deliver. Rolling farmland, custom-built estates, and the kind of space that's getting harder to find. This is where you can have a workshop, a garden, and room for the kids and dogs to run.</p><p>The trade-off is a short drive to town, but for many buyers the peace and quiet is worth it. Sunsets over open fields, no HOA, and the freedom to live how you want.</p>",
+      "whoLivesHere": "Hobby farmers, horse owners, privacy-seekers, custom home builders, and families who want their kids to grow up with land.",
+      "whatToKnow": "Septic systems, well water, and longer drives to the store are part of the deal — but no city taxes and no HOA rules. Acreage properties here don't turn over quickly; when the right one comes up, be ready to move.",
+      "schoolsDetail": [
+        { "name": "South Elementary", "rating": "7/10" },
+        { "name": "South Side High", "rating": "7/10" }
+      ],
+      "jeffsTake": "I grew up running around fields like these, so I have a soft spot for rural Madison County. The key with acreage is understanding water rights, easements, and soil quality. I've helped several families find their dream homestead out here, and every one of them says the extra drive time is worth it.",
+      "heroImage": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
+      "stats": [
+        { "label": "Median Price", "value": "$420K" },
+        { "label": "Price / Acre", "value": "$10K–25K" },
+        { "label": "Avg DOM", "value": "40 days" },
+        { "label": "No HOA", "value": "Typical" }
       ]
     }
   ],
 
   "blogPosts": [
     {
-      "id": "moving-to-hendersonville",
-      "title": "Moving to Hendersonville TN: The Complete 2026 Guide",
-      "date": "July 15, 2026",
+      "id": "moving-to-jackson",
+      "title": "Moving to Jackson, TN: The Complete 2026 Guide",
+      "date": "August 5, 2026",
       "category": "Relocation",
       "readTime": "8 min read",
-      "excerpt": "Everything you need to know about relocating to one of Middle Tennessee's most desirable cities. From school districts to lake life, here's your ultimate guide to calling Hendersonville home.",
+      "excerpt": "Everything you need to know about relocating to West Tennessee's Hub City — from neighborhoods to schools to what it's really like to live here.",
       "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
-      "content": "<p>Just 18 miles northeast of Nashville, Hendersonville has quietly become one of Middle Tennessee's most coveted places to live. With its stunning lakefront setting, top-rated schools, and small-town feel with big-city access, it's no wonder families, professionals, and retirees are flocking here.</p><h2>Why Hendersonville?</h2><p>Hendersonville offers something rare: true waterfront living within commuting distance of a major metropolitan area. Old Hickory Lake — all 22,500 acres of it — defines the city's geography and lifestyle. But beyond the lake, Hendersonville boasts:</p><ul><li>Sumner County Schools — consistently ranked among Tennessee's top districts</li><li>The Streets of Indian Lake — a premier outdoor shopping and dining destination</li><li>Drakes Creek Park — 100+ acres of sports fields, walking trails, and playgrounds</li><li>Month-long events like Freedom Festival and Christmas on the Lake</li></ul><p>Hendersonville's median home price sits around $550,000-$600,000 — above the national average but well below Nashville's most expensive suburbs. Property taxes in Sumner County are among the lowest in the Nashville metro, and Tennessee's lack of state income tax means more money stays in your pocket.</p>"
+      "content": "<p>Jackson — known across West Tennessee as the 'Hub City' — sits at the crossroads of I-40 and Highway 45, midway between Memphis and Nashville. It's home to a major medical hub, three colleges, and a cost of living that's hard to beat anywhere in the state.</p><h2>Why Jackson?</h2><p>Location is everything. Jackson puts you 80 minutes from Memphis and two hours from Nashville, with none of the big-city price tags. The cost of living is significantly below the national average, and with no state income tax, your money goes further here than almost anywhere in the country.</p>"
     },
     {
-      "id": "sumner-county-neighborhoods",
-      "title": "Top 10 Neighborhoods in Sumner County for Families",
-      "date": "July 8, 2026",
-      "category": "Neighborhoods",
-      "readTime": "6 min read",
-      "excerpt": "From Durham Farms to Millstone, discover which Hendersonville neighborhoods offer the best schools, amenities, and community for your family.",
+      "id": "madison-county-schools",
+      "title": "Madison County Schools Guide: What Parents Need to Know",
+      "date": "July 28, 2026",
+      "category": "Families",
+      "readTime": "7 min read",
+      "excerpt": "A complete breakdown of Jackson-Madison County school zones, rankings, and what each area offers families in 2026.",
       "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80",
-      "content": "<p>Finding the right neighborhood is about more than just the house — it's about schools, community, amenities, and lifestyle. Here are the top neighborhoods in Hendersonville and Sumner County for families in 2026.</p><h2>1. Durham Farms</h2><p>Hendersonville's premier master-planned community with The Farmhouse clubhouse, resort pool, fitness center, and year-round community events. Homes from the $375Ks to $1.2M.</p><h2>2. Millstone</h2><p>With its zero-entry pool and Station Camp school zone, Millstone attracts families who want community amenities and top-tier education. Townhomes to executive homes available.</p><h2>3. Indian Lake Peninsula</h2><p>For families who want lake life without sacrificing convenience. Minutes from shopping, dining, and zoned for the highly-rated Indian Lake Elementary.</p><h2>4. Saundersville Station</h2><p>All-brick homes in a family-friendly mid-market community. Close to Drakes Creek parks and athletic complexes.</p>"
+      "content": "<p>Jackson-Madison County Schools serves the city and county, while Medina and Three Way are covered by the highly-rated Gibson County and Madison County systems respectively. Families consistently rank Medina Elementary and Madison Academic Magnet among the region's best.</p><h2>The School Zone Map</h2><p>Madison Academic Magnet is the flagship — regularly ranked the top public high school in West Tennessee. University School of Jackson (USJ) offers a strong private option, and Liberty Tech Magnet provides career-focused pathways.</p>"
     },
     {
-      "id": "selling-in-2026",
-      "title": "Selling Your Home in 2026: Hendersonville Market Guide",
-      "date": "June 22, 2026",
-      "category": "Selling",
+      "id": "medina-three-way-boom",
+      "title": "Why Three Way & Medina Are West Tennessee's Hottest Markets",
+      "date": "July 20, 2026",
+      "category": "Market Trends",
       "readTime": "5 min read",
-      "excerpt": "The market has shifted — here's how to position your Hendersonville home to sell fast and for top dollar in today's competitive landscape.",
+      "excerpt": "Three Way and Medina are booming. Here's why families are choosing these Jackson suburbs — and what it means for prices.",
       "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
-      "content": "<p>The 2026 Hendersonville real estate market presents unique opportunities for sellers who prepare correctly. With interest rates stabilizing and inventory still relatively tight, well-presented homes are commanding premium prices — but buyers are more discerning than they were in 2022.</p><h2>Price It Right From Day One</h2><p>The single biggest mistake sellers make is overpricing. Homes priced correctly from day one sell 40% faster and closer to asking price than those that require price reductions. A data-driven CMA from a local REALTOR® who knows Hendersonville's micro-markets is essential.</p>"
+      "content": "<p>For years, Three Way was 'that stretch of Highway 45 you pass on the way to Jackson.' Not anymore. It's now one of the fastest-growing areas in West Tennessee, and Medina's schools are pulling families from three counties.</p><h2>What's Driving the Boom?</h2><p>Three things: schools, space, and safety. Medina's school system is among the best in West Tennessee. Both areas offer bigger lots than in-town Jackson. And the small-town feel is exactly what families leaving Memphis want.</p>"
     },
     {
-      "id": "first-time-buyer-roadmap",
-      "title": "First-Time Homebuyer's Roadmap to Hendersonville",
-      "date": "June 10, 2026",
+      "id": "first-time-buyer-jackson",
+      "title": "First-Time Homebuyer's Guide to Jackson & Madison County",
+      "date": "July 10, 2026",
       "category": "Buying",
       "readTime": "7 min read",
-      "excerpt": "Your step-by-step guide to buying your first home in Hendersonville — from pre-approval to closing day.",
+      "excerpt": "Your step-by-step guide to buying your first home in Jackson, Medina, or Three Way — from pre-approval to closing day.",
       "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
-      "content": "<p>Buying your first home is exciting — and a little overwhelming. This roadmap walks you through every step of the process in Hendersonville, with tips specific to our local market.</p><h2>Step 1: Get Pre-Approved (Don't Skip This)</h2><p>In Hendersonville's competitive market, you need a pre-approval letter before you start touring homes. Many sellers won't even consider an offer without one. Jeff works with several trusted local lenders who can get you pre-approved quickly — often within 24 hours.</p>"
+      "content": "<p>Buying your first home in West Tennessee is more affordable than almost anywhere in the country — but the process is the same. Here's your roadmap to homeownership in Madison County.</p><h2>Step 1: Get Pre-Approved</h2><p>In this market, you can't tour without a pre-approval letter. I work with several trusted local lenders who can get you pre-approved quickly. A local lender also strengthens your offer — listing agents know and trust them.</p>"
     },
     {
-      "id": "lake-living-guide",
-      "title": "Lake Living: What to Know Before Buying on Old Hickory Lake",
-      "date": "May 28, 2026",
-      "category": "Lifestyle",
-      "readTime": "6 min read",
-      "excerpt": "Dreaming of waterfront living? Here's what you need to know about buying a home on Old Hickory Lake — from TVA regulations to dock permits.",
-      "image": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80",
-      "content": "<p>Old Hickory Lake offers some of the most desirable waterfront real estate in Middle Tennessee. But buying a lake home comes with unique considerations that don't apply to traditional properties.</p><h2>TVA Regulations</h2><p>Because Old Hickory Lake is managed by the Tennessee Valley Authority, waterfront properties are subject to TVA regulations regarding dock construction, shoreline modification, and flood zones. Understanding these before you buy can save you from expensive surprises.</p>"
-    },
-    {
-      "id": "relocation-expertise",
-      "title": "Relocating to Middle Tennessee: A Guide for Out-of-State Buyers",
-      "date": "May 15, 2026",
-      "category": "Relocation",
+      "id": "west-tn-value",
+      "title": "West Tennessee's Hidden Value: Why Jackson Beats the Big Cities",
+      "date": "June 25, 2026",
+      "category": "Neighborhoods",
       "readTime": "5 min read",
-      "excerpt": "Moving to Tennessee from out of state? Here's your guide to navigating the Middle Tennessee real estate market from afar.",
-      "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80",
-      "content": "<p>Whether you're relocating from across the country or just across town, Jeff's relocation expertise — honed by living in seven different states — means he knows exactly what matters during a move. He'll help you find the right neighborhood, connect you with trusted local lenders, and make your transition seamless.</p>"
+      "excerpt": "While everyone chases Nashville and Memphis prices, smart buyers are discovering the value in Jackson. Here's what you should know.",
+      "image": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80",
+      "content": "<p>There's a pattern I've seen repeat across Tennessee: people get priced out of Nashville, then Memphis, then discover the mid-size cities in between. Jackson is in that sweet spot right now.</p><h2>What You Get Here</h2><p>The same house that costs $600K near Nashville runs $300K in Jackson — with top schools, a major medical district, and three colleges. Prices are 40-50% below comparable markets.</p>"
+    },
+    {
+      "id": "selling-in-madison",
+      "title": "Selling Your Home in Madison County: 2026 Market Guide",
+      "date": "June 8, 2026",
+      "category": "Selling",
+      "readTime": "6 min read",
+      "excerpt": "The market has shifted — here's how to position your Madison County home to sell fast and for top dollar.",
+      "image": "https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=800&q=80",
+      "content": "<p>Madison County's real estate market in 2026 is steady and strong — but buyers are more selective than the frenzy years. Pricing correctly from day one is the single most important factor in a successful sale.</p><h2>Know Your Competition</h2><p>New construction in Three Way and Medina is your biggest competition. Builders are offering incentives — rate buy-downs, upgraded finishes, closing cost contributions. To compete, your home needs to be priced realistically and presented immaculately.</p>"
     }
   ]
 }

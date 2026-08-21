@@ -30,6 +30,7 @@ const c = config; // shorthand
 const replacements = [
   ['{{AGENT_FULL_NAME}}',        c.agent.fullName],
   ['{{AGENT_FIRST_NAME}}',       c.agent.firstName],
+  ['{{HEADSHOT}}',               c.agent.headshot],
   ['{{INITIALS}}',               c.agent.initials],
   ['{{EMAIL_ADDRESS}}',          c.agent.email],
   ['{{PHONE_DISPLAY}}',          c.agent.phone.display],

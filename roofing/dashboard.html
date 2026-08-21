@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard | Jackson Roofing Co.</title>
+    <meta name="robots" content="noindex">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1628;
+            --navy-light: #132440;
+            --red: #c0392b;
+            --red-light: #e74c3c;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-500: #6b7280;
+            --gray-700: #374151;
+            --radius: 12px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--gray-50); color: var(--gray-700); line-height: 1.6; }
+        a { color: inherit; text-decoration: none; }
+
+        .topbar {
+            background: var(--navy);
+            color: var(--white);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .topbar h1 { font-size: 1.3rem; font-weight: 800; }
+        .topbar .sub { font-size: 0.8rem; opacity: 0.7; }
+        .topbar a { background: var(--red); color: white; padding: 8px 16px; border-radius: 50px; font-weight: 600; font-size: 0.85rem; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
+
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 32px; }
+        .card {
+            background: var(--white); border: 1px solid var(--gray-200);
+            border-radius: var(--radius); padding: 24px; text-align: center;
+        }
+        .card .num { font-size: 2.2rem; font-weight: 900; color: var(--navy); }
+        .card .num.red { color: var(--red); }
+        .card .lbl { font-size: 0.85rem; color: var(--gray-500); margin-top: 4px; }
+
+        .panel {
+            background: var(--white); border: 1px solid var(--gray-200);
+            border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+        }
+        .panel h2 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { text-align: left; color: var(--gray-500); font-weight: 600; padding: 8px 0; border-bottom: 1px solid var(--gray-200); }
+        td { padding: 8px 0; border-bottom: 1px solid var(--gray-100); }
+
+        .note {
+            background: #fff8e6; border: 1px solid #f0e0b0; border-radius: var(--radius);
+            padding: 20px; font-size: 0.9rem; color: #8a6d1a;
+        }
+        .note strong { color: #6b4f0a; }
+        .empty { color: var(--gray-500); font-style: italic; padding: 20px 0; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div>
+            <h1>🏠 Jackson Roofing Co. — Analytics</h1>
+            <div class="sub">Lead & visitor tracking · updated live</div>
+        </div>
+        <a href="index.html">← Back to Site</a>
+    </div>
+
+    <div class="container">
+        <!-- KPI cards -->
+        <div class="cards">
+            <div class="card">
+                <div class="num" id="kpiViews">0</div>
+                <div class="lbl">Total Page Views</div>
+            </div>
+            <div class="card">
+                <div class="num red" id="kpiLeads">0</div>
+                <div class="lbl">Leads Captured</div>
+            </div>
+            <div class="card">
+                <div class="num" id="kpiToday">0</div>
+                <div class="lbl">Views Today</div>
+            </div>
+            <div class="card">
+                <div class="num" id="kpiDays">0</div>
+                <div class="lbl">Days Tracked</div>
+            </div>
+        </div>
+
+        <!-- Daily views -->
+        <div class="panel">
+            <h2>📈 Daily Page Views</h2>
+            <div id="dailyViews"></div>
+        </div>
+
+        <!-- Leads -->
+        <div class="panel">
+            <h2>📞 Leads by Source</h2>
+            <div id="leadSources"></div>
+        </div>
+
+        <!-- GA note -->
+        <div class="note">
+            <strong>ℹ️ About this dashboard</strong><br>
+            These stats track activity on <em>this device</em> (stored locally). To see <strong>all visitor data</strong> across every device, connect a free Google Analytics (GA4) account — it takes about 5 minutes. Once you have your GA4 Measurement ID, paste it into <code>js/analytics.js</code> (the <code>gaId</code> field) and all traffic will be tracked globally.
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var KEY = 'jackson-roofing-analytics';
+            var state = {};
+            try {
+                state = JSON.parse(localStorage.getItem(KEY)) || {};
+            } catch (e) {}
+
+            var pageviews = state.pageviews || {};
+            var events = state.events || {};
+            var leads = state.leads || 0;
+
+            // KPIs
+            var totalViews = Object.values(pageviews).reduce(function (a, b) { return a + b; }, 0);
+            var todayKey = new Date().toISOString().slice(0, 10);
+            var viewsToday = pageviews[todayKey] || 0;
+            var days = Object.keys(pageviews).length;
+
+            document.getElementById('kpiViews').textContent = totalViews;
+            document.getElementById('kpiLeads').textContent = leads;
+            document.getElementById('kpiToday').textContent = viewsToday;
+            document.getElementById('kpiDays').textContent = days;
+
+            // Daily views table
+            var dailyEl = document.getElementById('dailyViews');
+            var daysSorted = Object.keys(pageviews).sort().reverse();
+            if (daysSorted.length === 0) {
+                dailyEl.innerHTML = '<div class="empty">No visits tracked yet. Visit the site pages to start tracking.</div>';
+            } else {
+                var html = '<table><thead><tr><th>Date</th><th>Page Views</th></tr></thead><tbody>';
+                daysSorted.slice(0, 30).forEach(function (d) {
+                    html += '<tr><td>' + d + '</td><td>' + pageviews[d] + '</td></tr>';
+                });
+                html += '</tbody></table>';
+                dailyEl.innerHTML = html;
+            }
+
+            // Leads by source
+            var leadEl = document.getElementById('leadSources');
+            var sources = {};
+            Object.keys(events).forEach(function (k) {
+                if (k.indexOf('lead:') === 0) {
+                    var parts = k.split(':');
+                    var source = parts[1] || 'unknown';
+                    sources[source] = (sources[source] || 0) + events[k];
+                }
+            });
+            var sourceKeys = Object.keys(sources);
+            if (sourceKeys.length === 0) {
+                leadEl.innerHTML = '<div class="empty">No leads captured yet. Leads from the quote form, contact form, and chatbot will appear here.</div>';
+            } else {
+                var shtml = '<table><thead><tr><th>Source</th><th>Leads</th></tr></thead><tbody>';
+                sourceKeys.forEach(function (s) {
+                    shtml += '<tr><td>' + s + '</td><td>' + sources[s] + '</td></tr>';
+                });
+                shtml += '</tbody></table>';
+                leadEl.innerHTML = shtml;
+            }
+        })();
+    </script>
+</body>
+</html>

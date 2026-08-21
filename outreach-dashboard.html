@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentSites · Outreach Dashboard</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1a2233;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --gold: #b45309;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(16,24,40,.08), 0 1px 2px rgba(16,24,40,.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .topbar h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+  .topbar .sub { color: var(--muted); font-size: .9rem; margin-top: 2px; }
+  .topbar .actions { display: flex; gap: 8px; }
+  button {
+    font: inherit;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    color: var(--text);
+    font-size: .88rem;
+    transition: background .15s, border-color .15s;
+  }
+  button:hover { background: #f3f4f6; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: #1d4ed8; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .stat .num { font-size: 1.7rem; font-weight: 700; letter-spacing: -.02em; }
+  .stat .lbl { color: var(--muted); font-size: .82rem; }
+  .stat.hot .num { color: var(--red); }
+  .stat.due .num { color: var(--amber); }
+  .stat.replies .num { color: var(--green); }
+  .stat.accent .num { color: var(--accent); }
+  .stat.clickable { cursor: pointer; transition: box-shadow .15s, border-color .15s, transform .15s; }
+  .stat.clickable:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(16,24,40,.12); transform: translateY(-1px); }
+  .stat.clickable.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: .82rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .tab .tcount {
+    font-size: .74rem;
+    font-weight: 700;
+    background: #eceef1;
+    border-radius: 999px;
+    padding: 1px 8px;
+    color: var(--muted);
+  }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab.active .tcount { background: rgba(255,255,255,.25); color: #fff; }
+
+  h2.section {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 26px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2.section .count {
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: #eceef1;
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+
+  .lead {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lead .main { min-width: 0; }
+  .lead .name { font-weight: 650; font-size: .98rem; }
+  .lead .meta { color: var(--muted); font-size: .84rem; margin-top: 2px; }
+  .lead .note { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+  .badge {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .badge.cat { background: var(--accent-soft); color: var(--accent); }
+  .badge.hot { background: var(--red-soft); color: var(--red); }
+  .badge.due { background: var(--amber-soft); color: var(--amber); }
+  .badge.reply { background: var(--green-soft); color: var(--green); }
+  .badge.chan { background: #f5f3ff; color: #6d28d9; }
+  .badge.bare { background: var(--amber-soft); color: var(--amber); }
+  .badge.sitefull { background: #f3f4f6; color: var(--muted); }
+  .lead .side { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; flex-shrink: 0; }
+  .lead .side button { font-size: .8rem; padding: 6px 11px; white-space: nowrap; }
+  .editrow { display: flex; gap: 6px; align-items: center; }
+  .status-sel {
+    font: inherit;
+    font-size: .8rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 8px;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    max-width: 130px;
+  }
+  .note-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 8px;
+    padding: 5px 8px;
+    cursor: pointer;
+    font-size: .8rem;
+  }
+  .note-btn:hover { background: #f3f4f6; }
+
+  .empty {
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .hint { color: var(--muted); font-size: .82rem; margin: -14px 0 20px; }
+  .cat-group { margin-bottom: 4px; }
+  .cat-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 650;
+    font-size: .92rem;
+    margin-bottom: 6px;
+    user-select: none;
+  }
+  .cat-head:hover { background: #f3f4f6; }
+  .cat-head .chev { display: inline-block; transition: transform .15s; font-size: .7rem; color: var(--muted); }
+  .cat-head.open .chev { transform: rotate(90deg); }
+  .cat-head .count {
+    margin-left: auto;
+    background: #eceef1;
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: .74rem;
+    color: var(--muted);
+  }
+  .cat-body { padding-left: 4px; }
+
+  .task { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; box-shadow: var(--shadow); }
+  .task input[type=checkbox] { width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; accent-color: var(--accent); }
+  .task .task-name { font-weight: 650; font-size: .92rem; }
+  .task .task-meta { color: var(--muted); font-size: .78rem; }
+  .task .task-actions { margin-left: auto; display: flex; gap: 6px; flex-shrink: 0; }
+  .task .task-actions button { font-size: .78rem; padding: 5px 10px; white-space: nowrap; }
+  .task.done { opacity: .55; }
+  .task.done .task-name { text-decoration: line-through; }
+  .task-label { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin: 14px 0 8px; }
+  .task-label:first-child { margin-top: 0; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: .88rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s;
+  }
+  .toast.show { opacity: 1; }
+  .foot { color: var(--muted); font-size: .82rem; margin-top: 30px; text-align: center; }
+  .foot code { background: #eceef1; padding: 1px 6px; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div>
+      <h1>AgentSites · Outreach</h1>
+      <div class="sub" id="today-line">—</div>
+    </div>
+    <div class="actions">
+      <button id="refresh">↻ Refresh</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="filters" id="filters"></div>
+  <div class="hint">💡 Pick a channel tab (DM / email / call), click a stat to filter, a category below to expand its leads, or a chip to narrow categories.</div>
+
+  <div class="todaypanel">
+    <h2 class="section">📋 Today's plan <span class="count" id="today-count">0</span></h2>
+    <div class="hint" id="today-sub"></div>
+    <div id="today"></div>
+  </div>
+
+  <h2 class="section">⏰ Follow-ups due <span class="count" id="due-count">0</span></h2>
+  <div id="due"></div>
+
+  <h2 class="section">🆕 Next up <span class="count" id="next-count">0</span></h2>
+  <div id="next"></div>
+
+  <h2 class="section">📤 In progress <span class="count" id="progress-count">0</span></h2>
+  <div id="progress"></div>
+
+  <h2 class="section">🏁 Closed (won / lost) <span class="count" id="closed-count">0</span></h2>
+  <div id="closed"></div>
+
+  <div class="foot">
+    Start the server with <code>node outreach-server.js</code>, then open <code>http://localhost:8080/outreach-dashboard.html</code>.<br>
+    Changes you make here (status, notes) save straight to <code>outreach-tracker.csv</code>.
+  </div>
+
+  <div class="toast" id="toast">Copied ✓</div>
+
+<script>
+let DATA = [];
+let FILTER = 'All';
+let STATUSFILTER = 'all';
+let CHANNEL = 'All';
+let OPEN = new Set(); // category sections the user expanded
+
+const $ = id => document.getElementById(id);
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"') { if (text[i+1] === '"') { field += '"'; i++; } else inQ = false; }
+      else field += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (c !== '\r') field += c;
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function load() {
+  fetch('/api/leads', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(leads => {
+      DATA = leads.map(l => ({
+        date: l.date || '',
+        name: l.name || '',
+        category: l.category || '',
+        company: l.company || '',
+        city: l.city || '',
+        platform: l.platform || '',
+        score: l.score || '',
+        response: l.response || '',
+        nextStep: l.nextStep || '',
+        notes: l.notes || '',
+        status: l.status || ''
+      }));
+      render();
+      $('today-line').textContent = 'Today: ' + new Date().toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' }) + ' · ' + DATA.length + ' leads';
+    })
+    .catch(() => {
+      $('stats').innerHTML = '';
+      $('due').innerHTML = '';
+      $('next').innerHTML = `<div class="empty">Couldn't reach the server.<br><br>Start it with <code>node outreach-server.js</code>, then open <code>http://localhost:8080/outreach-dashboard.html</code></div>`;
+      $('progress').innerHTML = '';
+      $('closed').innerHTML = '';
+      $('filters').innerHTML = '';
+      $('tabs').innerHTML = '';
+    });
+}
+
+const todayStr = new Date().toISOString().slice(0,10);
+const SKIP_KEY = 'outreachSkip_' + todayStr;
+function skippedToday() {
+  try { return new Set(JSON.parse(localStorage.getItem(SKIP_KEY) || '[]')); }
+  catch (e) { return new Set(); }
+}
+function skipLead(name) {
+  const s = skippedToday();
+  s.add(name);
+  localStorage.setItem(SKIP_KEY, JSON.stringify([...s]));
+}
+function unskipAll() {
+  localStorage.removeItem(SKIP_KEY);
+}
+
+// Outreach funnel — statuses a lead moves through.
+const STATUSES = [
+  { id: '', label: 'New' },
+  { id: 'contacted', label: 'Contacted' },
+  { id: 'replied', label: 'Replied' },
+  { id: 'meeting', label: 'Meeting' },
+  { id: 'signed', label: 'Signed' },
+  { id: 'won', label: 'Won 🎉' },
+  { id: 'lost', label: 'Lost' },
+];
+const STATUS_LABEL = Object.fromEntries(STATUSES.map(s => [s.id, s.label]));
+const CLOSED = ['won', 'lost'];
+
+function isDue(d) {
+  const m = (d.nextStep || '').match(/Follow\s*up\s+(\d{4}-\d{2}-\d{2})/i);
+  return m && m[1] <= todayStr && !d.response && !CLOSED.includes(d.status);
+}
+function isFresh(d) { return !d.status && !d.platform && !d.response && !d.nextStep; }
+function isClosed(d) { return CLOSED.includes(d.status); }
+function isProgress(d) { return !isFresh(d) && !isClosed(d); }
+
+function sortFresh(a, b) {
+  const sa = a.score === '' ? 99 : parseInt(a.score, 10);
+  const sb = b.score === '' ? 99 : parseInt(b.score, 10);
+  return sa - sb;
+}
+
+function channelOf(d) {
+  const platform = (d.platform || '').toLowerCase();
+  if (/instagram|facebook|\bdm\b/i.test(platform)) return 'DM';
+  const n = d.notes || '';
+  if (/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(n)) return 'Email';
+  if (/\(\d{3}\)|\d{3}-\d{3}/.test(n)) return 'Call';
+  return 'DM';
+}
+
+// Site quality, from notes. 'none' / 'bare' / 'full' / '' (unknown).
+function siteQualityOf(d) {
+  const n = d.notes || '';
+  const m = n.match(/site:\s*(none|bare|full)/i);
+  if (m) return m[1].toLowerCase();
+  if (/no website/i.test(n) || d.score === '0') return 'none';
+  return '';
+}
+
+// Which social platform a DM lead was found on, from their notes.
+function socialPlatformOf(d) {
+  const n = (d.notes || '').toLowerCase();
+  if (n.includes('nextdoor')) return 'Nextdoor';
+  if (n.includes('facebook')) return 'Facebook';
+  if (n.includes('yelp')) return 'Yelp';
+  if (n.includes('bbb')) return 'BBB';
+  if (n.includes('angi')) return 'Angi';
+  if (n.includes('networx')) return 'Networx';
+  if (n.includes('chamber')) return 'Chamber';
+  return '';
+}
+
+function channelLabel(d) {
+  const ch = channelOf(d);
+  if (ch === 'Email') return '✉️ email';
+  if (ch === 'Call') return '📞 call';
+  const sp = socialPlatformOf(d);
+  return sp ? `📱 ${sp}` : '📱 DM';
+}
+const CHANNELS = [
+  { id: 'All', label: 'All' },
+  { id: 'DM', label: '📱 DM' },
+  { id: 'Email', label: '✉️ Email' },
+  { id: 'Call', label: '📞 Call' },
+];
+
+const CAT_NOUN = {
+  roofing: 'roofer',
+  plumbing: 'plumber',
+  hvac: 'heating and cooling tech',
+  concrete: 'concrete contractor',
+  fencing: 'fence builder',
+  'tree service': 'tree service',
+  landscaping: 'landscaper',
+  painting: 'painter',
+  'pressure washing': 'pressure washer',
+  handyman: 'handyman',
+  'pest control': 'pest control service',
+  realtor: 'agent',
+};
+
+function personalLine(d) {
+  const n = (d.notes || '').toLowerCase();
+  const name = d.company || d.name;
+  if (d.category === 'Realtor') {
+    if (n.includes('46 reviews') || n.includes('46 five')) return 'Congrats on 46 five-star Zillow reviews — that\'s hard to earn';
+    if (n.includes('broker/owner')) {
+      const co = (d.company || '').replace(/\bLLC\b\.?/gi, '').replace(/\s+/g, ' ').trim() || 'your brokerage';
+      return `Congrats on building ${co}`;
+    }
+    if (n.includes('top-ranked')) return 'Congrats on being one of Jackson\'s top-ranked agents';
+    if (n.includes('crossville')) return 'I saw you\'re with Third Tennessee Realty';
+    if (n.includes('zillow')) return 'I found your profile on Zillow';
+    return 'I came across you while looking at Jackson agents';
+  }
+  // Real facts from our research — never invent a specific.
+  if (n.includes('father-son')) return 'I saw you\'re a father-son team — people really trust that';
+  if (n.includes('free estimate')) return 'I noticed you offer free estimates — smart way to win homeowners';
+  if (n.includes('stamped') || n.includes('slab') || n.includes('driveway')) return 'I saw on Facebook you do stamped concrete and driveways';
+  if (n.includes('north jackson')) return 'I saw you\'re up in North Jackson';
+  if (n.includes('nextdoor')) return 'I saw you recommended on Nextdoor';
+  if (n.includes('facebook')) return 'I found you on Facebook';
+  if (n.includes('yelp')) return 'I found you on Yelp';
+  if (n.includes('bbb')) return 'I found your BBB listing';
+  if (n.includes('angi')) return 'I found you on Angi';
+  if (n.includes('chamber')) return 'I saw you in the Jackson Chamber directory';
+  if (n.includes('networx')) return 'I found you on Networx';
+  const cats = {
+    'roofing': "I came across you while looking at Jackson roofers",
+    'hvac': "You've got to be staying busy in this Tennessee heat",
+    'plumbing': "I came across you while looking at Jackson plumbers",
+    'concrete': "I came across you while looking at Jackson concrete contractors",
+    'fencing': "I came across you while looking at Jackson fence builders",
+    'tree service': "Every storm has people calling you",
+    'landscaping': "I came across you while looking at Jackson landscapers",
+    'painting': "I came across you while looking at Jackson painters",
+    'pressure washing': "I came across you while looking at Jackson pressure washers",
+    'handyman': "Everyone needs a reliable handyman",
+    'pest control': "People always ask for a local guy over the chains",
+  };
+  return cats[(d.category || '').toLowerCase()] || `I've seen ${name} around Jackson`;
+}
+
+function dmText(d) {
+  const demo = d.category === 'Realtor'
+    ? 'https://jackson-realtor-demo.pages.dev'
+    : 'https://jackson-roofing-demo.pages.dev';
+  const name = d.company || d.name;
+  const line = personalLine(d);
+  if (d.category === 'Realtor') {
+    const opener = line.replace(/^\w/, c => (c === 'I' ? c : c.toLowerCase()));
+    return `Hey ${d.name.split(' ')[0]} — ${opener}!\n\nI build websites for local agents, and I put together a sample of exactly what a Jackson agent's site could look like: ${demo}\n\nIt has a 24/7 AI chatbot that captures buyer and seller leads, neighborhood guides, and a mortgage calculator.\n\nFlat fee, no monthly hosting, you own it. If you'd like, I'm happy to walk you through it — no pressure either way.`;
+  }
+  const cat = d.category.toLowerCase();
+  const noun = CAT_NOUN[cat] || cat;
+  const demoLine = cat === 'roofing'
+    ? `Here's a sample roofing site I built: ${demo}`
+    : `Here's a sample roofing site I built (same idea, different trade): ${demo}`;
+  const sq = siteQualityOf(d);
+  let gap;
+  if (sq === 'bare') gap = `your site is basically just a starter page with your contact info — no way to show off your work or capture leads`;
+  else if (sq === 'full') gap = `your site works, but it doesn't answer the 8pm call or capture the lead before they move on`;
+  else gap = `there's no site for them to find you on`;
+  return `Hey! ${line}.\n\nI build simple websites for local ${cat} companies — most people find a ${noun} on Google at 8pm. Right now, ${gap}.\n\n${demoLine}\n\nFlat fee, no monthly hosting, you own it. No pressure! 🔧`;
+}
+function nudgeText(d) {
+  if (channelOf(d) === 'Email') {
+    return [
+      `Subject: Quick follow-up`,
+      ``,
+      `Hi ${d.name.split(' ')[0]},`,
+      ``,
+      `Just floating this back to the top of your inbox in case it got buried — no pressure at all. Happy to send the demo link or jump on a quick call if that's easier.`,
+      ``,
+      `Thanks,`,
+      `[Your name]`,
+      `AgentSites`,
+    ].join('\n');
+  }
+  if (channelOf(d) === 'Call') {
+    return `Just giving you a quick follow-up call to see if you had a chance to think about the website idea — no pressure!`;
+  }
+  return 'hey, did you get a chance to check that site out? 👀';
+}
+
+function emailText(d) {
+  const demo = d.category === 'Realtor' ? 'https://jackson-realtor-demo.pages.dev' : 'https://jackson-roofing-demo.pages.dev';
+  const first = d.name.split(' ')[0];
+  const line = personalLine(d);
+  const cat = (d.category || '').toLowerCase();
+  const noun = CAT_NOUN[cat] || cat;
+
+  if (d.category === 'Realtor') {
+    return [
+      `Subject: Quick idea for your listings`,
+      ``,
+      `Hi ${first},`,
+      ``,
+      `${line}!`,
+      ``,
+      `I build websites for local agents, and I put together a sample of exactly what a Jackson agent's site could look like — I thought you'd find it useful:`,
+      demo,
+      ``,
+      `It includes an AI chatbot that answers buyer and seller questions 24/7 and sends every lead straight to your inbox, neighborhood guides, and a mortgage calculator — the tools that turn a curious visitor into a conversation with you.`,
+      ``,
+      `Flat fee, no monthly hosting, and you own it. Delivered in a few days. If you'd like, I can build yours next — no pressure either way.`,
+      ``,
+      `Thanks,`,
+      `[Your name]`,
+      `AgentSites`,
+    ].join('\n');
+  }
+
+  const sq = siteQualityOf(d);
+  const hasSite = sq === 'full' || sq === 'bare' || (d.notes || '').toLowerCase().includes('http');
+  const subject = hasSite
+    ? `A small way to catch the after-hours ${cat} calls you're missing`
+    : `${d.company || d.name} isn't showing up on Google`;
+  const gap = hasSite
+    ? `Yours works, but here's the gap I keep seeing: when someone needs a ${noun} at 8pm and Googles one, they want an answer right then. A site that just lists your info can't answer them — and by morning they've called two competitors.`
+    : `I was looking for a ${noun} in Jackson and couldn't find a website for ${d.company || d.name} — which means every homeowner searching tonight is calling someone else.`;
+
+  return [
+    `Subject: ${subject}`,
+    ``,
+    `Hi ${first},`,
+    ``,
+    `${line}.`,
+    ``,
+    `I build websites for local home-service companies. ${gap}`,
+    ``,
+    `Here's a sample site that fixes exactly this:`,
+    demo,
+    ``,
+    `It has an AI chatbot that answers questions 24/7 and sends every lead straight to your inbox, plus a quote form that emails you directly.`,
+    ``,
+    `Flat fee, no monthly hosting, and you own everything. If you'd like, I can walk you through it on a quick call this week — no pressure either way.`,
+    ``,
+    `Thanks,`,
+    `[Your name]`,
+    `AgentSites`,
+  ].join('\n');
+}
+
+function callScript(d) {
+  const first = d.name.split(' ')[0];
+  const line = personalLine(d);
+  const demo = d.category === 'Realtor' ? 'https://jackson-realtor-demo.pages.dev' : 'https://jackson-roofing-demo.pages.dev';
+  const title = `📞 CALL GUIDE — ${d.name}${d.company && d.company !== d.name ? ' (' + d.company + ')' : ''}`;
+
+  if (d.category === 'Realtor') {
+    return [
+      title,
+      ``,
+      `BEFORE YOU DIAL`,
+      `• Weekday, 10am–4pm. Never Monday morning, never Saturday.`,
+      `• Pull up their Zillow / brokerage profile so you can reference it live.`,
+      `• Have this open in a tab: ${demo}`,
+      ``,
+      `OPENING (smile — they hear it)`,
+      `Hi, is this ${first}? My name is [you] — I'm a student in Jackson building websites for local agents. Do you have 30 seconds?`,
+      ``,
+      `HOOK (one true thing)`,
+      `${line}.`,
+      ``,
+      `THE PITCH (3 sentences max)`,
+      `I put together a sample of exactly what a Jackson agent's site could look like — a 24/7 AI chatbot that captures buyer and seller leads, neighborhood guides, and a mortgage calculator. You own it, flat fee, no monthly hosting. Want me to send you the link?`,
+      ``,
+      `IF THEY SAY NO`,
+      `No problem — can I send you the sample anyway, so you have it if it ever comes up?`,
+      ``,
+      `CLOSE (if warm)`,
+      `What's a good email to send that to? Then send the email follow-up.`,
+      ``,
+      `Keep it under 2 minutes. Thank them for their time no matter what.`,
+    ].join('\n');
+  }
+
+  const cat = (d.category || '').toLowerCase();
+  const noun = CAT_NOUN[cat] || cat;
+  const biz = d.company && d.company !== d.name ? d.company : d.name;
+  const sq = siteQualityOf(d);
+  const gap = sq === 'bare'
+    ? `your site is basically a starter page with your contact info — no way to show off your work or capture leads`
+    : sq === 'full'
+      ? `your site works, but it doesn't answer the 8pm call or capture the lead before they move on`
+      : `there's no site for ${biz} to show up`;
+  return [
+    title,
+    ``,
+    `BEFORE YOU DIAL`,
+    `• Weekday, 10am–4pm. Never Monday morning, never Saturday.`,
+    `• Pull up their page so you can reference it live.`,
+    `• Have this open in a tab: ${demo}`,
+    ``,
+    `OPENING (smile — they hear it)`,
+    `Hi, is this ${first}? My name is [you] — I'm a student in Jackson building websites for local businesses. Do you have 30 seconds?`,
+    ``,
+    `HOOK (one true thing)`,
+    `${line}.`,
+    ``,
+    `THE PITCH (3 sentences max)`,
+    `Most people find their ${noun} on Google at 8pm, and right now ${gap}. I build a simple one — an AI chatbot that answers questions and captures leads 24/7, plus a quote form that emails you directly. Flat fee, no monthly hosting, you own it.`,
+    ``,
+    `IF THEY SAY NO`,
+    `No problem — can I send you a sample, so you have it if it ever comes up?`,
+    ``,
+    `CLOSE (if warm)`,
+    `What's a good email to send that to? Then send the email follow-up.`,
+    ``,
+    `Keep it under 2 minutes. Thank them for their time no matter what.`,
+  ].join('\n');
+}
+
+function copy(text) {
+  navigator.clipboard.writeText(text).then(() => toast('Copied ✓'));
+}
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+function badge(d) {
+  let b = `<span class="badge cat">${d.category || '?'}</span>`;
+  b += `<span class="badge chan">${channelLabel(d)}</span>`;
+  const sq = siteQualityOf(d);
+  if (sq === 'none') b += `<span class="badge hot">no website</span>`;
+  else if (sq === 'bare') b += `<span class="badge bare">bare site</span>`;
+  else if (sq === 'full') b += `<span class="badge sitefull">has site</span>`;
+  if (d.status === 'won') b += `<span class="badge reply">won 🎉</span>`;
+  else if (d.status === 'lost') b += `<span class="badge sent">lost</span>`;
+  else if (d.status === 'signed') b += `<span class="badge reply">signed</span>`;
+  else if (d.status === 'meeting') b += `<span class="badge reply">meeting</span>`;
+  else if (d.status === 'replied') b += `<span class="badge reply">replied</span>`;
+  else if (d.status === 'contacted') b += `<span class="badge sent">contacted</span>`;
+  else if (isDue(d)) b += `<span class="badge due">follow-up due</span>`;
+  return b;
+}
+
+function saveLead(name, patch) {
+  return fetch('/api/leads', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, ...patch })
+  }).then(r => {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  });
+}
+
+function statusBadge(d) {
+  return STATUS_LABEL[d.status] || STATUS_LABEL[''];
+}
+
+function leadCard(d, mode) {
+  const div = document.createElement('div');
+  div.className = 'lead';
+  const meta = [d.company && d.company !== d.name ? d.company : '', d.city].filter(Boolean).join(' · ');
+  const ch = channelOf(d);
+  let side = '';
+  if (mode === 'due') side = `<button data-copy="${d.name}|nudge">Copy nudge</button>`;
+  else if (mode === 'next') {
+    const label = ch === 'Email' ? 'Copy email' : ch === 'Call' ? 'Copy call script' : 'Copy DM';
+    side = `<button class="primary" data-copy="${d.name}|copy">${label}</button>`;
+  }
+  else if (mode === 'progress') side = d.response ? '' : `<button data-copy="${d.name}|nudge">Copy nudge</button>`;
+
+  const opts = STATUSES.map(s =>
+    `<option value="${s.id}" ${d.status === s.id ? 'selected' : ''}>${s.label}</option>`).join('');
+  div.innerHTML = `
+    <div class="main">
+      <div>${badge(d)}</div>
+      <div class="name">${d.name}</div>
+      ${meta ? `<div class="meta">${meta}</div>` : ''}
+      ${d.notes ? `<div class="note">${d.notes}</div>` : ''}
+      ${d.nextStep ? `<div class="note">next: ${d.nextStep}</div>` : ''}
+    </div>
+    <div class="side">
+      <div class="editrow">
+        <select class="status-sel" data-status="${d.name}" title="Update status">${opts}</select>
+        <button class="note-btn" data-edit="${d.name}" title="Edit notes">✏️</button>
+      </div>
+      ${side}
+    </div>`;
+
+  const sel = div.querySelector('.status-sel');
+  sel.addEventListener('change', () => {
+    const lead = DATA.find(x => x.name === sel.dataset.status);
+    if (!lead) return;
+    lead.status = sel.value;
+    // Contacted status implies platform if we know the channel.
+    if (sel.value === 'contacted' && !lead.platform) {
+      const c = channelOf(lead);
+      lead.platform = c === 'Email' ? 'Email' : c === 'Call' ? 'Phone' : 'Instagram DM';
+    }
+    if (CLOSED.includes(sel.value)) lead.nextStep = '';
+    saveLead(sel.dataset.status, { status: lead.status, platform: lead.platform, nextStep: lead.nextStep })
+      .then(render)
+      .catch(() => toast('Save failed — is the server running?'));
+  });
+
+  const noteBtn = div.querySelector('.note-btn');
+  noteBtn.addEventListener('click', () => {
+    const lead = DATA.find(x => x.name === noteBtn.dataset.edit);
+    if (!lead) return;
+    const v = prompt('Notes for ' + lead.name + ':', lead.notes || '');
+    if (v === null) return;
+    lead.notes = v.trim();
+    saveLead(noteBtn.dataset.edit, { notes: lead.notes })
+      .then(render)
+      .catch(() => toast('Save failed — is the server running?'));
+  });
+
+  div.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [nm, kind] = btn.dataset.copy.split('|');
+      const lead = DATA.find(x => x.name === nm);
+      if (!lead) return;
+      if (kind === 'nudge') copy(nudgeText(lead));
+      else {
+        const c = channelOf(lead);
+        copy(c === 'Email' ? emailText(lead) : c === 'Call' ? callScript(lead) : dmText(lead));
+      }
+    });
+  });
+  return div;
+}
+
+function render() {
+  const cats = ['All', ...new Set(DATA.map(d => d.category).filter(Boolean).sort())];
+  $('filters').innerHTML = cats.map(c =>
+    `<button class="chip ${c===FILTER?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  $('filters').querySelectorAll('.chip').forEach(ch =>
+    ch.addEventListener('click', () => { FILTER = ch.dataset.cat; render(); }));
+
+  // channel tabs
+  $('tabs').innerHTML = CHANNELS.map(c => {
+    const n = c.id === 'All' ? DATA.length : DATA.filter(d => channelOf(d) === c.id).length;
+    return `<button class="tab ${c.id===CHANNEL?'active':''}" data-chan="${c.id}">${c.label} <span class="tcount">${n}</span></button>`;
+  }).join('');
+  $('tabs').querySelectorAll('.tab').forEach(t =>
+    t.addEventListener('click', () => { CHANNEL = t.dataset.chan; render(); }));
+
+  let pool = DATA.filter(d => FILTER === 'All' || d.category === FILTER);
+  if (STATUSFILTER === 'noweb') pool = pool.filter(d => siteQualityOf(d) === 'none');
+  else if (STATUSFILTER === 'bare') pool = pool.filter(d => siteQualityOf(d) === 'bare');
+  else if (STATUSFILTER === 'contacted') pool = pool.filter(d => d.status === 'contacted');
+  else if (STATUSFILTER === 'replied') pool = pool.filter(d => ['replied','meeting','signed'].includes(d.status));
+  else if (STATUSFILTER === 'won') pool = pool.filter(d => d.status === 'won');
+  else if (STATUSFILTER === 'due') pool = pool.filter(isDue);
+  if (CHANNEL !== 'All') pool = pool.filter(d => channelOf(d) === CHANNEL);
+
+  const due = pool.filter(isDue);
+  const fresh = pool.filter(isFresh).sort(sortFresh);
+  const progress = pool.filter(isProgress);
+  const closed = pool.filter(isClosed);
+
+  // stats
+  const noWeb = DATA.filter(d => siteQualityOf(d) === 'none').length;
+  const bare = DATA.filter(d => siteQualityOf(d) === 'bare').length;
+  const contacted = DATA.filter(d => d.status && d.status !== 'won' && d.status !== 'lost').length;
+  const replied = DATA.filter(d => ['replied','meeting','signed'].includes(d.status)).length;
+  const won = DATA.filter(d => d.status === 'won').length;
+  const dueAll = DATA.filter(isDue).length;
+  $('stats').innerHTML = `
+    <div class="stat clickable accent ${STATUSFILTER==='all'?'sel':''}" data-stat="all"><div class="num">${DATA.length}</div><div class="lbl">Total leads</div></div>
+    <div class="stat clickable hot ${STATUSFILTER==='noweb'?'sel':''}" data-stat="noweb"><div class="num">${noWeb}</div><div class="lbl">No website (hottest)</div></div>
+    <div class="stat clickable ${STATUSFILTER==='bare'?'sel':''}" data-stat="bare"><div class="num">${bare}</div><div class="lbl">Bare site (opportunity)</div></div>
+    <div class="stat clickable ${STATUSFILTER==='contacted'?'sel':''}" data-stat="contacted"><div class="num">${contacted}</div><div class="lbl">Contacted</div></div>
+    <div class="stat clickable replies ${STATUSFILTER==='replied'?'sel':''}" data-stat="replied"><div class="num">${replied}</div><div class="lbl">Replied</div></div>
+    <div class="stat clickable ${STATUSFILTER==='won'?'sel':''}" data-stat="won"><div class="num">${won}</div><div class="lbl">Won 🎉</div></div>
+    <div class="stat clickable due ${STATUSFILTER==='due'?'sel':''}" data-stat="due"><div class="num">${dueAll}</div><div class="lbl">Follow-ups due</div></div>`;
+  $('stats').querySelectorAll('[data-stat]').forEach(el =>
+    el.addEventListener('click', () => { STATUSFILTER = el.dataset.stat; render(); }));
+
+  $('due-count').textContent = due.length;
+  $('next-count').textContent = fresh.length;
+  $('progress-count').textContent = progress.length;
+  $('closed-count').textContent = closed.length;
+
+  renderToday();
+
+  renderGrouped($('due'), due, 'due', 'due');
+  renderGrouped($('next'), fresh, 'next', 'next');
+  renderGrouped($('progress'), progress, 'progress', 'progress');
+  renderGrouped($('closed'), closed, 'closed', 'closed');
+}
+
+// Build today's actionable checklist. Two groups:
+//   1. Follow-ups due (nudge these now)
+//   2. New outreach targets (top 5 hottest uncontacted leads)
+// Checking a box persists the outcome and removes it from today's list.
+function renderToday() {
+  const el = $('today');
+  el.innerHTML = '';
+
+  const skipped = skippedToday();
+  const dueList = DATA.filter(isDue);
+  const targets = DATA.filter(isFresh).filter(d => !skipped.has(d.name)).sort(sortFresh).slice(0, 5);
+
+  const total = dueList.length + targets.length;
+
+  if (skipped.size) {
+    const undo = document.createElement('div');
+    undo.style.cssText = 'margin-bottom:8px;';
+    undo.innerHTML = `<button class="note-btn" data-undo>↩ Undo ${skipped.size} skip${skipped.size > 1 ? 's' : ''}</button>`;
+    undo.querySelector('[data-undo]').addEventListener('click', () => { unskipAll(); renderToday(); });
+    el.appendChild(undo);
+  }
+
+  $('today-count').textContent = total;
+  $('today-sub').textContent = (total || skipped.size)
+    ? `Due follow-ups: ${dueList.length} · New outreach targets: ${targets.length}${skipped.size ? ` · ${skipped.size} skipped today` : ''}`
+    : '';
+
+  if (!total) {
+    const msg = document.createElement('div');
+    msg.className = 'empty';
+    msg.textContent = skipped.size
+      ? 'Nothing else queued today — undo the skips above to bring leads back, or check back tomorrow.'
+      : 'All caught up 🎉 — nothing due and no outreach targets. Add leads or check back tomorrow.';
+    el.appendChild(msg);
+    return;
+  }
+
+  const makeTask = (d, kind) => {
+    const row = document.createElement('div');
+    row.className = 'task';
+    const ch = channelOf(d);
+    const chanLabel = channelLabel(d);
+    row.innerHTML = `
+      <input type="checkbox" title="Mark done">
+      <div style="min-width:0">
+        <div class="task-name">${d.name}</div>
+        <div class="task-meta">${d.category || '?'} · ${chanLabel}${d.city ? ' · ' + d.city : ''}</div>
+      </div>
+      <div class="task-actions">
+        <button class="primary" data-copy="${d.name}|${kind}">${kind === 'nudge' ? 'Copy nudge' : 'Copy'}</button>
+        ${kind === 'copy' ? `<button data-skip="${d.name}" title="Not today — swap in the next lead">↩ Skip</button>` : ''}
+      </div>`;
+
+    row.querySelector('input[type=checkbox]').addEventListener('change', e => {
+      const lead = DATA.find(x => x.name === d.name);
+      if (!lead) return;
+      if (kind === 'nudge') {
+        // Follow-up done: clear the due date so it leaves the due list.
+        lead.nextStep = '';
+        saveLead(d.name, { nextStep: '' })
+          .then(render)
+          .catch(() => toast('Save failed — is the server running?'));
+      } else {
+        // Marked as contacted: record platform + status.
+        lead.status = 'contacted';
+        if (!lead.platform) {
+          const c = channelOf(lead);
+          lead.platform = c === 'Email' ? 'Email' : c === 'Call' ? 'Phone' : 'Instagram DM';
+        }
+        saveLead(d.name, { status: 'contacted', platform: lead.platform })
+          .then(render)
+          .catch(() => toast('Save failed — is the server running?'));
+      }
+    });
+
+    const skipBtn = row.querySelector('[data-skip]');
+    if (skipBtn) skipBtn.addEventListener('click', () => {
+      skipLead(d.name);
+      renderToday();
+    });
+
+    row.querySelector('[data-copy]').addEventListener('click', () => {
+      const lead = DATA.find(x => x.name === d.name);
+      if (!lead) return;
+      if (kind === 'nudge') copy(nudgeText(lead));
+      else {
+        const c = channelOf(lead);
+        copy(c === 'Email' ? emailText(lead) : c === 'Call' ? callScript(lead) : dmText(lead));
+      }
+    });
+
+    return row;
+  };
+
+  if (dueList.length) {
+    const lbl = document.createElement('div');
+    lbl.className = 'task-label';
+    lbl.textContent = `⏰ Follow up (${dueList.length}) — send the nudge, then check off`;
+    el.appendChild(lbl);
+    dueList.forEach(d => el.appendChild(makeTask(d, 'nudge')));
+  }
+
+  if (targets.length) {
+    const lbl = document.createElement('div');
+    lbl.className = 'task-label';
+    lbl.textContent = `🎯 New outreach today (${targets.length}) — send a message, then check off`;
+    el.appendChild(lbl);
+    targets.forEach(d => el.appendChild(makeTask(d, 'copy')));
+  }
+}
+
+function renderGrouped(el, list, mode, key) {
+  el.innerHTML = '';
+  if (!list.length) {
+    el.innerHTML = key === 'due'
+      ? '<div class="empty">Nothing due today ✔</div>'
+      : key === 'next'
+        ? '<div class="empty">No uncontacted leads in this category.</div>'
+        : key === 'closed'
+          ? '<div class="empty">No won/lost leads yet.</div>'
+          : '<div class="empty">Nothing in progress yet.</div>';
+    return;
+  }
+  const groups = {};
+  list.forEach(d => { const c = d.category || 'Other'; (groups[c] = groups[c] || []).push(d); });
+  Object.keys(groups).sort().forEach(cat => {
+    const ck = key + '|' + cat;
+    const isOpen = key === 'due' || FILTER !== 'All' || OPEN.has(ck);
+    const group = document.createElement('div');
+    group.className = 'cat-group';
+    const head = document.createElement('div');
+    head.className = 'cat-head' + (isOpen ? ' open' : '');
+    head.innerHTML = `<span class="chev">▸</span><span>${cat}</span><span class="count">${groups[cat].length}</span>`;
+    head.addEventListener('click', () => {
+      OPEN.has(ck) ? OPEN.delete(ck) : OPEN.add(ck);
+      render();
+    });
+    const body = document.createElement('div');
+    body.className = 'cat-body';
+    body.style.display = isOpen ? 'block' : 'none';
+    groups[cat].forEach(d => body.appendChild(leadCard(d, mode)));
+    group.appendChild(head);
+    group.appendChild(body);
+    el.appendChild(group);
+  });
+}
+
+$('refresh').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>

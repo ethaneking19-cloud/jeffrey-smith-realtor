@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Sync — Setup Tutorial</title>
+<style>
+  :root {
+    --bg: #0f1523;
+    --panel: #1a2334;
+    --panel2: #222d44;
+    --ink: #eef2f9;
+    --muted: #9aa7bd;
+    --accent: #4f8cff;
+    --accent2: #37d39a;
+    --gold: #f4c152;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(1200px 700px at 20% -10%, #1d2a45 0%, var(--bg) 55%);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .player {
+    width: min(1080px, 100%);
+    background: var(--panel);
+    border: 1px solid #2a3556;
+    border-radius: 18px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    overflow: hidden;
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #2a3556;
+    font-size: 13px; color: var(--muted);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .live { background: #ff5f57; }
+  .rec { background: #febc2e; }
+  .autoplay {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 6px;
+    color: var(--accent2); font-weight: 600;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    min-height: 380px;
+  }
+  @media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
+  .copy {
+    padding: 34px 36px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .kicker {
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 10px;
+  }
+  .copy h1 { margin: 0 0 18px; font-size: 30px; line-height: 1.15; font-weight: 800; }
+  .copy h1 em { font-style: normal; color: var(--gold); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .steps li {
+    display: flex; gap: 10px; align-items: flex-start;
+    color: #cdd6e6; font-size: 15.5px; line-height: 1.45;
+  }
+  .steps li b { color: var(--ink); }
+  .num {
+    flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--panel2); color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .screen {
+    padding: 26px 30px 30px;
+    display: flex; flex-direction: column; justify-content: center;
+    border-left: 1px solid #2a3556;
+  }
+  @media (max-width: 760px) { .screen { border-left: 0; border-top: 1px solid #2a3556; } }
+  .window {
+    background: #ffffff; color: #1c2433; border-radius: 12px;
+    overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.45);
+  }
+  .titlebar {
+    display: flex; align-items: center; gap: 8px;
+    background: #eef1f6; padding: 9px 12px;
+  }
+  .tdot { width: 8px; height: 8px; border-radius: 50%; background: #d3d9e3; }
+  .url {
+    flex: 1; background: #fff; border: 1px solid #e1e6ee;
+    border-radius: 6px; font-size: 11px; color: #6b7689;
+    padding: 4px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .body { padding: 16px; }
+  .uirow {
+    border: 1px solid #e8ecf3; border-radius: 8px;
+    padding: 9px 12px; margin-bottom: 9px;
+    font-size: 13px; color: #4a5568; background: #fafbfd;
+  }
+  .uirow.hl {
+    background: #eef4ff; border: 2px solid var(--accent);
+    color: #12275a; font-weight: 700;
+    position: relative;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(79,140,255,.45); }
+    50% { box-shadow: 0 0 0 7px rgba(79,140,255,0); }
+  }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff;
+    border-radius: 6px; padding: 6px 12px; font-size: 12.5px; font-weight: 700;
+  }
+  .caption {
+    text-align: center; margin-top: 14px; font-size: 14px; color: var(--gold);
+    font-weight: 700;
+  }
+  .controls {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 20px; border-top: 1px solid #2a3556;
+  }
+  .pbtn {
+    background: var(--panel2); color: var(--ink); border: 1px solid #33406a;
+    border-radius: 10px; padding: 10px 16px; font-size: 15px; cursor: pointer;
+    font-weight: 700; transition: .15s;
+  }
+  .pbtn:hover { background: #2b3a5e; }
+  .counter { font-size: 13px; color: var(--muted); min-width: 60px; text-align: center; }
+  .bar {
+    flex: 1; height: 6px; background: #2a3556; border-radius: 3px; overflow: hidden;
+  }
+  .fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .hint { font-size: 11.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="player">
+    <div class="topbar">
+      <span class="dot live"></span>
+      <span class="dot rec"></span>
+      <span>Canvas → Google Calendar · Setup</span>
+      <span class="autoplay">▶ auto-playing</span>
+    </div>
+
+    <div class="stage">
+      <div class="copy">
+        <div class="kicker" id="kicker"></div>
+        <h1 id="title"></h1>
+        <ul class="steps" id="steps"></ul>
+      </div>
+      <div class="screen">
+        <div class="window">
+          <div class="titlebar">
+            <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+            <span class="url" id="url"></span>
+          </div>
+          <div class="body" id="screenbody"></div>
+        </div>
+        <div class="caption" id="caption"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="pbtn" id="prev" title="Previous (←)">←</button>
+      <button class="pbtn" id="play" title="Play/Pause (space)">⏸</button>
+      <button class="pbtn" id="next" title="Next (→)">→</button>
+      <span class="counter" id="counter">1 / 6</span>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+      <span class="hint">← → to navigate · space to pause</span>
+    </div>
+  </div>
+
+<script>
+const SLIDES = [
+  {
+    kicker: "Overview",
+    title: "Canvas due dates on <em>Google Calendar</em> — the easy way",
+    steps: ["No API tokens, no Google Cloud, no code", "One URL, subscribed once — then it auto-updates", "Works even when your school blocks API tokens"],
+    url: "school-sync",
+    body: [{t:"📚 6 courses"}, {t:"🗓️ Due dates → your calendar"}, {t:"🔁 Auto-refreshes"}],
+    highlight: null,
+    caption: "About 2 minutes, one time"
+  },
+  {
+    kicker: "Canvas · Step 1",
+    title: "Open the <em>Calendar</em> page",
+    steps: ["Log in to your school's Canvas", "Click <b>Calendar</b> in the left navigation", "Look at the right-hand sidebar"],
+    url: "canvas.instructure.com/calendar",
+    body: [{t:"🏠 Home"}, {t:"📅 Calendar", hl:true}, {t:"📚 Courses"}],
+    highlight: "Calendar",
+    caption: "👆 Click Calendar in the left nav"
+  },
+  {
+    kicker: "Canvas · Step 2",
+    title: "Copy your <em>Calendar Feed</em> URL",
+    steps: ["In the right sidebar, scroll to the bottom", "Click <b>Calendar Feed</b>", "Copy the URL it shows you"],
+    url: "canvas.instructure.com/calendar",
+    body: [{t:"Calendar Feed", hl:true}, {t:"…/feeds/calendars/user_XXXX.ics"}],
+    highlight: "Calendar Feed",
+    caption: "👆 Copy the feed URL — this is your key"
+  },
+  {
+    kicker: "Google · Step 3",
+    title: "Add it to <em>Google Calendar</em>",
+    steps: ["Go to <b>calendar.google.com</b>", "Left sidebar → <b>Other calendars</b> → <b>+</b>", "Choose <b>From URL</b>"],
+    url: "calendar.google.com",
+    body: [{t:"Other calendars"}, {t:"+ From URL", hl:true}],
+    highlight: "From URL",
+    caption: "👆 Other calendars → + → From URL"
+  },
+  {
+    kicker: "Google · Step 4",
+    title: "Paste and <em>subscribe</em>",
+    steps: ["Paste the feed URL you copied", "Click <b>Add calendar</b>", "Your Canvas calendar appears in the list"],
+    url: "calendar.google.com",
+    body: [{t:"URL: …/user_XXXX.ics"}, {t:"Add calendar", hl:true}],
+    highlight: "Add calendar",
+    caption: "👆 Paste the URL → Add calendar"
+  },
+  {
+    kicker: "Done 🎉",
+    title: "Your due dates are <em>on your calendar</em>",
+    steps: ["Click the calendar's ⋮ → rename it “School” and pick a color", "Google refreshes it automatically (~every 8–12 hours)", "It's read-only — you see every due date, nothing to run"],
+    url: "calendar.google.com",
+    body: [{t:"📚 ENGL 101: Essay 1 — due Mon"}, {t:"📚 MATH 201: Quiz 3 — due Wed"}, {t:"✅ All subscribed"}],
+    highlight: null,
+    caption: "That's it — no code, no tokens"
+  }
+];
+
+const kickerEl = document.getElementById('kicker');
+const titleEl = document.getElementById('title');
+const stepsEl = document.getElementById('steps');
+const urlEl = document.getElementById('url');
+const screenEl = document.getElementById('screenbody');
+const captionEl = document.getElementById('caption');
+const counterEl = document.getElementById('counter');
+const fillEl = document.getElementById('fill');
+const playBtn = document.getElementById('play');
+
+let current = 0;
+let playing = true;
+let timer = null;
+const DURATION = 9000; // ms per slide
+
+function render(i) {
+  const s = SLIDES[i];
+  kickerEl.textContent = s.kicker;
+  titleEl.innerHTML = s.title;
+  stepsEl.innerHTML = s.steps
+    .map((st, n) => `<li><span class="num">${n + 1}</span><span>${st}</span></li>`)
+    .join('');
+  urlEl.textContent = s.url;
+  screenEl.innerHTML = s.body
+    .map((r) => `<div class="uirow ${r.hl ? 'hl' : ''}">${r.t}</div>`)
+    .join('');
+  captionEl.textContent = s.caption;
+  counterEl.textContent = `${i + 1} / ${SLIDES.length}`;
+  fillEl.style.width = '0%';
+  restartTimer();
+}
+
+function next() { current = (current + 1) % SLIDES.length; render(current); }
+function prev() { current = (current - 1 + SLIDES.length) % SLIDES.length; render(current); }
+
+function restartTimer() {
+  clearInterval(timer);
+  if (!playing) return;
+  const t0 = Date.now();
+  timer = setInterval(() => {
+    const pct = Math.min(100, ((Date.now() - t0) / DURATION) * 100);
+    fillEl.style.width = pct + '%';
+    if (pct >= 100) next();
+  }, 60);
+}
+
+function toggle() {
+  playing = !playing;
+  playBtn.textContent = playing ? '⏸' : '▶';
+  if (playing) { restartTimer(); } else { clearInterval(timer); }
+}
+
+document.getElementById('next').addEventListener('click', next);
+document.getElementById('prev').addEventListener('click', prev);
+playBtn.addEventListener('click', toggle);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') next();
+  if (e.key === 'ArrowLeft') prev();
+  if (e.key === ' ') { e.preventDefault(); toggle(); }
+});
+
+render(0);
+</script>
+</body>
+</html>

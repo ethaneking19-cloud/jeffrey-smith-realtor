@@ -1,0 +1,507 @@
+{
+  "_comment": "Murfreesboro / Mt. Juliet Demo — Portfolio site for AgentSites",
+
+  "agent": {
+    "fullName": "James Harrington",
+    "firstName": "James",
+    "initials": "JH",
+    "designation": "REALTOR®",
+    "email": "james.harrington@midtntnrealty.com",
+    "phone": {
+      "display": "(615) 555-0234",
+      "link": "+16155550234",
+      "international": "+1-615-555-0234"
+    },
+    "headshot": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80",
+    "bio": "Rutherford County native with over a decade of real estate experience across Murfreesboro, Mt. Juliet, and the broader Middle Tennessee market. After earning his business degree from MTSU, James built his career helping families find their place in one of America's fastest-growing regions. He combines deep local knowledge — from school zoning nuances to new construction incentives — with a genuine commitment to making every transaction smooth and stress-free. When he's not working with clients, James coaches his son's Little League team at McKnight Park and supports local businesses around the Murfreesboro Square. Married 10 years with two kids, he understands the importance of finding the right home in the right community."
+  },
+
+  "brokerage": {
+    "fullName": "Middle Tennessee Realty Partners",
+    "shortName": "MTN Realty Partners"
+  },
+
+  "location": {
+    "city": "Murfreesboro",
+    "state": "TN",
+    "stateFull": "Tennessee",
+    "zip": "37129",
+    "county": "Rutherford County",
+    "region": "Middle Tennessee",
+    "nearbyCity": "Nashville",
+    "nearbyCity2": "Mt. Juliet",
+    "lakeName": "Percy Priest Lake",
+    "lakeAcres": "14,000-acre"
+  },
+
+  "office": {
+    "address": "114 N Church Street, Suite 300",
+    "cityStateZip": "Murfreesboro, TN 37130",
+    "googleMapsEmbed": "https://www.google.com/maps?q=114+N+Church+Street+Suite+300,+Murfreesboro,+TN+37130&output=embed"
+  },
+
+  "forms": {
+    "submitEmail": "Ethan.e.king19@gmail.com"
+  },
+
+  "marketing": {
+    "yearsExperience": "12+",
+    "yearsInArea": "35",
+    "yearsMarketing": "12+",
+    "education": "MTSU-educated",
+    "specialMove": "12+ years of Rutherford County market expertise to price and position your home with precision"
+  },
+
+  "site": {
+    "projectSlug": "harrington-realty-demo",
+    "domain": "harrington-realty-demo.pages.dev",
+    "storagePrefix": "jharring",
+    "gaId": "G-XXXXXXXXXX",
+    "fbPixelId": "YOUR_PIXEL_ID"
+  },
+
+  "seo": {
+    "defaultDescription": "REALTOR® at Middle Tennessee Realty Partners. Expert real estate agent serving Murfreesboro, Mt. Juliet, and Rutherford County, TN.",
+    "defaultOgImage": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80",
+    "tagline": "Trusted real estate in Murfreesboro and Mt. Juliet, TN. 5-star rated agent."
+  },
+
+  "listings": [
+    {
+      "id": 1,
+      "address": "2412 Barfield Road",
+      "city": "Murfreesboro, TN 37128",
+      "price": 549000,
+      "beds": 4,
+      "baths": 3,
+      "sqft": 2700,
+      "lotSize": "0.38 acres",
+      "yearBuilt": 2021,
+      "type": "Single Family",
+      "style": "Craftsman",
+      "subdivision": "Barfield Estates",
+      "badge": "new",
+      "badgeText": "New Listing",
+      "description": "Beautiful craftsman in one of Murfreesboro's most sought-after new communities. Open-concept main level with gourmet kitchen, quartz countertops, and luxury vinyl plank throughout. Covered back patio overlooks a spacious fenced yard — perfect for entertaining. Zoned for top-rated Blackman schools.",
+      "features": [
+        "Blackman School Zone",
+        "Gourmet Kitchen",
+        "Quartz Countertops",
+        "Luxury Vinyl Plank",
+        "Covered Patio",
+        "Fenced Yard",
+        "2-Car Garage",
+        "Tankless Water Heater"
+      ],
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1200&q=80"
+      ]
+    },
+    {
+      "id": 2,
+      "address": "718 Willoughby Way",
+      "city": "Mt. Juliet, TN 37122",
+      "price": 625000,
+      "beds": 4,
+      "baths": 3.5,
+      "sqft": 3100,
+      "lotSize": "0.35 acres",
+      "yearBuilt": 2023,
+      "type": "Single Family",
+      "style": "Modern Farmhouse",
+      "subdivision": "Willoughby Station",
+      "badge": "hot",
+      "badgeText": "Hot",
+      "description": "Nearly-new modern farmhouse in desirable Willoughby Station. Soaring 12-foot ceilings in the great room, a chef's kitchen with gas range and walk-in pantry, and a main-level primary suite with spa-like bath. Community pool, playground, and walking trails — 25 minutes to Nashville.",
+      "features": [
+        "12-Foot Ceilings",
+        "Chef's Kitchen",
+        "Gas Range",
+        "Walk-in Pantry",
+        "Main-Level Primary",
+        "Spa Bath",
+        "Community Pool",
+        "Walking Trails"
+      ],
+      "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80"
+      ]
+    },
+    {
+      "id": 3,
+      "address": "1128 E Main Street",
+      "city": "Murfreesboro, TN 37130",
+      "price": 389000,
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1850,
+      "lotSize": "0.25 acres",
+      "yearBuilt": 2015,
+      "type": "Single Family",
+      "style": "Traditional",
+      "subdivision": "Downtown Murfreesboro",
+      "badge": "reduced",
+      "badgeText": "Price Reduced",
+      "description": "Charming traditional home just minutes from the Murfreesboro Square — recently reduced! Updated kitchen with granite countertops, stainless steel appliances, and subway tile backsplash. Fresh paint throughout, newer HVAC (2023), and a large deck overlooking a private backyard. Walkable to local shops and restaurants.",
+      "features": [
+        "Granite Counters",
+        "Stainless Steel Appliances",
+        "Subway Tile Backsplash",
+        "New HVAC (2023)",
+        "Fresh Paint",
+        "Large Deck",
+        "Walk to Square",
+        "Mature Trees"
+      ],
+      "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80"
+      ]
+    },
+    {
+      "id": 4,
+      "address": "3301 Shelbyville Highway",
+      "city": "Murfreesboro, TN 37127",
+      "price": 799000,
+      "beds": 5,
+      "baths": 4,
+      "sqft": 3800,
+      "lotSize": "0.52 acres",
+      "yearBuilt": 2022,
+      "type": "Single Family",
+      "style": "Colonial Revival",
+      "subdivision": "Shelbyville Estates",
+      "badge": "",
+      "badgeText": "For Sale",
+      "description": "Stately colonial with all the modern upgrades. This 5-bedroom home features a grand two-story foyer, formal dining room, gourmet kitchen with double ovens, and a finished basement with theater room and wet bar. Large lot with mature landscaping, irrigation system, and a 3-car garage. Zoned for Siegel schools.",
+      "features": [
+        "Two-Story Foyer",
+        "Formal Dining",
+        "Double Ovens",
+        "Finished Basement",
+        "Theater Room",
+        "Wet Bar",
+        "3-Car Garage",
+        "Irrigation System"
+      ],
+      "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80"
+      ]
+    },
+    {
+      "id": 5,
+      "address": "415 Providence Parkway",
+      "city": "Mt. Juliet, TN 37122",
+      "price": 459000,
+      "beds": 3,
+      "baths": 2.5,
+      "sqft": 2100,
+      "lotSize": "0.22 acres",
+      "yearBuilt": 2019,
+      "type": "Townhome",
+      "style": "Contemporary",
+      "subdivision": "Providence",
+      "badge": "new",
+      "badgeText": "New Listing",
+      "description": "Move-in ready townhome in Mt. Juliet's hottest growth corridor. Open floor plan with 9-foot ceilings, quartz countertops, and a private courtyard patio. Walking distance to Providence Marketplace — Target, Publix, restaurants, and more. Low-maintenance living with HOA handling all exterior and landscaping.",
+      "features": [
+        "9-Foot Ceilings",
+        "Quartz Counters",
+        "Courtyard Patio",
+        "Walk to Providence Marketplace",
+        "Low Maintenance",
+        "HOA Exterior Care",
+        "Attached 2-Car Garage"
+      ],
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+      ]
+    },
+    {
+      "id": 6,
+      "address": "802 Blackman Road",
+      "city": "Murfreesboro, TN 37128",
+      "price": 525000,
+      "beds": 4,
+      "baths": 3,
+      "sqft": 2500,
+      "lotSize": "0.3 acres",
+      "yearBuilt": 2020,
+      "type": "Single Family",
+      "style": "Ranch",
+      "subdivision": "Blackman Farms",
+      "badge": "",
+      "badgeText": "For Sale",
+      "description": "Stunning all-brick ranch in the award-winning Blackman school district. This 4-bedroom home features a split floor plan, spacious great room with gas fireplace, and a chef's kitchen with center island. Covered back porch overlooks a flat, fenced backyard. Perfect for families — quiet cul-de-sac with neighborhood kids.",
+      "features": [
+        "All-Brick Exterior",
+        "Blackman School Zone",
+        "Split Floor Plan",
+        "Gas Fireplace",
+        "Center Island",
+        "Covered Back Porch",
+        "Fenced Yard",
+        "Cul-de-Sac"
+      ],
+      "image": "https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=1200&q=80",
+      "gallery": [
+        "https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=1200&q=80",
+        "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80"
+      ]
+    }
+  ],
+
+  "testimonials": [
+    {
+      "quote": "James helped us find the perfect home in Blackman school district. His knowledge of Rutherford County is incredible — he knew which neighborhoods had the best resale value and which builders to trust.",
+      "author": "Ryan & Amanda P.",
+      "role": "Bought in Blackman area",
+      "year": "2025",
+      "stars": 5
+    },
+    {
+      "quote": "We were relocating from out of state and James made it painless. He did video walkthroughs for us, connected us with a local lender, and knew every MTSU game day traffic shortcut. True local expert.",
+      "author": "The Parkers",
+      "role": "Relocated from Illinois",
+      "year": "2025",
+      "stars": 5
+    },
+    {
+      "quote": "James listed our Mt. Juliet home and had it under contract in 6 days — at asking price. His staging suggestions and market analysis were spot-on. We'll use him for every transaction.",
+      "author": "Kevin & Sharon D.",
+      "role": "Sold in Willoughby Station",
+      "year": "2024",
+      "stars": 5
+    },
+    {
+      "quote": "As first-time buyers, we were nervous. James walked us through every step — from pre-approval to closing day. He never made us feel rushed and genuinely cared about finding the right home for our family.",
+      "author": "Marcus & Taylor J.",
+      "role": "First-time homebuyers",
+      "year": "2025",
+      "stars": 5
+    }
+  ],
+
+  "neighborhoods": [
+    {
+      "id": "blackman-area",
+      "name": "Blackman Area",
+      "priceRange": "$350K – $750K",
+      "lotSizes": "0.2 – 0.5 acres",
+      "commute": "38 min to Nashville, 20 min to Franklin",
+      "schools": "Blackman Elementary, Blackman Middle, Blackman High",
+      "era": "2005–present, production & custom",
+      "description": "<p>Rutherford County's top-rated school zone and one of the fastest-growing areas in Murfreesboro. Blackman offers a mix of established subdivisions and brand-new construction. Wide streets, sidewalks, community playgrounds, and easy access to I-840 make this a top pick for families and commuters alike.</p><p>The area has seen incredible growth in the last decade, with new retail, restaurants, and medical facilities following the housing boom. Despite the growth, the community maintains a family-first feel with active neighborhood associations and frequent community events.</p>",
+      "whoLivesHere": "Professionals commuting to Nashville and Franklin, MTSU faculty, young families drawn by the schools, and military families stationed nearby.",
+      "whatToKnow": "Blackman schools are consistently the highest-rated in Rutherford County. Homes in this zone command a premium but also appreciate faster than the county average. New construction is still available in several phases.",
+      "schoolsDetail": [
+        { "name": "Blackman Elementary", "rating": "9/10" },
+        { "name": "Blackman Middle", "rating": "9/10" },
+        { "name": "Blackman High", "rating": "8/10" }
+      ],
+      "jeffsTake": "If schools are your top priority, Blackman is where I start every search. The premium is real, but so is the appreciation. I've watched homes here gain $100K+ in equity in 3-4 years. The new commercial development along Veterans Parkway is only making it more desirable.",
+      "heroImage": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+      "stats": [
+        { "label": "Median Price", "value": "$520K" },
+        { "label": "Price / Sq Ft", "value": "$225" },
+        { "label": "Avg DOM", "value": "12 days" },
+        { "label": "Top Schools", "value": "Yes" }
+      ]
+    },
+    {
+      "id": "willoughby-station",
+      "name": "Willoughby Station",
+      "priceRange": "$450K – $850K+",
+      "lotSizes": "0.2 – 0.6 acres",
+      "commute": "25 min to Nashville",
+      "schools": "Stoner Creek Elementary, West Wilson Middle, Mt. Juliet High",
+      "era": "2015–present, master-planned",
+      "description": "<p>Mt. Juliet's premier master-planned community and a perennial favorite for families relocating to Wilson County. Resort-style pool, clubhouse with fitness center, walking trails, and a year-round community events calendar. Homes from top regional builders including custom options on larger lots.</p><p>The community design emphasizes connection — wide sidewalks connect every street to the amenities, and the clubhouse is the social hub with holiday parties, summer movie nights, and food truck Fridays.</p>",
+      "whoLivesHere": "Nashville commuters, young families, and executives who want suburban space with resort-style living. Strong community engagement — this is not a neighborhood where people just drive into their garages and disappear.",
+      "whatToKnow": "Willoughby Station is still growing with new phases releasing. The pool and amenities complex is one of the best in Wilson County. Mt. Juliet schools are highly rated and improving every year. Providence Marketplace is 5 minutes away.",
+      "schoolsDetail": [
+        { "name": "Stoner Creek Elementary", "rating": "8/10" },
+        { "name": "West Wilson Middle", "rating": "8/10" },
+        { "name": "Mt. Juliet High", "rating": "8/10" }
+      ],
+      "jeffsTake": "This is the Mt. Juliet neighborhood I show to clients who want the full package — community, amenities, and great schools — without the Nashville price tag. Comparable communities in Williamson County cost $200K+ more. The commute to Nashville is easy, and Providence Marketplace has everything you need.",
+      "heroImage": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80",
+      "stats": [
+        { "label": "Median Price", "value": "$595K" },
+        { "label": "Price / Sq Ft", "value": "$205" },
+        { "label": "Avg DOM", "value": "10 days" },
+        { "label": "New Constr.", "value": "Yes" }
+      ]
+    },
+    {
+      "id": "downtown-mboro",
+      "name": "Downtown Murfreesboro",
+      "priceRange": "$275K – $850K+",
+      "lotSizes": "0.15 – 0.5 acres",
+      "commute": "35 min to Nashville",
+      "schools": "Discovery School, Central Magnet, Oakland High",
+      "era": "1920s–present, historic & infill",
+      "description": "<p>The heartbeat of Murfreesboro — historic homes, new townhome developments, and walkable living around Tennessee's fastest-growing college town. The revitalized Square features local restaurants, boutique shopping, and a year-round farmers market. MTSU's campus is within walking or biking distance.</p><p>Downtown living here means knowing your neighbors, walking to Saturday brunch, and catching live music at the Square on Friday nights. It's small-town charm with big-city amenities, anchored by a university that brings energy and diversity.</p>",
+      "whoLivesHere": "MTSU faculty and staff, young professionals, empty-nesters downsizing from the suburbs, and investors who recognize the appreciation trajectory.",
+      "whatToKnow": "Historic homes need more maintenance but hold value exceptionally well. Newer townhome developments offer low-maintenance alternatives. The city continues investing in the downtown area with new greenways, parking, and public spaces.",
+      "schoolsDetail": [
+        { "name": "Discovery School", "rating": "9/10" },
+        { "name": "Central Magnet", "rating": "10/10" },
+        { "name": "Oakland High", "rating": "8/10" }
+      ],
+      "jeffsTake": "Downtown Murfreesboro is the sleeper pick. Everyone talks about the suburbs, but the appreciation happening around the Square is remarkable. You get historic character, walkability, and proximity to MTSU — plus Central Magnet is literally the best public high school in the state.",
+      "heroImage": "https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=1200&q=80",
+      "stats": [
+        { "label": "Median Price", "value": "$440K" },
+        { "label": "Price / Sq Ft", "value": "$210" },
+        { "label": "Avg DOM", "value": "18 days" },
+        { "label": "Walk Score", "value": "62" }
+      ]
+    },
+    {
+      "id": "providence",
+      "name": "Providence",
+      "priceRange": "$350K – $650K",
+      "lotSizes": "0.15 – 0.35 acres",
+      "commute": "22 min to Nashville",
+      "schools": "Elzie D. Patton Elementary, Mt. Juliet Middle, Mt. Juliet High",
+      "era": "2010–present, mixed",
+      "description": "<p>Mt. Juliet's commercial and residential hub built around Providence Marketplace — the largest shopping center in Wilson County. Single-family homes, townhomes, and apartments create a walkable live-work-play environment. Target, Publix, AMC theater, and 40+ restaurants are literally around the corner.</p><p>Providence works for buyers who want convenience without sacrificing community. Newer construction means low maintenance, and the location can't be beat — I-40 access is immediate, and Nashville is 22 minutes door-to-door.</p>",
+      "whoLivesHere": "Young professionals, downsizers, commuters who value proximity to shopping and the interstate, and families who want walkable amenities.",
+      "whatToKnow": "The Providence Marketplace is the anchor — homes within walking distance command a premium. Mt. Juliet is investing heavily in infrastructure to support the area's growth. Expect continued appreciation as Nashville's sprawl reaches further east.",
+      "schoolsDetail": [
+        { "name": "Elzie D. Patton Elementary", "rating": "7/10" },
+        { "name": "Mt. Juliet Middle", "rating": "7/10" },
+        { "name": "Mt. Juliet High", "rating": "8/10" }
+      ],
+      "jeffsTake": "Providence is the smart play for buyers who want Mt. Juliet's convenience at a slightly lower price point than Willoughby Station. Being able to walk to Target, Publix, and a dozen restaurants is something you don't fully appreciate until you have it. Great for buyers who value their time.",
+      "heroImage": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+      "stats": [
+        { "label": "Median Price", "value": "$480K" },
+        { "label": "Price / Sq Ft", "value": "$210" },
+        { "label": "Avg DOM", "value": "14 days" },
+        { "label": "Walkable", "value": "Yes" }
+      ]
+    },
+    {
+      "id": "barfield-area",
+      "name": "Barfield Area",
+      "priceRange": "$350K – $700K",
+      "lotSizes": "0.25 – 0.6 acres",
+      "commute": "35 min to Nashville",
+      "schools": "Barfield Elementary, Rockvale Middle, Rockvale High",
+      "era": "1990s–present, established neighborhoods",
+      "description": "<p>A well-established residential area in west Murfreesboro with mature landscaping, larger lots, and a quieter pace than the booming east side. The Barfield Crescent Park — 430 acres of hiking trails, playgrounds, and a wilderness station — is the neighborhood's crown jewel.</p><p>Homes here range from 1990s traditionals to 2020s craftsman builds, with many sitting on quarter-acre lots or larger. It's a neighborhood where people stay — lower turnover means stronger community ties and better-maintained properties.</p>",
+      "whoLivesHere": "Longtime Murfreesboro residents, MTSU professors, families who want space without the Blackman price premium, and outdoor enthusiasts.",
+      "whatToKnow": "Barfield Crescent Park is one of the best public parks in Rutherford County — 430 acres with everything from paved trails to backcountry hiking. Homes here don't turn over as often as in newer developments, so move fast when one hits the market.",
+      "schoolsDetail": [
+        { "name": "Barfield Elementary", "rating": "8/10" },
+        { "name": "Rockvale High", "rating": "7/10" }
+      ],
+      "jeffsTake": "Barfield is where I'd point buyers who want a more established feel — think mature trees, larger lots, and a park system that's second to none in Rutherford County. You trade the shiny-new-construction energy of Blackman for more space and a quieter vibe. The value here is excellent.",
+      "heroImage": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80",
+      "stats": [
+        { "label": "Median Price", "value": "$460K" },
+        { "label": "Price / Sq Ft", "value": "$195" },
+        { "label": "Avg DOM", "value": "20 days" },
+        { "label": "Park Access", "value": "430 acres" }
+      ]
+    },
+    {
+      "id": "lascassas",
+      "name": "Lascassas & Rural Estates",
+      "priceRange": "$400K – $2M+",
+      "lotSizes": "1 – 20+ acres",
+      "commute": "40–50 min to Nashville",
+      "schools": "Lascassas Elementary, Oakland High",
+      "era": "1980s–present, custom estates & farmettes",
+      "description": "<p>For buyers who want acreage, privacy, and sky — Lascassas and the rural areas east of Murfreesboro deliver. Rolling hills, horse properties, custom-built estates, and the kind of space that's getting harder to find anywhere near Nashville. This is where you can have a workshop, a garden, and room for the dogs to run.</p><p>The trade-off is commute time, but for many buyers, the trade is worth it. Sunsets over open fields, no HOA, and the freedom to live how you want.</p>",
+      "whoLivesHere": "Horse owners, hobby farmers, privacy-seekers, custom home builders, and families who want their kids to grow up with land.",
+      "whatToKnow": "Septic systems, well water, and longer drives to grocery stores are part of the deal. But no city taxes and no HOA rules. Properties here don't turn over quickly — when the right one comes up, be ready to move.",
+      "schoolsDetail": [
+        { "name": "Lascassas Elementary", "rating": "7/10" },
+        { "name": "Oakland High", "rating": "8/10" }
+      ],
+      "jeffsTake": "I grew up running around fields like these, so I have a soft spot for rural Rutherford County. The key with acreage properties is understanding what you're buying — water rights, easements, soil quality. I've helped several families find their dream homestead out here, and every one of them says the extra drive time is worth it.",
+      "heroImage": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
+      "stats": [
+        { "label": "Median Price", "value": "$625K" },
+        { "label": "Price / Acre", "value": "$18K–35K" },
+        { "label": "Avg DOM", "value": "45 days" },
+        { "label": "No HOA", "value": "Typical" }
+      ]
+    }
+  ],
+
+  "blogPosts": [
+    {
+      "id": "moving-to-murfreesboro",
+      "title": "Moving to Murfreesboro, TN: The Complete 2026 Guide",
+      "date": "July 28, 2026",
+      "category": "Relocation",
+      "readTime": "8 min read",
+      "excerpt": "Everything you need to know about relocating to Tennessee's fastest-growing city — from school districts to neighborhoods to commuting tips.",
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+      "content": "<p>Murfreesboro has been quietly booming for a decade, and 2026 is no exception. As Tennessee's sixth-largest city and home to MTSU — the state's largest undergraduate university — Murfreesboro offers a unique blend of college-town energy, suburban comfort, and rural accessibility.</p><h2>Why Murfreesboro?</h2><p>Location is everything. Murfreesboro sits at the geographic center of Tennessee — 35 minutes to Nashville, 25 minutes to Franklin, 45 minutes to Chattanooga. I-24 runs straight through the heart of the city, and I-840 provides easy access to Williamson County, Smyrna, and Lebanon. For commuters, the options are surprisingly good.</p><p>The cost of living is significantly lower than Nashville or Franklin. The same house that would cost $800K in Williamson County might cost $500K in Rutherford County. And with no state income tax, your money goes further here than almost anywhere in the country.</p>"
+    },
+    {
+      "id": "rutherford-county-schools",
+      "title": "Rutherford County Schools Guide: What Parents Need to Know",
+      "date": "July 22, 2026",
+      "category": "Families",
+      "readTime": "7 min read",
+      "excerpt": "A complete breakdown of Rutherford County's school zones, rankings, and what each area offers families in 2026.",
+      "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80",
+      "content": "<p>Rutherford County Schools is one of Tennessee's largest and fastest-improving districts. With over 50,000 students across 50+ schools, the district offers something for every family — from nationally recognized magnet programs to strong neighborhood schools.</p><h2>The School Zone Map</h2><p>The Blackman zone consistently ranks highest in test scores and parent satisfaction. Central Magnet School — a public magnet — is regularly ranked the #1 high school in Tennessee. Oakland and Siegel high schools both offer robust AP programs and strong athletic programs.</p>"
+    },
+    {
+      "id": "mt-juliet-boom",
+      "title": "Mt. Juliet Real Estate: Why Buyers Are Flocking East",
+      "date": "July 15, 2026",
+      "category": "Market Trends",
+      "readTime": "5 min read",
+      "excerpt": "Mt. Juliet is one of Middle Tennessee's hottest markets. Here's why buyers are choosing Wilson County — and what it means for prices.",
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80",
+      "content": "<p>For years, Mt. Juliet was 'that town you pass through on I-40 between Nashville and Lebanon.' Not anymore. Wilson County is now one of the fastest-growing counties in Tennessee, and Mt. Juliet is leading the charge.</p><h2>What's Driving the Boom?</h2><p>Three things: proximity, price, and Providence Marketplace. Mt. Juliet is 20 minutes from downtown Nashville — the closest suburban option east of the city. Homes here cost 20–30% less than comparable properties in Williamson County. And Providence Marketplace — with Target, Publix, AMC, and 40+ restaurants — gives residents walkable amenities most suburbs can't offer.</p>"
+    },
+    {
+      "id": "first-time-buyer-mboro",
+      "title": "First-Time Homebuyer's Guide to Murfreesboro & Mt. Juliet",
+      "date": "June 30, 2026",
+      "category": "Buying",
+      "readTime": "7 min read",
+      "excerpt": "Your step-by-step guide to buying your first home in Rutherford or Wilson County — from pre-approval to closing day.",
+      "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+      "content": "<p>Buying your first home in one of the fastest-growing markets in America can feel intimidating — but it doesn't have to be. Here's your roadmap to homeownership in Rutherford and Wilson counties.</p><h2>Step 1: Get Pre-Approved</h2><p>In this market, you can't tour without a pre-approval letter. I work with several trusted local lenders who can get you pre-approved quickly. Having a local lender also strengthens your offer — listing agents know and trust them.</p>"
+    },
+    {
+      "id": "south-of-840",
+      "title": "South of I-840: Murfreesboro's Hidden Value Corridor",
+      "date": "June 18, 2026",
+      "category": "Neighborhoods",
+      "readTime": "5 min read",
+      "excerpt": "While everyone looks at Blackman, smart buyers are discovering the value just south of I-840. Here's what you should know.",
+      "image": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80",
+      "content": "<p>There's a pattern I've seen repeat in Murfreesboro over the last decade: the new construction moves south, the schools improve, and five years later everyone wonders why they didn't buy when prices were lower. The area south of I-840 is in that sweet spot right now.</p><h2>What's Available</h2><p>New construction from regional builders, established homes on larger lots, and some of the best views of the rolling Tennessee hills you'll find anywhere in Rutherford County. Prices are 15–25% below comparable Blackman-area homes.</p>"
+    },
+    {
+      "id": "selling-in-rutherford",
+      "title": "Selling Your Home in Rutherford County: 2026 Market Guide",
+      "date": "June 5, 2026",
+      "category": "Selling",
+      "readTime": "6 min read",
+      "excerpt": "The market has shifted — here's how to position your Rutherford County home to sell fast and for top dollar.",
+      "image": "https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=800&q=80",
+      "content": "<p>Rutherford County's real estate market in 2026 is strong but more nuanced than the frenzy of 2021–2022. Buyers are more selective, and pricing correctly from day one is the single most important factor in a successful sale.</p><h2>Know Your Competition</h2><p>New construction is your biggest competitor, especially in the Blackman and Barfield areas. Builders are offering incentives — rate buy-downs, upgraded finishes, closing cost contributions. To compete, your home needs to be priced realistically and presented immaculately.</p>"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "canvasUrl": "https://YOUR_SCHOOL.instructure.com",
+  "canvasToken": "PASTE_YOUR_CANVAS_API_TOKEN_HERE",
+  "calendarId": "primary",
+  "timezone": "America/Chicago",
+  "eventDurationMinutes": 60
+}

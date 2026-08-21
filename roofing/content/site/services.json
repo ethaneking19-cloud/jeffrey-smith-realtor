@@ -1,0 +1,40 @@
+{
+  "services": [
+    {
+      "icon": "🏠",
+      "title": "Roof Replacement",
+      "back": "Full tear-off and re-roof with architectural shingles or metal. Class 4 impact-rated options. Done in 1–2 days with daily cleanup.",
+      "price": "Starting at $6,500"
+    },
+    {
+      "icon": "🔧",
+      "title": "Roof Repair",
+      "back": "Leaks, missing shingles, damaged flashing, and storm repairs — fixed fast before small problems become expensive ones.",
+      "price": "Starting at $350"
+    },
+    {
+      "icon": "⛈️",
+      "title": "Storm & Hail Damage",
+      "back": "Free damage assessment after every storm. We document everything, meet your adjuster, and guide your claim from start to finish.",
+      "price": "Free inspection"
+    },
+    {
+      "icon": "💧",
+      "title": "Gutters & Downspouts",
+      "back": "Seamless gutter installation and repair that protects your foundation and landscaping. Color-matched to your home.",
+      "price": "Starting at $8/ft"
+    },
+    {
+      "icon": "🔍",
+      "title": "Roof Inspections",
+      "back": "Buying or selling a home? Get a thorough written inspection with photos — condition, remaining life, and honest recommendations.",
+      "price": "$149"
+    },
+    {
+      "icon": "🏢",
+      "title": "Commercial Roofing",
+      "back": "Flat roofs, metal buildings, and multi-unit properties. Minimal disruption to your business, after-hours scheduling available.",
+      "price": "Custom quoted"
+    }
+  ]
+}

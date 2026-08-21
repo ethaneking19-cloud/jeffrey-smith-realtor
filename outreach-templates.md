@@ -1,80 +1,150 @@
-# AgentSites — Outreach Templates
+# AgentSites — Outreach Templates (Jackson)
 
-Use these to reach out to real estate agents. Keep it casual — you're a student, not a corporation. That's your advantage.
+Your two demos + pricing page:
 
----
+| Product | Demo link |
+|---|---|
+| Service business (roofing etc.) | https://jackson-roofing-demo.pages.dev |
+| Realtor | https://jackson-realtor-demo.pages.dev |
+| Pricing / business | https://agent-sites-3gb.pages.dev |
 
-## Instagram DM (send to new agents)
-
-```
-Hey [Name] — congrats on [passing your exam / joining Keller Williams / the new listing]! 🎉
-
-I build websites for real estate agents — custom stuff with an AI chatbot that captures leads 24/7, neighborhood guides, mortgage calculator, the works. Here's one I just finished: https://jeffrey-smith-realtor.pages.dev
-
-I charge way less than agencies ($499–$799) and deliver in a few days. No pressure at all — just wanted to put it on your radar in case you're thinking about getting a site. Let me know if you want to see more! 🏡
-```
-
-**Why it works:** You lead with a compliment about them, then show the work (not pitch it). The portfolio link does the selling. The "no pressure" line disarms them.
+Keep every message casual. You're a local student, not a corporation — that's the advantage. Lead with a genuine observation about *them*, then show the work, then disarm with "no pressure."
 
 ---
 
-## Facebook Realtor Group Post
+## Instagram / Facebook DM — service business (master)
 
 ```
-Hey everyone! I'm a student building websites for real estate agents as my business. 
+Hey! [true personal observation].
 
-Just finished this one for an agent in Hendersonville, TN — 14 pages, AI chatbot, neighborhood guides with clickable detail views, saved favorites system, mortgage calculator, the works: 
-https://jeffrey-smith-realtor.pages.dev
+I build simple websites for local [category] companies — most people find
+a [roofer / plumber / concrete contractor] on Google at 8pm, and right now
+there's no site for them to find you on.
 
-I charge $499–$799 (flat fee, no monthly hosting cost) and deliver in a few days. If anyone's looking to upgrade from their brokerage template page, I'd love to chat. Happy to answer questions in the comments or DMs! 🏡
+Here's one I did for a roofing company (same idea, different trade):
+https://jackson-roofing-demo.pages.dev
+
+Flat fee, no monthly hosting, you own it. No pressure! 🔧
 ```
 
-**Why it works:** The "student" angle builds trust — people want to support a student business. The portfolio link proves it's real. You're not selling, you're sharing something you built.
+> For roofing leads, drop the parenthetical: "Here's one I just did:".
+
+**Personalize the first line — two levels:**
+
+Level 1 (best): use a *real fact* from that lead's row in `outreach-tracker.csv`.
+The dashboard does this automatically. If a lead's Notes contain one of these
+keywords, the opener becomes the matching true statement:
+
+| If Notes contain | Opener becomes |
+|---|---|
+| `father-son` | "I saw you're a father-son team — people really trust that" |
+| `free estimate` | "I noticed you offer free estimates — smart way to win homeowners" |
+| `stamped` / `slab` / `driveway` | "I saw on Facebook you do stamped concrete and driveways" |
+| `north jackson` | "I saw you're up in North Jackson" |
+| `nextdoor` | "I saw you recommended on Nextdoor" |
+| `facebook` | "I found you on Facebook" |
+| `yelp` | "I found you on Yelp" |
+| `bbb` | "I found your BBB listing" |
+| `angi` | "I found you on Angi" |
+| `chamber` | "I saw you in the Jackson Chamber directory" |
+| `networx` | "I found you on Networx" |
+| `top-ranked` (realtors) | "Congrats on being one of Jackson's top-ranked agents" |
+
+Level 2 (fallback): if a lead has no real detail, the dashboard uses a
+category-specific line — "I came across you while looking at Jackson roofers /
+plumbers / concrete contractors" (never "I've seen your work").
+
+**Golden rule: never invent a specific.** "I've seen your stamped concrete work
+around Jackson" is a lie if you only saw their Facebook page — and one
+skeptical reply ("which job did you see?") kills your credibility. Say the true
+thing ("I saw on Facebook you do stamped concrete and driveways"). If you don't
+have a real fact, use the "came across you while looking at..." line. If you
+want a stronger opener, go look at their page first and write the true thing
+into their Notes.
 
 ---
 
-## Cold Email (send to agents at a specific brokerage)
+## Instagram / Facebook DM — realtor
 
 ```
-Subject: Quick question about your website
+Hey [Name] — congrats on [the new listing / recent closing]! 🎉
+
+I build websites for local agents — AI chatbot that captures leads 24/7,
+neighborhood guides, mortgage calculator. Here's one I just finished for a
+Jackson REALTOR®: https://jackson-realtor-demo.pages.dev
+
+Flat fee, no monthly hosting, delivered in a few days. No pressure — just
+wanted to put it on your radar. 🏡
+```
+
+---
+
+## Cold email — service business (they already have a site)
+
+```
+Subject: Your website, but smarter
 
 Hi [Name],
 
-I came across your profile on [brokerage site / Zillow] and noticed you're using the brokerage template page. Nothing wrong with that — but I wanted to show you what a custom site could look like.
+I came across [Business] and noticed you do [specific service] really well.
 
-I just built this for another REALTOR® in Tennessee: https://jeffrey-smith-realtor.pages.dev — complete with an AI chatbot, neighborhood guides, saved favorites, and lead capture forms. 14 pages, took me a few days, cost him $799 flat. No monthly hosting fees.
+I build websites for local home-service companies, and I just finished one
+for a roofing company: https://jackson-roofing-demo.pages.dev
 
-If you're ever curious about upgrading, I'd be happy to show you more. No pitch, no pressure — just putting it out there.
+The big one for you: an AI chatbot that answers questions and captures
+leads 24/7, plus a quote form that emails you straight to your phone. Most
+people find their [roofer/plumber/landscaper] on Google at 8pm — a site
+that answers then is worth a lot.
+
+Flat fee, no monthly hosting, you own everything. No pitch, no pressure —
+happy to show you more if you're ever curious.
 
 Thanks,
-[Your name]
-AgentSites
+[Your name] — AgentSites
 ```
-
-**Why it works:** "Quick question" subject lines get opened. You point out a specific thing about them (shows you looked). The portfolio does the work. "No pitch, no pressure" at the end.
 
 ---
 
-## Follow-up DM (if they viewed your story or liked a post but didn't reply)
+## Cold email — service business (no website)
 
 ```
-Hey! Saw you checked out my stuff — no pressure at all, just wanted to say if you ever have questions about getting a website set up, I'm happy to chat. Even just to give you free advice on what to look for. 🏡
-```
+Subject: Quick thought — [Business] isn't showing up on Google
 
-**Why it works:** Zero pressure. Offers value for free. Opens the door without making them feel hunted.
+Hi [Name],
+
+I was looking for a [category] in Jackson and couldn't find a website for
+[Business] — which means every homeowner searching tonight is calling
+someone else.
+
+I build simple sites for local home-service companies. Here's one I just
+finished for a roofing company: https://jackson-roofing-demo.pages.dev
+
+It has an AI chatbot that captures leads 24/7 and a quote form that emails
+you directly. Flat fee, no monthly hosting, you own it.
+
+No pressure — just wanted to show you what's possible.
+
+Thanks,
+[Your name] — AgentSites
+```
 
 ---
 
-## When they reply "tell me more"
+## Follow-up nudge (send 3 days later, once)
 
 ```
-For sure! So basically I build the whole thing — 14 pages, all custom. Homepage with your listings, about page, contact form, neighborhood guides, buyer & seller guides, mortgage calculator, and an AI chatbot that answers questions and captures leads 24/7.
-
-Everything's included — no add-ons, no upsells. Site goes live in a few days. You pick from 3 packages depending on how custom you want the content.
-
-Here's the breakdown: https://agent-sites-3gb.pages.dev — scroll down to see pricing and features. If you're interested, just fill out the form and I'll get started!
-
-And if you want to hop on a quick call first, happy to do that too — just let me know what works.
+hey, did you get a chance to check that site out? 👀
 ```
 
-**Why it works:** Answers the obvious question (what do I get?) and directs them to the landing page which does the heavy lifting. Offers a call if they want it, but doesn't require one.
+That's the whole message. Don't over-explain. Most replies come on this
+second touch. If still silent after this, leave them alone and move on.
+
+---
+
+## Rules that keep you from getting ignored (or flagged)
+
+1. **Max 3–5 new touches a day**, spread out. Don't blast.
+2. **Always personalize line one.** Copy-paste plus one real sentence about them.
+3. **Never pitch in the first message for warm contacts** — ask, don't sell.
+4. **Follow up once, 3 days later, with the one-liner.** Then stop.
+5. **Log every send** in `outreach-tracker.csv` (Platform + Next Step date).

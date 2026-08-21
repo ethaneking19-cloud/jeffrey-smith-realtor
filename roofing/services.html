@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Pricing | Jackson Roofing Co.</title>
+    <meta name="description" content="Professional roof replacement, roof repair, storm damage restoration, gutter installation, and roof inspections in Jackson, TN. Free estimates. Licensed & insured.">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='15' fill='%23c0392b'/><text x='50' y='65' text-anchor='middle' fill='white' font-size='42' font-weight='900'>JR</text></svg>">
+    <style>
+        .service-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 80px; }
+        .service-detail.reverse { direction: rtl; }
+        .service-detail.reverse .service-detail-text { direction: ltr; }
+        .service-detail img { border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+        .service-detail h3 { font-size: 1.8rem; font-weight: 800; color: var(--navy); margin-bottom: 16px; }
+        .service-detail p { color: var(--gray-500); line-height: 1.7; margin-bottom: 16px; }
+        .service-bullets { list-style: none; margin-bottom: 20px; }
+        .service-bullets li { margin-bottom: 8px; color: var(--gray-700); display: flex; align-items: center; gap: 8px; }
+        .service-bullets li::before { content: '✓'; color: var(--orange); font-weight: 900; }
+        .estimate-calc { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow); }
+        .estimate-calc h4 { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 20px; }
+        @media (max-width: 768px) { .service-detail { grid-template-columns: 1fr; gap: 32px; } .service-detail.reverse { direction: ltr; } }
+    </style>
+    <link rel="canonical" href="https://jackson-roofing-demo.pages.dev/services">
+</head>
+<body>
+
+<nav class="nav scrolled" id="nav">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo"><span class="nav-logo-icon">🏠</span>Jackson Roofing Co.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="gallery.html">Our Work</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+                    <li><a href="dashboard.html">Owner Dashboard</a></li>
+        </ul>
+        <a href="tel:7315550174" class="nav-phone">📞 (731) 555-0174</a>
+        <a href="index.html#quote" class="nav-cta">Free Inspection</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Our Services & Pricing</h1>
+        <p>Professional roofing with transparent pricing. Every roof, done right.</p>
+    </div>
+</section>
+
+<!-- Service Detail Sections -->
+<section class="section">
+    <div class="container">
+        <!-- Roof Replacement -->
+        <div class="service-detail reveal" id="replacement">
+            <div>
+                <h3>🏠 Roof Replacement</h3>
+                <p>We do a full <strong>tear-off and re-roof</strong> with premium architectural shingles or standing-seam metal. Every replacement includes new underlayment, ice & water shield, drip edge, and flashing — not just new shingles over old problems.</p>
+                <ul class="service-bullets">
+                    <li>Architectural shingles or metal (Class 4 impact-rated options)</li>
+                    <li>Complete tear-off — we inspect the decking underneath</li>
+                    <li>Most roofs done in 1–2 days with daily cleanup</li>
+                    <li>25-year workmanship warranty in writing</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;">Starting at <strong style="font-size:1.5rem;">$6,500</strong> <small>up to 2,000 sq ft</small></p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Roof replacement">
+        </div>
+
+        <!-- Roof Repair -->
+        <div class="service-detail reverse reveal" id="repair">
+            <img src="https://images.unsplash.com/photo-1632759145351-1d04bb64c74c?auto=format&fit=crop&w=600&q=80" alt="Roof repair">
+            <div class="service-detail-text">
+                <h3>🔧 Roof Repair</h3>
+                <p>Leaks, missing shingles, damaged flashing, and wind damage — <strong>fixed fast</strong> before small problems turn into water damage and mold. We repair the root cause, not just the symptom.</p>
+                <ul class="service-bullets">
+                    <li>Leak detection and water damage assessment</li>
+                    <li>Shingle, flashing, and valley repair</li>
+                    <li>Emergency tarping after storms</li>
+                    <li>Photos of before and after every repair</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;">Starting at <strong style="font-size:1.5rem;">$350</strong> <small>standard repair</small></p>
+            </div>
+        </div>
+
+        <!-- Storm & Hail -->
+        <div class="service-detail reveal" id="storm">
+            <div>
+                <h3>⛈️ Storm & Hail Damage</h3>
+                <p>West Tennessee gets serious weather — hail, straight-line winds, and tornadoes. After every storm, we provide a <strong>free damage assessment</strong> and handle the entire insurance claim process for you.</p>
+                <ul class="service-bullets">
+                    <li>Free roof inspection after any storm</li>
+                    <li>We document damage and meet your adjuster</li>
+                    <li>Full insurance claim guidance — you pay only your deductible</li>
+                    <li>Emergency tarping to prevent further damage</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;"><strong style="font-size:1.5rem;">Free</strong> <small>storm damage assessment</small></p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80" alt="Storm damage roof">
+        </div>
+
+        <!-- Gutters -->
+        <div class="service-detail reverse reveal" id="gutters">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" alt="Gutter installation">
+            <div class="service-detail-text">
+                <h3>💧 Gutters & Downspouts</h3>
+                <p>Your roof is only as good as the drainage around it. We install <strong>seamless aluminum gutters</strong> custom-fit on-site, color-matched to your home, with properly sloped downspouts that move water away from your foundation.</p>
+                <ul class="service-bullets">
+                    <li>Seamless gutters — no leaks at the seams</li>
+                    <li>Color-matched to your home's exterior</li>
+                    <li>Gutter guards available</li>
+                    <li>Protects foundation and landscaping</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;">Starting at <strong style="font-size:1.5rem;">$8/ft</strong> <small>seamless aluminum</small></p>
+            </div>
+        </div>
+
+        <!-- Inspections -->
+        <div class="service-detail reveal" id="inspection">
+            <div>
+                <h3>🔍 Roof Inspections</h3>
+                <p>Buying or selling a home? Our <strong>written inspection report</strong> includes photos, estimated remaining roof life, and honest recommendations — without trying to sell you a roof you don't need.</p>
+                <ul class="service-bullets">
+                    <li>Thorough written report with photos</li>
+                    <li>Remaining life estimate and condition grading</li>
+                    <li>Honest advice — we'll tell you if it doesn't need replacing</li>
+                    <li>Free after any storm</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;"><strong style="font-size:1.5rem;">$149</strong> <small>or free after storms</small></p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1600047509782-20d39509f26d?auto=format&fit=crop&w=600&q=80" alt="Roof inspection">
+        </div>
+
+        <!-- Commercial -->
+        <div class="service-detail reverse reveal" id="commercial">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" alt="Commercial roofing">
+            <div class="service-detail-text">
+                <h3>🏢 Commercial Roofing</h3>
+                <p>Flat roofs, metal buildings, churches, and multi-unit properties. We schedule around your business to <strong>minimize downtime</strong>, with after-hours and weekend work available.</p>
+                <ul class="service-bullets">
+                    <li>Flat roof repair and replacement (TPO, EPDM, modified bitumen)</li>
+                    <li>Metal building roof systems</li>
+                    <li>After-hours & weekend scheduling</li>
+                    <li>Preventative maintenance plans</li>
+                </ul>
+                <p class="service-price" style="font-size:1.2rem;"><strong style="font-size:1.5rem;">Custom quoted</strong> <small>free walkthrough</small></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Estimate Calculator -->
+<section class="section" style="background:var(--gray-50);">
+    <div class="container" style="max-width:600px;">
+        <div class="section-header reveal">
+            <span class="section-label">Estimate Tool</span>
+            <h2 class="section-title">Quick Roof Cost Estimate</h2>
+            <p class="section-subtitle">Get a ballpark range — no personal info required.</p>
+        </div>
+        <div class="estimate-calc reveal">
+            <form id="estimateForm">
+                <div class="form-group">
+                    <label for="estimateType">Roof Type</label>
+                    <select id="estimateType">
+                        <option value="asphalt">Architectural Shingle</option>
+                        <option value="metal">Standing-Seam Metal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sqft">Approx. Square Footage</label>
+                    <input type="number" id="sqft" value="2000" min="800" max="10000">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Calculate Estimate →</button>
+            </form>
+            <div id="estimateResult"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container" style="text-align:center;">
+        <h2 class="section-title" style="color:white;">Ready for an Exact Quote?</h2>
+        <p style="color:rgba(255,255,255,0.85); margin-bottom:24px;">Every roof is different. Get a free, no-obligation inspection and an exact written estimate tailored to your home.</p>
+        <a href="index.html#quote" class="btn btn-white">Get Your Free Inspection →</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>🏠 Jackson Roofing Co.</h3>
+                <p>West Tennessee's trusted roofing contractor. Fully licensed and insured.</p>
+            </div>
+            <div><h4>Services</h4><ul><li><a href="#replacement">Roof Replacement</a></li><li><a href="#repair">Roof Repair</a></li><li><a href="#storm">Storm & Hail</a></li><li><a href="#gutters">Gutters</a></li><li><a href="#inspection">Inspections</a></li></ul></div>
+            <div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="gallery.html">Our Work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+            <div><h4>Contact</h4><ul><li>📞 (731) 555-0174</li><li>✉️ hello@jacksonroofingco.com</li><li>📍 Jackson, TN 38301</li></ul></div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Jackson Roofing Co. All rights reserved.</p>
+            <p>Licensed & Insured in Tennessee</p>
+        </div>
+    </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<script src="js/analytics.js"></script>
+<script src="js/main.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/content-loader.js"></script>
+</body>
+</html>

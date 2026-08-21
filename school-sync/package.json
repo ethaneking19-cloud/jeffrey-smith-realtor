@@ -1,0 +1,13 @@
+{
+  "name": "school-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Syncs Canvas courses, assignments, and syllabi to Google Calendar",
+  "scripts": {
+    "sync": "node sync.js",
+    "dry": "node sync.js --dry"
+  },
+  "dependencies": {
+    "googleapis": "^174.0.1"
+  }
+}

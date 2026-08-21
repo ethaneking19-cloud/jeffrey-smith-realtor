@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentSites — Custom Real Estate Websites</title>
+<style>
+  @page { margin: 0; size: letter; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1a1a2e;
+    max-width: 8.5in;
+    margin: 0 auto;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* ── Hero bar ── */
+  .hero {
+    background: linear-gradient(135deg, #1a2744 0%, #243656 100%);
+    color: #fff;
+    padding: 28px 40px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hero h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
+  .hero .tagline { font-size: 12px; color: #c9a84c; margin-top: 4px; }
+  .hero .price-badge {
+    background: #c9a84c;
+    color: #1a2744;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+  }
+  .hero .price-badge span { font-size: 10px; display: block; }
+
+  /* ── Columns ── */
+  .columns { display: flex; padding: 24px 40px 16px; gap: 28px; }
+
+  .col { flex: 1; }
+  .col h3 {
+    font-size: 13px;
+    color: #c9a84c;
+    border-bottom: 2px solid #c9a84c;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── Feature list ── */
+  .features { list-style: none; }
+  .features li {
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+    font-size: 10.5px;
+  }
+  .features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #c9a84c;
+    font-weight: 700;
+  }
+
+  /* ── Pricing table ── */
+  .pricing { padding: 0 40px 20px; display: flex; gap: 16px; }
+  .plan {
+    flex: 1;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .plan.featured { border-color: #c9a84c; background: #fdfaf3; }
+  .plan h4 { font-size: 12px; margin-bottom: 6px; }
+  .plan .price { font-size: 22px; font-weight: 700; color: #1a2744; }
+  .plan .price small { font-size: 10px; color: #6b7280; font-weight: 400; }
+  .plan .sub { font-size: 9.5px; color: #6b7280; margin: 4px 0 8px; }
+  .plan ul { list-style: none; text-align: left; font-size: 9.5px; }
+  .plan ul li { padding: 2px 0; }
+  .plan ul li::before { content: '✓ '; color: #c9a84c; font-weight: 700; }
+
+  /* ── Competitor table ── */
+  .compare { padding: 0 40px 20px; }
+  .compare table { width: 100%; border-collapse: collapse; font-size: 10px; }
+  .compare th { background: #1a2744; color: #fff; padding: 6px 10px; text-align: left; font-size: 10px; }
+  .compare td { padding: 5px 10px; border-bottom: 1px solid #e5e7eb; }
+  .compare .win { color: #059669; font-weight: 700; }
+  .compare .lose { color: #dc2626; }
+
+  /* ── Demo showcase ── */
+  .demo-strip {
+    background: #faf8f3;
+    padding: 16px 40px;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .demo-strip p { font-size: 10px; color: #6b7280; margin-bottom: 4px; }
+  .demo-strip a { font-size: 12px; color: #c9a84c; font-weight: 600; }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 14px 40px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 10px;
+    color: #6b7280;
+  }
+  .footer strong { color: #1a2744; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>AgentSites</h1>
+    <div class="tagline">Custom websites for real estate agents — flat pricing, zero monthly fees</div>
+  </div>
+  <div>
+    <div class="price-badge">$499–$799<span>one-time</span></div>
+  </div>
+</div>
+
+<!-- COLUMNS: Features -->
+<div class="columns">
+  <div class="col">
+    <h3>What's Included</h3>
+    <ul class="features">
+      <li>16-page custom website</li>
+      <li>AI chatbot — captures leads 24/7</li>
+      <li>Neighborhood guides (6 communities)</li>
+      <li>Buyer's & seller's guides</li>
+      <li>Mortgage calculator</li>
+      <li>Home valuation tool</li>
+      <li>Saved favorites system</li>
+      <li>3 lead capture forms</li>
+      <li>Mobile-responsive design</li>
+      <li>SEO optimized (title tags, meta, sitemap)</li>
+    </ul>
+  </div>
+  <div class="col">
+    <h3>What You Keep</h3>
+    <ul class="features">
+      <li>100% ownership of your site</li>
+      <li>Your own domain name</li>
+      <li>Free Cloudflare hosting forever</li>
+      <li>Content editing dashboard</li>
+      <li>Google Analytics integration</li>
+      <li>Lead tracking dashboard</li>
+      <li>No lock-in — take it anywhere</li>
+      <li>No hidden fees or upsells</li>
+    </ul>
+  </div>
+  <div class="col">
+    <h3>Why Me</h3>
+    <ul class="features">
+      <li>Student-run — hungry, not corporate</li>
+      <li>Every site is hand-built, not a template</li>
+      <li>Same-day response to questions</li>
+      <li>You talk to me, not a sales rep</li>
+      <li>I studied top-performing agent sites</li>
+      <li>Your site includes everything upfront</li>
+      <li>No ongoing fees unless you want updates</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing">
+  <div class="plan">
+    <h4>Starter</h4>
+    <div class="price">$499</div>
+    <div class="sub">8-page site</div>
+    <ul>
+      <li>Home, About, Listings, Contact</li>
+      <li>Buyer's & Seller's Guides</li>
+      <li>Mortgage Calculator</li>
+      <li>Lead capture forms</li>
+      <li>Mobile-responsive</li>
+      <li>SEO setup</li>
+    </ul>
+  </div>
+  <div class="plan featured">
+    <h4>⭐ Professional</h4>
+    <div class="price">$699</div>
+    <div class="sub">16-page site — most popular</div>
+    <ul>
+      <li>Everything in Starter</li>
+      <li>AI Chatbot (24/7 lead capture)</li>
+      <li>6 Neighborhood Guides</li>
+      <li>Home Valuation Tool</li>
+      <li>Favorites System</li>
+      <li>Blog with 3 posts</li>
+      <li>Analytics Dashboard</li>
+    </ul>
+  </div>
+  <div class="plan">
+    <h4>Enterprise</h4>
+    <div class="price">$799</div>
+    <div class="sub">Everything + custom features</div>
+    <ul>
+      <li>Everything in Professional</li>
+      <li>IDX integration (live MLS)</li>
+      <li>Custom landing pages</li>
+      <li>Email capture popups</li>
+      <li>Priority support</li>
+      <li>Monthly updates (3 months)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- COMPETITOR COMPARISON -->
+<div class="compare">
+  <table>
+    <thead>
+      <tr><th></th><th style="text-align:center">AgentSites</th><th style="text-align:center">Brokerage Template</th><th style="text-align:center">DIY Squarespace</th><th style="text-align:center">Agency</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cost</td><td class="win" style="text-align:center">$499–$799 once</td><td class="lose" style="text-align:center">$0 + monthly desk fees</td><td class="lose" style="text-align:center">$16–$49/mo</td><td class="lose" style="text-align:center">$3,000–$15,000</td></tr>
+      <tr><td>Looks like you</td><td class="win" style="text-align:center">✅</td><td class="lose" style="text-align:center">Looks like everyone</td><td class="lose" style="text-align:center">Looks like a template</td><td class="win" style="text-align:center">✅</td></tr>
+      <tr><td>AI Chatbot</td><td class="win" style="text-align:center">✅</td><td class="lose" style="text-align:center">❌</td><td class="lose" style="text-align:center">❌</td><td class="win" style="text-align:center">✅</td></tr>
+      <tr><td>Neighborhood guides</td><td class="win" style="text-align:center">✅ 6 built-in</td><td class="lose" style="text-align:center">❌</td><td class="lose" style="text-align:center">DIY</td><td class="win" style="text-align:center">Extra $</td></tr>
+      <tr><td>Lead capture forms</td><td class="win" style="text-align:center">✅ 3 built-in</td><td class="lose" style="text-align:center">Maybe 1</td><td class="lose" style="text-align:center">DIY</td><td class="win" style="text-align:center">Extra $</td></tr>
+      <tr><td>Ownership</td><td class="win" style="text-align:center">✅ You own it</td><td class="lose" style="text-align:center">Brokerage owns it</td><td class="lose" style="text-align:center">You build it</td><td class="lose" style="text-align:center">Depends on contract</td></tr>
+      <tr><td>Setup time</td><td class="win" style="text-align:center">Done for you</td><td class="win" style="text-align:center">Pre-built</td><td class="lose" style="text-align:center">20–40 hrs your time</td><td class="lose" style="text-align:center">4–12 weeks</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- DEMO -->
+<div class="demo-strip">
+  <p>See a live demo site built for a Murfreesboro REALTOR®</p>
+  <a href="https://harrington-realty-demo.pages.dev">harrington-realty-demo.pages.dev</a>
+  <p style="margin-top:4px">← Click the chatbot, try the calculator, explore the neighborhood guides</p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    <strong>Ethan King</strong><br>
+    AgentSites<br>
+    Ethan.e.king19@gmail.com
+  </div>
+  <div style="text-align:right">
+    <strong>Full details & pricing:</strong><br>
+    agent-sites-3gb.pages.dev
+  </div>
+</div>
+
+</body>
+</html>
