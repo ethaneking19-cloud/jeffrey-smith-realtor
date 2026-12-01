@@ -738,11 +738,11 @@ document.querySelectorAll('a[href^="#"]').forEach(link => { link.addEventListene
 
 <!-- ══════════ CHATBOT (Try it live!) ══════════ -->
 <script>
-const bubble = document.getElementById('cbBubble');
-const panel = document.getElementById('cbPanel');
-const messages = document.getElementById('cbMessages');
-const quickReplies = document.getElementById('cbQuickReplies');
-const leadForm = document.getElementById('cbLeadForm');
+let bubble;
+let panel;
+let messages;
+let quickReplies;
+let leadForm;
 let chatStarted = false;
 
 function addMsg(text, type) {
@@ -813,16 +813,30 @@ function submitLead() {
     setQuickReplies(['📋 Go to Order Form', '🔄 Back to Start']);
 }
 
-bubble.addEventListener('click', () => {
-    bubble.classList.add('hidden');
-    panel.classList.add('open');
-    if (!chatStarted) { showGreeting(); chatStarted = true; }
-});
+function initChat() {
+    bubble = document.getElementById('cbBubble');
+    panel = document.getElementById('cbPanel');
+    messages = document.getElementById('cbMessages');
+    quickReplies = document.getElementById('cbQuickReplies');
+    leadForm = document.getElementById('cbLeadForm');
 
-document.getElementById('cbClose').addEventListener('click', () => {
-    panel.classList.remove('open');
-    bubble.classList.remove('hidden');
-});
+    bubble.addEventListener('click', () => {
+        bubble.classList.add('hidden');
+        panel.classList.add('open');
+        if (!chatStarted) { showGreeting(); chatStarted = true; }
+    });
+
+    document.getElementById('cbClose').addEventListener('click', () => {
+        panel.classList.remove('open');
+        bubble.classList.remove('hidden');
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChat);
+} else {
+    initChat();
+}
 </script>
 
 <div class="sticky-cta">
@@ -851,7 +865,6 @@ document.getElementById('cbClose').addEventListener('click', () => {
     </div>
 </div>
 
-<script src="js/analytics.js"></script>
 </body>
 </html>
 
